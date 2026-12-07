@@ -11,9 +11,9 @@
       --ink-main: #111827;
       --ink-sub: #52525B;
       --ink-muted: #6B7280;
-      --rule-light: #CBD5E1;
+      --rule-light: #94A3B8;
       --cobalt: #1D4ED8;
-      --cobalt-strong: #2563EB;
+      --cobalt-strong: #1E40AF;
       --alert: #DC2626;
       --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
       --scale: 1;
@@ -186,7 +186,7 @@
       font-weight: 700;
       line-height: 1;
       color: var(--ink-muted);
-      opacity: 0.45;
+      opacity: 0.82;
       transition: transform 200ms var(--ease-mech), color 180ms ease, opacity 180ms ease;
       pointer-events: none;
     }
@@ -272,7 +272,7 @@
 
     .p1-core {
       font-size: 40px;
-      font-weight: 600;
+      font-weight: 500;
       line-height: 1.35;
       color: var(--ink-main);
       padding-top: 24px;
@@ -319,7 +319,7 @@
     }
 
     .p2-myth-row:hover .cue-plus {
-      opacity: 0.9;
+      opacity: 1;
       color: var(--cobalt);
     }
 
@@ -329,9 +329,9 @@
 
     .p2-myth {
       font-size: 38px;
-      font-weight: 700;
+      font-weight: 500;
+      line-height: 1.35;
       color: var(--ink-sub);
-      white-space: nowrap;
     }
 
     .myth-text {
@@ -364,8 +364,8 @@
     .p2-truth {
       font-size: 40px;
       font-weight: 900;
+      line-height: 1.35;
       color: var(--ink-main);
-      white-space: nowrap;
       transition: color 180ms var(--ease-mech);
     }
 
@@ -422,7 +422,7 @@
       stroke: var(--ink-muted);
       stroke-width: 1.5;
       stroke-dasharray: 4 4;
-      opacity: 0.4;
+      opacity: 0.82;
       transition: opacity 160ms var(--ease-mech);
     }
 
@@ -493,7 +493,7 @@
 
     .p3-detail-text {
       font-size: 38px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--ink-main);
       white-space: nowrap;
     }
@@ -534,7 +534,7 @@
 
     .p4-step .step-cue {
       fill: var(--ink-muted);
-      opacity: 0.55;
+      opacity: 0.82;
       transition: fill 160ms var(--ease-mech), opacity 160ms ease;
     }
 
@@ -585,7 +585,7 @@
 
     .p4-bottom {
       display: grid;
-      grid-template-columns: 1.38fr 0.62fr;
+      grid-template-columns: 1.22fr 0.78fr;
       border-top: 2px solid var(--ink-main);
       padding-top: 34px;
       gap: 44px;
@@ -594,10 +594,9 @@
 
     .p4-left-text {
       font-size: 38px;
-      font-weight: 800;
-      line-height: 1.35;
+      font-weight: 500;
+      line-height: 1.4;
       color: var(--ink-main);
-      white-space: nowrap;
     }
 
     .p4-left-text.is-active-step {
@@ -620,10 +619,10 @@
     }
 
     .p4-stat-label {
-      font-size: 36px;
-      font-weight: 700;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.35;
       color: var(--ink-sub);
-      white-space: nowrap;
     }
 
     /* P5 Dual Education Tracks（雜誌頂線強調＋他欄淡化，零外框灰塊） */
@@ -690,7 +689,7 @@
     }
 
     .p5-track-col:hover .cue-plus {
-      opacity: 0.9;
+      opacity: 1;
       color: var(--cobalt);
     }
 
@@ -716,26 +715,24 @@
 
     .p5-track-step {
       font-size: 40px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--ink-main);
-      line-height: 1.35;
-      white-space: nowrap;
+      line-height: 1.4;
     }
 
     .p5-track-dest {
       font-size: 36px;
-      font-weight: 600;
+      font-weight: 400;
       color: var(--ink-sub);
-      line-height: 1.35;
-      white-space: nowrap;
+      line-height: 1.45;
     }
 
     .p5-footer-note {
       padding-top: 28px;
       font-size: 38px;
-      font-weight: 800;
+      font-weight: 700;
+      line-height: 1.35;
       color: var(--cobalt);
-      white-space: nowrap;
     }
 
     /* P6 Three Thresholds Magazine Layout + 66% Ratio Bar */
@@ -748,16 +745,20 @@
     }
 
     .p6-col {
-      padding: 32px 40px 32px 0;
+      padding: 72px 40px 40px 0;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
       gap: 18px;
     }
 
     .p6-col + .p6-col {
       padding-left: 44px;
       border-left: 1px solid var(--rule-light);
+    }
+
+    .p6-col:last-child {
+      padding-right: 0;
     }
 
     .p6-num {
@@ -778,10 +779,9 @@
 
     .p6-line {
       font-size: 38px;
-      font-weight: 600;
+      font-weight: 400;
       line-height: 1.45;
       color: var(--ink-sub);
-      white-space: nowrap;
     }
 
     .p6-stat-row {
@@ -801,7 +801,7 @@
 
     .p6-stat-label {
       font-size: 36px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--ink-main);
     }
 
@@ -821,7 +821,7 @@
     .p6-footer-note {
       padding-top: 28px;
       font-size: 38px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--cobalt);
       white-space: nowrap;
     }
@@ -892,7 +892,7 @@
 
     .fallback-theme {
       font-size: 42px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--ink-main);
     }
 
@@ -905,7 +905,7 @@
 
     .photo-label {
       font-size: 38px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--ink-main);
       padding-top: 12px;
       border-top: 3px solid var(--cobalt);
@@ -923,16 +923,20 @@
     }
 
     .p8-col {
-      padding: 36px 40px 36px 0;
+      padding: 72px 40px 40px 0;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: 26px;
+      justify-content: flex-start;
+      gap: 24px;
     }
 
     .p8-col + .p8-col {
       padding-left: 44px;
       border-left: 1px solid var(--rule-light);
+    }
+
+    .p8-col:last-child {
+      padding-right: 0;
     }
 
     .p8-head {
@@ -945,7 +949,7 @@
 
     .p8-main-line {
       font-size: 40px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--ink-main);
       line-height: 1.3;
       white-space: nowrap;
@@ -953,10 +957,17 @@
 
     .p8-sub-line {
       font-size: 36px;
-      font-weight: 600;
+      font-weight: 500;
+      color: var(--ink-main);
+      line-height: 1.4;
+    }
+
+    .p8-context {
+      font-size: 32px;
+      font-weight: 400;
       color: var(--ink-sub);
-      line-height: 1.35;
-      white-space: nowrap;
+      line-height: 1.5;
+      text-wrap: balance;
     }
 
     .p8-stat-hero {
@@ -975,7 +986,7 @@
 
     .p8-stat-tag {
       font-size: 36px;
-      font-weight: 800;
+      font-weight: 500;
       color: var(--ink-main);
     }
 
@@ -1011,13 +1022,23 @@
     }
 
     .p9-row {
+      position: relative;
       display: grid;
       grid-template-columns: 96px 250px 1fr;
       gap: 24px;
       align-items: center;
-      padding: 40px 0 40px 28px;
+      padding: 40px 0 40px 34px;
       border-top: 1px solid var(--rule-light);
-      border-left: 6px solid var(--alert);
+    }
+
+    .p9-row::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 30px;
+      bottom: 30px;
+      width: 6px;
+      background-color: var(--alert);
     }
 
     .p9-row:last-child {
@@ -1038,7 +1059,7 @@
 
     .p9-desc {
       font-size: 40px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--ink-main);
       white-space: nowrap;
     }
@@ -1079,7 +1100,7 @@
     }
 
     .p10-cell:hover .cue-plus {
-      opacity: 0.9;
+      opacity: 1;
       color: var(--alert);
     }
 
@@ -1122,18 +1143,18 @@
 
     .p10-symptom {
       font-size: 36px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--ink-main);
-      line-height: 1.3;
+      line-height: 1.35;
       text-wrap: balance;
     }
 
     .p10-prevent {
       display: none;
       font-size: 36px;
-      font-weight: 700;
+      font-weight: 400;
       color: var(--ink-main);
-      line-height: 1.3;
+      line-height: 1.35;
       background-color: var(--bg-tint);
       border-left: 3px solid var(--alert);
       padding: 10px 16px;
@@ -1168,9 +1189,9 @@
       padding: 32px 0;
       border-bottom: 1px solid var(--rule-light);
       font-size: 44px;
-      font-weight: 700;
+      font-weight: 500;
+      line-height: 1.4;
       color: var(--ink-main);
-      white-space: nowrap;
     }
 
     .p11-row:last-child {
@@ -1185,6 +1206,8 @@
     }
 
     .p11-val {
+      flex: 1;
+      min-width: 0;
       color: var(--ink-sub);
     }
 
@@ -1212,15 +1235,15 @@
     .p12-topic {
       font-size: 46px;
       font-weight: 900;
+      line-height: 1.3;
       color: var(--cobalt);
-      white-space: nowrap;
     }
 
     .p12-note {
       font-size: 44px;
-      font-weight: 700;
+      font-weight: 500;
+      line-height: 1.4;
       color: var(--ink-main);
-      white-space: nowrap;
     }
 
     /* P13 Conclusion Poster（右側幾何製圖呼應 P01） */
@@ -1256,7 +1279,7 @@
 
     .p13-sub {
       font-size: 40px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--cobalt);
       white-space: nowrap;
     }
@@ -1286,7 +1309,7 @@
 
     .p13-group {
       font-size: 38px;
-      font-weight: 600;
+      font-weight: 400;
       color: var(--ink-sub);
     }
 
@@ -1295,7 +1318,7 @@
       right: 100px;
       bottom: 24px;
       font-size: 20px;
-      font-weight: 600;
+      font-weight: 400;
       color: var(--ink-muted);
       letter-spacing: 0.04em;
     }
@@ -1430,8 +1453,8 @@
           </div>
           <div class="p1-right">
             <svg viewBox="0 0 560 560" width="520" height="520" aria-hidden="true">
-              <line x1="40" y1="280" x2="520" y2="280" stroke="#CBD5E1" stroke-width="2" />
-              <line x1="280" y1="40" x2="280" y2="520" stroke="#CBD5E1" stroke-width="2" />
+              <line x1="40" y1="280" x2="520" y2="280" stroke="#94A3B8" stroke-width="2" />
+              <line x1="280" y1="40" x2="280" y2="520" stroke="#94A3B8" stroke-width="2" />
               <circle cx="280" cy="280" r="200" fill="none" stroke="#111827" stroke-width="2" />
               <circle cx="280" cy="280" r="130" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="10 8" />
               <rect x="139" y="139" width="282" height="282" fill="none" stroke="#111827" stroke-width="2" />
@@ -1503,7 +1526,7 @@
               <circle class="node-dot" cx="240" cy="154" r="16" />
               <line class="node-line" x1="240" y1="172" x2="240" y2="270" stroke-width="3" />
               <text class="node-title" x="240" y="330" text-anchor="middle" font-size="44" font-weight="900">軟體資訊</text>
-              <text x="240" y="390" text-anchor="middle" fill="#52525B" font-size="36" font-weight="700">App 與 AI</text>
+              <text x="240" y="390" text-anchor="middle" fill="#52525B" font-size="36" font-weight="500">App 與 AI</text>
             </g>
 
             <g class="p3-node" data-x="640" data-tag="電機硬體實務" data-desc="設計手機晶片、電路板與各式感測器元件" tabindex="0" role="button" aria-pressed="false">
@@ -1513,7 +1536,7 @@
               <circle class="node-dot" cx="640" cy="154" r="16" />
               <line class="node-line" x1="640" y1="172" x2="640" y2="270" stroke-width="3" />
               <text class="node-title" x="640" y="330" text-anchor="middle" font-size="44" font-weight="900">電機硬體</text>
-              <text x="640" y="390" text-anchor="middle" fill="#52525B" font-size="36" font-weight="700">晶片與電路</text>
+              <text x="640" y="390" text-anchor="middle" fill="#52525B" font-size="36" font-weight="500">晶片與電路</text>
             </g>
 
             <g class="p3-node" data-x="1060" data-tag="製程製造實務" data-desc="把關半導體晶圓無塵室良率與智慧產線運作" tabindex="0" role="button" aria-pressed="false">
@@ -1523,7 +1546,7 @@
               <circle class="node-dot" cx="1060" cy="154" r="16" />
               <line class="node-line" x1="1060" y1="172" x2="1060" y2="270" stroke-width="3" />
               <text class="node-title" x="1060" y="330" text-anchor="middle" font-size="44" font-weight="900">製程製造</text>
-              <text x="1060" y="390" text-anchor="middle" fill="#52525B" font-size="36" font-weight="700">半導體產線</text>
+              <text x="1060" y="390" text-anchor="middle" fill="#52525B" font-size="36" font-weight="500">半導體產線</text>
             </g>
 
             <g class="p3-node" data-x="1480" data-tag="傳統工程實務" data-desc="打造捷運、跨海橋梁結構與汽車航太機械" tabindex="0" role="button" aria-pressed="false">
@@ -1533,11 +1556,11 @@
               <circle class="node-dot" cx="1480" cy="154" r="16" />
               <line class="node-line" x1="1480" y1="172" x2="1480" y2="270" stroke-width="3" />
               <text class="node-title" x="1480" y="330" text-anchor="middle" font-size="44" font-weight="900">傳統工程</text>
-              <text x="1480" y="390" text-anchor="middle" fill="#52525B" font-size="36" font-weight="700">土木與機械</text>
+              <text x="1480" y="390" text-anchor="middle" fill="#52525B" font-size="36" font-weight="500">土木與機械</text>
             </g>
           </svg>
 
-          <div class="p3-detail-bar">
+          <div class="p3-detail-bar" aria-live="polite" aria-atomic="true">
             <div class="p3-detail-tag" id="p3-detail-tag">軟體資訊實務</div>
             <div class="p3-detail-text" id="p3-detail-text">開發手機遊戲、推薦演算法、App 與網站資安防護</div>
           </div>
@@ -1623,10 +1646,10 @@
           </svg>
 
           <div class="p4-bottom">
-            <div class="p4-left-text" id="p4-detail-text">寫規格、同儕審查、跨部門協作缺一不可</div>
+            <div class="p4-left-text" id="p4-detail-text" aria-live="polite">寫規格、同儕審查、跨部門協作缺一不可</div>
             <div class="p4-stat">
               <div class="p4-stat-num">+10%</div>
-              <div class="p4-stat-label">軟體職位十年成長預測</div>
+              <div class="p4-stat-label">美國軟體職位十年成長預測<span style="white-space:nowrap;">（U.S. BLS）</span></div>
             </div>
           </div>
         </div>
@@ -1654,7 +1677,7 @@
             <div class="p5-track-dest">↓ 考取技能檢定，進入科技大學深化</div>
           </div>
         </div>
-        <div class="p5-footer-note" id="p5-detail-note">兩條路終點相通，差在先理論還是先實作</div>
+        <div class="p5-footer-note" id="p5-detail-note" aria-live="polite">兩條路終點相通，差在先理論還是先實作</div>
       </section>
 
       <!-- P6: 入行三道門檻 -->
@@ -1669,16 +1692,16 @@
             <div class="p6-num">01</div>
             <div>
               <div class="p6-head">科系認證</div>
-              <div class="p6-line">理工學士學位</div>
-              <div class="p6-line">華盛頓協定互認</div>
+              <div class="p6-line">理工相關學士學位</div>
+              <div class="p6-line">工程教育認證跨國互認</div>
             </div>
           </div>
           <div class="p6-col">
             <div class="p6-num">02</div>
             <div>
               <div class="p6-head">執照考試</div>
-              <div class="p6-line">美國 PE 專業執照</div>
               <div class="p6-line">台灣技師國家高考</div>
+              <div class="p6-line">技術士丙／乙級檢定</div>
             </div>
           </div>
           <div class="p6-col">
@@ -1718,13 +1741,13 @@
           </div>
           <div class="photo-block">
             <div class="photo-box">
-              <img class="photo-field" src="images/env-field.jpg" alt="無塵室與工地第一線現場" onload="this.parentElement.classList.remove('missing')" onerror="this.parentElement.classList.add('missing')" />
+              <img class="photo-field" src="images/env-field.jpg" alt="無塵室與產線第一線現場" onload="this.parentElement.classList.remove('missing')" onerror="this.parentElement.classList.add('missing')" />
               <div class="photo-fallback">
                 <div class="fallback-theme">建議照片：無塵室、產線或工地現場</div>
                 <div class="fallback-file">images/env-field.jpg</div>
               </div>
             </div>
-            <div class="photo-label">無塵室與工地的實體前線</div>
+            <div class="photo-label">無塵室與產線的實體前線</div>
           </div>
         </div>
       </section>
@@ -1741,11 +1764,13 @@
             <div class="p8-head">生理</div>
             <div class="p8-main-line">久坐緊盯螢幕</div>
             <div class="p8-sub-line">或穿無塵衣久站</div>
+            <div class="p8-context">辦公室高頻敲擊鍵鼠，現場面對機台噪音與戶外巡檢</div>
           </div>
           <div class="p8-col">
             <div class="p8-head">心理</div>
             <div class="p8-main-line">死線與系統急修</div>
             <div class="p8-sub-line">高壓換來成就感</div>
+            <div class="p8-context">技術快步迭代須持續自學，並扛起零誤差的安全責任</div>
           </div>
           <div class="p8-col">
             <div class="p8-head">社會</div>
@@ -1755,6 +1780,7 @@
             </div>
             <div class="p8-ratio-track" aria-hidden="true"><div class="p8-ratio-fill" style="width:82%"></div></div>
             <div class="p8-sub-line">跨部門高頻溝通</div>
+            <div class="p8-context">相較軟體遠距，製造與營建多為廠區輪班／工地駐點</div>
           </div>
         </div>
         <div class="source-corner">資料來源：Stack Overflow 2025</div>
@@ -1838,7 +1864,7 @@
             </svg>
             <div class="p10-copy">
               <div class="p10-disease">腕隧道與下背痛</div>
-              <div class="p10-symptom">全球約 6.19 億人受下背痛困擾</div>
+              <div class="p10-symptom">手腕反覆操作易麻痛，久坐易下背痛（全球約 6.19 億人受困擾）</div>
               <div class="p10-prevent">螢幕與視線平行、手腕平放，每小時起身伸展</div>
             </div>
           </div>
@@ -1934,8 +1960,8 @@
           </div>
           <div class="p13-right">
             <svg viewBox="0 0 480 480" width="440" height="440" aria-hidden="true">
-              <line x1="40" y1="240" x2="440" y2="240" stroke="#CBD5E1" stroke-width="2" />
-              <line x1="240" y1="40" x2="240" y2="440" stroke="#CBD5E1" stroke-width="2" />
+              <line x1="40" y1="240" x2="440" y2="240" stroke="#94A3B8" stroke-width="2" />
+              <line x1="240" y1="40" x2="240" y2="440" stroke="#94A3B8" stroke-width="2" />
               <path d="M 80 240 A 160 160 0 1 1 240 400" fill="none" stroke="#111827" stroke-width="2" />
               <path d="M 130 240 A 110 110 0 0 1 350 240" fill="none" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="8 6" />
               <line x1="120" y1="360" x2="360" y2="120" stroke="#1D4ED8" stroke-width="2" />
@@ -2062,6 +2088,9 @@
         oldSlide.classList.add("leaving");
 
         currentIdx = target;
+        if (document.activeElement && document.activeElement !== document.body && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
         resetSlideInteractions();
 
         newSlide.classList.remove("leaving", "turn-next", "turn-prev");
@@ -2156,9 +2185,12 @@
             row.setAttribute("aria-pressed", "true");
           }
         };
-        row.addEventListener("click", focusRow);
+        row.addEventListener("click", function (e) {
+          focusRow(e);
+          if (typeof this.blur === "function") this.blur();
+        });
         row.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
+          if (e.key === "Enter") {
             e.preventDefault();
             e.stopPropagation();
             focusRow(e);
@@ -2185,9 +2217,12 @@
           p3DetailTag.textContent = node.dataset.tag || "";
           p3DetailText.textContent = node.dataset.desc || "";
         };
-        node.addEventListener("click", selectNode);
+        node.addEventListener("click", function (e) {
+          selectNode(e);
+          if (typeof this.blur === "function") this.blur();
+        });
         node.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
+          if (e.key === "Enter") {
             e.preventDefault();
             e.stopPropagation();
             selectNode(e);
@@ -2222,9 +2257,12 @@
             p4DetailText.classList.add("is-active-step");
           }
         };
-        stepEl.addEventListener("click", toggleStep);
+        stepEl.addEventListener("click", function (e) {
+          toggleStep(e);
+          if (typeof this.blur === "function") this.blur();
+        });
         stepEl.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
+          if (e.key === "Enter") {
             e.preventDefault();
             e.stopPropagation();
             toggleStep(e);
@@ -2255,9 +2293,12 @@
             p5Note.textContent = col.dataset.focusNote || p5DefaultNote;
           }
         };
-        col.addEventListener("click", toggleTrack);
+        col.addEventListener("click", function (e) {
+          toggleTrack(e);
+          if (typeof this.blur === "function") this.blur();
+        });
         col.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
+          if (e.key === "Enter") {
             e.preventDefault();
             e.stopPropagation();
             toggleTrack(e);
@@ -2272,9 +2313,12 @@
           const opened = cell.classList.toggle("is-open");
           cell.setAttribute("aria-expanded", opened ? "true" : "false");
         };
-        cell.addEventListener("click", toggleOpen);
+        cell.addEventListener("click", function (e) {
+          toggleOpen(e);
+          if (typeof this.blur === "function") this.blur();
+        });
         cell.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
+          if (e.key === "Enter") {
             e.preventDefault();
             e.stopPropagation();
             toggleOpen(e);
