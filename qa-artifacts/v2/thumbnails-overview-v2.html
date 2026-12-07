@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第二輪評測視覺縮圖總覽（作業條件對齊版）｜V2 AUDIT</title>
+  <style>
+    :root {
+      --bg: #f4f4f1;
+      --card: #ffffff;
+      --ink: #111827;
+      --sub: #4b5563;
+      --border: #d1d5db;
+      --cobalt: #1d4ed8;
+      --alert: #dc2626;
+      --ok: #047857;
+      --warn: #b45309;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Microsoft JhengHei UI", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding: 36px 40px 64px;
+      line-height: 1.5;
+    }
+    header {
+      max-width: 1440px;
+      margin: 0 auto 28px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    h1 { font-size: 26px; font-weight: 800; }
+    .meta { color: var(--sub); font-size: 14px; margin-top: 6px; }
+    .score-pill {
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .score-pill span { color: #93c5fd; }
+    .banner {
+      max-width: 1440px;
+      margin: 0 auto 28px;
+      background: #eff6ff;
+      border-left: 4px solid var(--cobalt);
+      padding: 14px 18px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    h2 {
+      max-width: 1440px;
+      margin: 34px auto 16px;
+      font-size: 18px;
+      font-weight: 800;
+      border-left: 4px solid var(--cobalt);
+      padding-left: 12px;
+    }
+    .grid {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .card.top { border-top: 4px solid var(--cobalt); }
+    .card.improve { border-top: 4px solid var(--warn); }
+    .card.reserved { border-top: 4px dashed #6b7280; }
+    .thumb-wrap {
+      background: #e5e7eb;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .thumb-wrap.tall {
+      aspect-ratio: 4 / 3;
+      background: #ecece7;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .page-id { font-weight: 800; font-size: 14px; color: var(--cobalt); }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 2px;
+      background: #e0e7ff;
+      color: var(--cobalt);
+    }
+    .badge.top { background: #d1fae5; color: var(--ok); }
+    .badge.mid { background: #fef3c7; color: var(--warn); }
+    .badge.reserved { background: #f3f4f6; color: #374151; }
+    .title { font-weight: 700; font-size: 15px; }
+    .note { font-size: 13px; color: var(--sub); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>工程師｜國中職業探索報告 — 第二輪評測縮圖總覽（V2）</h1>
+      <p class="meta">受測版本：index.html（75,178 bytes）｜視窗：1440×810 / 1024×768 / 390×844｜總頁數：13 頁</p>
+    </div>
+    <div class="score-pill">V2 美感總分：<span>81 / 100</span>（V1: 71）</div>
+  </header>
+
+  <div class="banner">
+    <strong>本次評測條件對齊：</strong>僅評測 PPT 視覺與文字（不計口頭稿與書面分工表）；<strong>P11–P12 訪談／案例分享依指示暫空免扣分</strong>，僅檢視預留框架；並重點檢核「<strong>8–10 分鐘（少 1 分鐘扣 5 分）</strong>」及「<strong>越活潑有趣越好（當天表現 50%）</strong>」的國中課堂適配度。
+  </div>
+
+  <h2>一、13 頁最新渲染縮圖（1440×810 預設狀態）</h2>
+  <section class="grid">
+    <article class="card">
+      <a class="thumb-wrap" href="screenshots/slide-01.png" target="_blank"><img src="screenshots/slide-01.png" alt="P01 封面" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">P01｜00 職業探索</span><span class="badge top">84 / 100 (+2)</span></div>
+        <div class="title">封面：工程師</div>
+        <div class="note">標題微調為 88/50/40px 層次更緊湊，惟對國中生來說仍偏成熟嚴肅。</div>
+      </div>
+    </article>
+
+    <article class="card improve">
+      <a class="thumb-wrap" href="screenshots/slide-02.png" target="_blank"><img src="screenshots/slide-02.png" alt="P02 刻板印象" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">P02｜01 職業介紹</span><span class="badge mid">75 / 100 (+7)</span></div>
+        <div class="title">打破三個常見刻板印象</div>
+        <div class="note">新增右側 + 互動提示；但做為破題頁仍缺趣味圖像或反差梗來帶動氣氛。</div>
+      </div>
+    </article>
+
+    <article class="card top">
+      <a class="thumb-wrap" href="screenshots/slide-03.png" target="_blank"><img src="screenshots/slide-03.png" alt="P03 跨領域光譜" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">P03｜01 職業介紹</span><span class="badge top">89 / 100 (Top 1)</span></div>
+        <div class="title">工程師不只是寫程式（跨領域光譜）</div>
+        <div class="note">虛線節點提示可點擊，光譜軸與底部實務說明直覺清晰，最能撐起講解互動。</div>
+      </div>
+    </article>
+
+    <article class="card top">
+      <a class="thumb-wrap" href="screenshots/slide-04.png" target="_blank"><img src="screenshots/slide-04.png" alt="P04 設計循環" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">P04｜01 職業介紹</span><span class="badge top">88 / 100 (Top 2)</span></div>
+        <div class="title">每天都在跑的設計循環</div>
+        <div class="note">已移除硬邊黑陰影並補上 + 提示，全頁風格一致度與節奏感極佳。</div>
+      </div>
+    </article>
+
+    <article class="card improve">
+      <a class="thumb-wrap" href="screenshots/slide-05.png" target="_blank"><img src="screenshots/slide-05.png" alt="P05 普高與技高雙軌" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">P05｜01 職業介紹</span><span class="badge mid">76 / 100 (+5)</span></div>
+        <div class="title">養成過程：普高與技高雙軌</div>
+        <div class="note">雙欄起始改為中性黑並加 + 提示；對國中生而言升學考試用語偏乾。</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb-wrap" href="screenshots/slide-06.png" target="_blank"><img src="screenshots/slide-06.png" alt="P06 三道門檻" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">P06｜01 職業介紹</span><span class="badge top">82 / 100 (+6)</span></div>
+        <div class="title">成為工程師的三道門檻</div>
+        <div class="note">新增「66% 軟體業具大學學位」大數字與比例條，數據視覺清晰許多。</div>
+      </div>
+    </article>
+
+    <article class="card top">
+      <a class="thumb-wrap" href="screenshots/slide-07.png" target="_blank"><img src="screenshots/slide-07.png" alt="P07 工作環境對比" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">P07｜02 工作環境</span><span class="badge top">84 / 100 (Top 3)</span></div>
+        <div class="title">從螢幕前到第一線現場</div>
+        <div class="note">冷調研發室 vs 白淨無塵室真實照片極具臨場感，最適合帶出環境話題。</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb-wrap" href="screenshots/slide-08.png" target="_blank"><img src="screenshots/slide-08.png" alt="P08 工作環境三面向" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">P08｜02 工作環境</span><span class="badge">79 / 100 (+15)</span></div>
+        <div class="title">工作環境的三個面向</div>
+        <div class="note">非對稱三欄＋82% 大數字與刻度條大幅升級；前兩欄文字較簡短，需靠講者延伸。</div>
+      </div>
+    </article>
+
+    <article class="card improve">
+      <a class="thumb-wrap" href="screenshots/slide-09.png" target="_blank"><img src="screenshots/slide-09.png" alt="P09 潛在危險" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">P09｜03 職業病與危險</span><span class="badge mid">78 / 100 (+11)</span></div>
+        <div class="title">光鮮背後的潛在危險</div>
+        <div class="note">補上三座場域雙色 SVG 細線圖示後辨識度大增；仍偏靜態文字條列。</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb-wrap" href="screenshots/slide-10.png" target="_blank"><img src="screenshots/slide-10.png" alt="P10 四大職業病" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">P10｜03 職業病與預防</span><span class="badge top">83 / 100 (+2)</span></div>
+        <div class="title">四大常見職業病與預防</div>
+        <div class="note">點擊可同時保留症狀數據與預防卡片且不溢位；展開後僅偶有斷詞現象。</div>
+      </div>
+    </article>
+
+    <article class="card reserved">
+      <a class="thumb-wrap" href="screenshots/slide-11.png" target="_blank"><img src="screenshots/slide-11.png" alt="P11 職人訪談檔案預留" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">P11｜04 職人訪談（暫空）</span><span class="badge reserved">76 / 100（框架評分）</span></div>
+        <div class="title">聽見第一線的真實聲音</div>
+        <div class="note">依指示免扣空白分；預留圖位與四維度表清晰，待找到人後補圖填字即可。</div>
+      </div>
+    </article>
+
+    <article class="card reserved">
+      <a class="thumb-wrap" href="screenshots/slide-12.png" target="_blank"><img src="screenshots/slide-12.png" alt="P12 職人訪談甘苦談預留" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">P12｜04 職人訪談（暫空）</span><span class="badge reserved">70 / 100（框架評分）</span></div>
+        <div class="title">職人訪談：職業甘苦談</div>
+        <div class="note">依指示免扣空白分；三段引導結構完整，惟版型與 P02/P09 三列重複。</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb-wrap" href="screenshots/slide-13.png" target="_blank"><img src="screenshots/slide-13.png" alt="P13 結語" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">P13｜05 結語</span><span class="badge top">83 / 100 (+8)</span></div>
+        <div class="title">結語：保持好奇，動手解決問題</div>
+        <div class="note">右側補上工程幾何圓弧製圖 SVG 呼應封面，首尾視覺閉環完整穩重。</div>
+      </div>
+    </article>
+  </section>
+
+  <h2>二、關鍵升級驗證：鍵盤焦點、互動狀態與多螢幕 RWD</h2>
+  <section class="grid">
+    <article class="card">
+      <a class="thumb-wrap" href="screenshots/focus-visible-p02.png" target="_blank"><img src="screenshots/focus-visible-p02.png" alt="P02 鍵盤焦點環" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">:focus-visible 焦點環（P02）</span></div>
+        <div class="note">Tab 鍵可清楚顯示 3px 鈷藍外框，空白鍵可直接切換該列焦點而不誤翻頁。</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb-wrap" href="screenshots/focus-visible-p04.png" target="_blank"><img src="screenshots/focus-visible-p04.png" alt="P04 鍵盤焦點環" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">:focus-visible 焦點環（P04）</span></div>
+        <div class="note">步驟框外部清楚浮現焦點環，鍵盤與投影遙控器操作友好度大幅提升。</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb-wrap" href="screenshots/interactive-p04.png" target="_blank"><img src="screenshots/interactive-p04.png" alt="P04 平面反轉" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">P04 平面藍底反轉</span></div>
+        <div class="note">已移除硬邊黑陰影，點擊 05 優化溝通與迴路箭頭連動無間距衝突。</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb-wrap" href="screenshots/interactive-p05.png" target="_blank"><img src="screenshots/interactive-p05.png" alt="P05 雙軌互動" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">P05 雙軌聚焦態</span></div>
+        <div class="note">點擊左欄後頂線展開變藍、+ 旋轉為 ×、右欄淡化、底部補充說明更新。</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb-wrap" href="screenshots/interactive-p10-open.png" target="_blank"><img src="screenshots/interactive-p10-open.png" alt="P10 四格全展開" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">P10 四格全展開雙資訊（關鍵實測）</span></div>
+        <div class="note">症狀數據與預防卡片並存且與底部資料來源保留 33.75px 安全距離；唯「手腕/平放」「適/時」略受 balance 斷詞影響。</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb-wrap tall" href="screenshots/rwd-1024x768-p08.png" target="_blank"><img src="screenshots/rwd-1024x768-p08.png" alt="1024x768 P08" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">1024×768 RWD（P08）</span></div>
+        <div class="note">非對稱三欄與 82% 數據進度條於 4:3 教室投影常見解析度下顯示清晰完整。</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb-wrap tall" href="screenshots/rwd-390x844-p08.png" target="_blank"><img src="screenshots/rwd-390x844-p08.png" alt="390x844 P08" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">390×844 手機直式（P08）</span></div>
+        <div class="note">不破版且新增橫向滑動換頁，但 0.2031 倍縮放字體極小、上下留白多。</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="thumb-wrap tall" href="screenshots/rwd-390x844-p10.png" target="_blank"><img src="screenshots/rwd-390x844-p10.png" alt="390x844 P10 四格展開" /></a>
+      <div class="card-body">
+        <div class="card-top"><span class="page-id">390×844 P10 四格全開</span></div>
+        <div class="note">四格同時展開仍未碰撞資料來源列（保留 9.14px 淨間距）。</div>
+      </div>
+    </article>
+  </section>
+</body>
+</html>
