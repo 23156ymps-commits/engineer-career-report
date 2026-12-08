@@ -112,6 +112,73 @@
       background-color: var(--alert);
     }
 
+    /* 舞台右下角極克制細線翻頁小按鈕（低透明度、Hover 清晰、首尾頁自動停用） */
+    .nav-controls {
+      position: absolute;
+      right: 100px;
+      bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 35;
+      pointer-events: auto;
+    }
+
+    .nav-btn {
+      width: 38px;
+      height: 38px;
+      border: 1.5px solid var(--rule-light);
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+      font-family: var(--font-sans);
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.35;
+      padding: 0;
+      padding-bottom: 2px;
+      transition: opacity 180ms ease, border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      opacity: 1;
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+      background-color: var(--bg-tint);
+    }
+
+    .nav-controls.is-alert .nav-btn:hover:not(:disabled) {
+      border-color: var(--alert);
+      color: var(--alert);
+    }
+
+    .nav-btn:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    .nav-btn:focus-visible {
+      opacity: 1;
+      outline: 2px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+
+    .nav-controls.is-alert .nav-btn:focus-visible {
+      outline-color: var(--alert);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.14;
+      cursor: default;
+      pointer-events: none;
+    }
+
     /* 無閃白換頁：舊頁 leaving 墊底、新頁 active 疊上滑入 */
     .slide {
       position: absolute;
@@ -537,15 +604,19 @@
       border-top: 2px solid var(--ink-main);
       border-bottom: 2px solid var(--ink-main);
       background-color: var(--bg-tint);
-      padding: 26px 34px;
+      padding: 22px 34px;
+      height: 214px;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .p3-detail-main {
+      flex: 1;
       display: flex;
-      align-items: baseline;
+      align-items: center;
       gap: 32px;
     }
 
@@ -721,12 +792,11 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 22px;
+      justify-content: center;
+      gap: 28px;
     }
 
     .p5-tracks {
-      flex: 1;
       display: grid;
       grid-template-columns: 1fr 1fr;
       border-top: 2px solid var(--ink-main);
@@ -734,7 +804,7 @@
     }
 
     .p5-track-col {
-      padding: 32px 44px 28px 0;
+      padding: 32px 44px 32px 0;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -882,12 +952,13 @@
       background-color: var(--bg-tint);
       border-top: 2px solid var(--ink-main);
       border-left: 6px solid var(--cobalt);
-      padding: 22px 32px;
-      min-height: 132px;
+      padding: 20px 32px;
+      height: 152px;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .p5-footer-tag {
@@ -905,16 +976,23 @@
     }
 
     /* P6 Three Thresholds Magazine Layout（三欄頂端與水平線嚴格切齊） */
+    .p6-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 32px;
+    }
+
     .p6-cols {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       border-top: 2px solid var(--ink-main);
       border-bottom: 2px solid var(--ink-main);
-      flex: 1;
     }
 
     .p6-col {
-      padding: 40px 38px 34px 0;
+      padding: 40px 38px 40px 0;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -965,12 +1043,13 @@
       font-weight: 400;
       line-height: 1.48;
       color: var(--ink-sub);
-      padding-top: 16px;
+      margin-top: auto;
+      padding-top: 18px;
       border-top: 1px dashed var(--rule-light);
     }
 
     .p6-footer-note {
-      padding-top: 24px;
+      padding-top: 4px;
       font-size: 36px;
       font-weight: 800;
       line-height: 1.3;
@@ -1052,6 +1131,26 @@
       font-weight: 700;
       color: var(--cobalt);
       font-family: Consolas, "Courier New", monospace;
+    }
+
+    /* P11 極簡幾何照片預留框 */
+    .p11-photo-box .photo-fallback {
+      inset: 22px;
+      border: 1.5px dashed var(--rule-light);
+      gap: 22px;
+    }
+
+    .p11-placeholder-svg {
+      width: 156px;
+      height: 156px;
+      display: block;
+    }
+
+    .p11-placeholder-label {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
     }
 
     .photo-caption-wrap {
@@ -1507,8 +1606,8 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 28px;
+      justify-content: center;
+      gap: 36px;
     }
 
     .p12-quote-frame {
@@ -1535,7 +1634,6 @@
     }
 
     .p12-split {
-      flex: 1;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 44px;
@@ -1545,7 +1643,8 @@
       background-color: var(--bg-tint);
       border-top: 6px solid var(--cobalt);
       border-bottom: 1px solid var(--rule-light);
-      padding: 36px 40px;
+      padding: 36px 40px 44px 40px;
+      min-height: 232px;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
@@ -1675,7 +1774,7 @@
 
     .source-corner {
       position: absolute;
-      right: 100px;
+      left: 100px;
       bottom: 24px;
       font-size: 20px;
       font-weight: 400;
@@ -1717,6 +1816,7 @@
 
       .edge-zone,
       .vernier-rail,
+      .nav-controls,
       .cue-plus,
       .step-cue,
       .node-cue {
@@ -1788,6 +1888,12 @@
         <div class="vernier-fill" id="vernier-fill"></div>
       </div>
 
+      <!-- 舞台右下角極克制細線翻頁小按鈕 -->
+      <div class="nav-controls" id="nav-controls" role="navigation" aria-label="簡報翻頁控制">
+        <button type="button" class="nav-btn" id="nav-prev" aria-label="上一頁" title="上一頁（←）" disabled>‹</button>
+        <button type="button" class="nav-btn" id="nav-next" aria-label="下一頁" title="下一頁（→）">›</button>
+      </div>
+
       <!-- P1: 封面 -->
       <section class="slide active" data-page="01">
         <header class="slide-header accent-cobalt">
@@ -1852,7 +1958,7 @@
             </div>
             <div class="p2-evidence-wrap" aria-live="polite">
               <div class="p2-evidence-inner">
-                <div class="p2-evidence">日常須與 PM、設計、產線、包商及客戶對齊規格與進度，溝通力與技術同樣決定升遷。</div>
+                <div class="p2-evidence">日常須與產品經理（PM）、設計、產線、包商及客戶對齊規格與進度，溝通力與技術同樣決定升遷。</div>
               </div>
             </div>
           </div>
@@ -1935,7 +2041,7 @@
           <div class="p3-detail-bar" aria-live="polite" aria-atomic="true">
             <div class="p3-detail-main">
               <div class="p3-detail-tag" id="p3-detail-tag">軟體資訊</div>
-              <div class="p3-detail-text" id="p3-detail-text">開發軟體、SRE 系統維運、LLM／RAG 與資安防護；非主管演算法工程師年薪中位數約 <strong>141 萬</strong>（104 2026）。</div>
+              <div class="p3-detail-text" id="p3-detail-text">開發網站與 App、維持系統穩定、打造 AI 應用與資安防護；演算法工程師年薪多在 <strong>141 萬</strong>左右。</div>
             </div>
             <div class="p3-detail-sub">非只吃青春飯：104 統計台灣製程／電子／封測工程師平均年齡 38–41 歲，研發主管 46 歲</div>
           </div>
@@ -2042,19 +2148,19 @@
         <h2 class="slide-title">養成過程：普高與技高雙軌</h2>
         <div class="p5-body">
           <div class="p5-tracks" id="p5-tracks">
-            <div class="p5-track-col" data-focus-tag="普高進階與跨國認證" data-focus-note="大學透過專題、競賽與企業實習累積實力；通過 IEET（華盛頓協定）認證系所學歷獲美日星等國承認。" tabindex="0" role="button" aria-pressed="false">
+            <div class="p5-track-col" data-focus-tag="普高進階與跨國認證" data-focus-note="大學可透過專題、競賽與企業實習累積實力；通過國際認證的工程系所，學歷也獲美、日、星等國承認。" tabindex="0" role="button" aria-pressed="false">
               <span class="cue-plus" aria-hidden="true">+</span>
               <div class="p5-track-head">普通高中路線</div>
               <div class="p5-track-step">自然組打好數理化與程式基礎</div>
               <div class="p5-track-dest">↓ 學測／分科銜接大學資工、電機、機械、土木、化工、材料、工業工程等系</div>
-              <div class="p5-print-extra">大學透過專題、競賽與企業實習累積實力；通過 IEET（華盛頓協定）認證系所學歷獲美日星等國承認。</div>
+              <div class="p5-print-extra">大學可透過專題、競賽與企業實習累積實力；通過國際認證的工程系所，學歷也獲美、日、星等國承認。</div>
             </div>
-            <div class="p5-track-col" data-focus-tag="技高實務與雙軌職涯" data-focus-note="高職即可累積實作與檢定；職場 5–8 年後普遍採雙軌制——可深耕專業技術軌（IC）或轉管理軌（高階技術年薪可與主管齊平）。" tabindex="0" role="button" aria-pressed="false">
+            <div class="p5-track-col" data-focus-tag="技高實務與雙軌職涯" data-focus-note="高職階段就能累積實作與檢定；進職場 5–8 年後普遍採雙軌制，可深耕專業技術軌或轉管理軌，高階技術待遇也能與主管齊平。" tabindex="0" role="button" aria-pressed="false">
               <span class="cue-plus" aria-hidden="true">+</span>
               <div class="p5-track-head">技術型高中路線</div>
               <div class="p5-track-step">電機電子、機械、土木建築、資訊、化工五群科</div>
               <div class="p5-track-dest">↓ 專題實作與丙乙級技術士檢定 → 統測銜接科技大學深化實務</div>
-              <div class="p5-print-extra">高職即可累積實作與檢定；職場 5–8 年後普遍採雙軌制——可深耕專業技術軌（IC）或轉管理軌（高階技術年薪可與主管齊平）。</div>
+              <div class="p5-print-extra">高職階段就能累積實作與檢定；進職場 5–8 年後普遍採雙軌制，可深耕專業技術軌或轉管理軌，高階技術待遇也能與主管齊平。</div>
             </div>
           </div>
 
@@ -2070,7 +2176,7 @@
 
           <div class="p5-footer-panel" aria-live="polite" aria-atomic="true">
             <div class="p5-footer-tag" id="p5-detail-tag">跨軌養成與入職培訓</div>
-            <div class="p5-footer-note" id="p5-detail-note">研發、IC、AI 與材料職常見碩士學歷；入職多經 1–3 個月培訓與師徒制（如台積電 NTC 機台訓練、美光 NTP）。</div>
+            <div class="p5-footer-note" id="p5-detail-note">研發、晶片、AI 與材料等職位常見碩士學歷；入職多經 1–3 個月大廠實作新人訓與師徒制，由資深前輩帶領上手。</div>
           </div>
         </div>
       </section>
@@ -2082,27 +2188,29 @@
           <div class="page-num">06 / 13</div>
         </header>
         <h2 class="slide-title">成為工程師的三道門檻</h2>
-        <div class="p6-cols">
-          <div class="p6-col">
-            <div class="p6-num">01</div>
-            <div class="p6-head">學歷與實務門票</div>
-            <div class="p6-line">理工相關學士／碩士仍是半導體大廠初篩主流；專題、競賽與企業實習是最穩敲門磚。</div>
-            <div class="p6-sub">軟體業對非本科轉職與職訓班最開放。</div>
+        <div class="p6-body">
+          <div class="p6-cols">
+            <div class="p6-col">
+              <div class="p6-num">01</div>
+              <div class="p6-head">學歷與實務門票</div>
+              <div class="p6-line">理工大學或碩士仍是半導體大廠徵才首選，專題、競賽與實習更是最穩敲門磚。</div>
+              <div class="p6-sub">軟體業重視實際動手能力，對非本科轉職與職訓班最開放。</div>
+            </div>
+            <div class="p6-col">
+              <div class="p6-num">02</div>
+              <div class="p6-head">台灣證照與國考</div>
+              <div class="p6-line">牽涉公共安全的工程簽證，須通過國家「技師」考試（含土木、電機、機械、化工、環工等 <strong>32 類</strong>）。</div>
+              <div class="p6-sub">工廠與工地常見室內配線技術士、工地主任、品管與職安證照。</div>
+            </div>
+            <div class="p6-col">
+              <div class="p6-num">03</div>
+              <div class="p6-head">作品集與實戰力</div>
+              <div class="p6-line">軟體、雲端與資料領域不綁國家證照，面試直看程式作品集與系統設計實力。</div>
+              <div class="p6-sub">雲端、資安、網路與專案管理等國際證照可為履歷加分。</div>
+            </div>
           </div>
-          <div class="p6-col">
-            <div class="p6-num">02</div>
-            <div class="p6-head">台灣證照與國考</div>
-            <div class="p6-line">牽涉公共安全簽證須考考選部專技高考「技師」（<strong>32 類科</strong>，如土木、電機、機械、化工、環工）。</div>
-            <div class="p6-sub">現場與營造常見「乙級室內配線」技術士、工地主任、品管與職安管理師。</div>
-          </div>
-          <div class="p6-col">
-            <div class="p6-num">03</div>
-            <div class="p6-head">作品集與實戰力</div>
-            <div class="p6-line">軟體、雲端與資料領域不綁國家證照，面試直看 GitHub 專案作品與系統設計實力。</div>
-            <div class="p6-sub">AWS、CCNA、CISSP、PMP 等國際證照為履歷加分項。</div>
-          </div>
+          <div class="p6-footer-note">公共安全看技師簽證，軟體領域看你做得出來</div>
         </div>
-        <div class="p6-footer-note">公共安全看技師簽證，軟體領域看你做得出來</div>
       </section>
 
       <!-- P7: 工作環境對比 -->
@@ -2123,7 +2231,7 @@
             </div>
             <div class="photo-caption-wrap">
               <div class="photo-label">研發辦公室的專注與協作</div>
-              <div class="photo-sub">靜態高視覺負荷：空調環境、長盯螢幕、重複鍵鼠操作</div>
+              <div class="photo-sub">冷氣房裡長時間盯螢幕、反覆打字用滑鼠，用眼與專注力消耗大</div>
             </div>
           </div>
           <div class="photo-block">
@@ -2136,7 +2244,7 @@
             </div>
             <div class="photo-caption-wrap">
               <div class="photo-label">無塵室與產線的實體前線</div>
-              <div class="photo-sub">受控高壓場域：穿無塵衣久站、輪班節律與機台噪音</div>
+              <div class="photo-sub">嚴格管制的無塵室與廠房：穿無塵衣久站、日夜輪班並面對機台噪音</div>
             </div>
           </div>
         </div>
@@ -2155,10 +2263,10 @@
               <div class="p8-head">生理</div>
               <span class="cue-plus" aria-hidden="true">+</span>
             </div>
-            <div class="p8-summary">辦公久坐盯螢幕；無塵室穿無塵衣久站、少喝水憋尿與四班二輪；工地直面高溫、粉塵與噪音。</div>
+            <div class="p8-summary">辦公室常久坐緊盯螢幕；無塵室得穿無塵衣久站、少喝水憋尿並日夜輪班；工地則要承受日曬高溫與噪音。</div>
             <div class="p8-expand-wrap" aria-live="polite">
               <div class="p8-expand-inner">
-                <div class="p8-detail">勞基法原則要求輪班換班間隔 11 小時，但夜班仍擾亂生理時鐘（IARC 列為 2A 類可能致癌物）；竹科亦見高壓久坐致重度睡眠呼吸中止症案例。</div>
+                <div class="p8-detail">雖然法規要求輪班換班須間隔 11 小時，但長期夜班仍會打亂生理時鐘，久坐高壓也容易引發嚴重睡眠問題。</div>
               </div>
             </div>
           </div>
@@ -2168,10 +2276,10 @@
               <div class="p8-head">心理</div>
               <span class="cue-plus" aria-hidden="true">+</span>
             </div>
-            <div class="p8-summary">低容錯責任（良率與工安）、期限與夜間 on-call 壓力，加上 AI 時代除錯認知負荷；但作品落地成就感高。</div>
+            <div class="p8-summary">產品出錯代價高，要扛期限與半夜隨時待命的壓力，連用 AI 寫程式也常得花時間找錯；但作品完成很有成就感。</div>
             <div class="p8-expand-wrap" aria-live="polite">
               <div class="p8-expand-inner">
-                <div class="p8-detail">Stack Overflow 2025：84% 用 AI，但 66% 困擾「似是而非」、45% 稱除錯更耗時、僅 24% 快樂（21.1% 倦怠）；國科會（2025）亦點出高壓產線心理壓力醫療化傾向。</div>
+                <div class="p8-detail">2025 年全球開發者調查顯示：84% 已用 AI 輔助，但近半數覺得除錯更花時間、約兩成感到工作倦怠，高壓產線心理負擔同樣明顯。</div>
               </div>
             </div>
           </div>
@@ -2181,7 +2289,7 @@
               <div class="p8-head">社會</div>
               <span class="cue-plus" aria-hidden="true">+</span>
             </div>
-            <div class="p8-summary">高度仰賴跨部門團隊協作；高工時與趕工文化壓縮家庭時間（衍生「偽單親」現象）。</div>
+            <div class="p8-summary">工作高度仰賴跨部門團隊合作；但高工時與趕工文化常壓縮陪伴家人的時間。</div>
             <div class="p8-stat-block">
               <div class="p8-stat-hero">
                 <span class="p8-stat-num">13%–15%</span>
@@ -2191,12 +2299,12 @@
             </div>
             <div class="p8-expand-wrap" aria-live="polite">
               <div class="p8-expand-inner">
-                <div class="p8-detail">呈明顯性別漏斗（科技高階主管 89:11、半導體 95:5、製程規劃 9:1）；Randstad 2026 亦指 81% 企業認遠距難協作，但僅 48% 員工認進辦更有效率。</div>
+                <div class="p8-detail">越高階的技術與主管職，男女比例落差越明顯（如半導體主管約 95:5）；多數企業也偏好進辦公室面對面合作，遠距辦公仍有磨合。</div>
               </div>
             </div>
           </div>
         </div>
-        <div class="source-corner">資料來源：1111 人力銀行 (2025) / 104 (2026) / Stack Overflow (2025) / Randstad (2026) / 國科會 (2025)</div>
+        <div class="source-corner">資料來源：1111 人力銀行 (2025) / 104 (2026) / Stack Overflow (2025) / 國科會 (2025)</div>
       </section>
 
       <!-- P9: 潛在工作危險（職災 vs. 職業病＋台灣跨場域實務＋官方職災死亡數據錨點條） -->
@@ -2218,7 +2326,7 @@
                 <circle cx="48" cy="24" r="5" fill="none" stroke="#DC2626" stroke-width="3" />
               </svg>
               <div class="p9-place">辦公室與電子實驗</div>
-              <div class="p9-desc">長期不良坐姿與重複鍵鼠人因負荷；電子維修焊接接觸<strong>含鉛焊錫</strong>蒸氣與用電安全風險。</div>
+              <div class="p9-desc">電子實驗與維修焊接時，可能吸入<strong>含鉛焊錫</strong>煙霧，操作高壓電路與測試設備也有燙傷、觸電風險。</div>
             </div>
             <div class="p9-row">
               <svg class="p9-icon" viewBox="0 0 64 64" aria-hidden="true">
@@ -2228,7 +2336,7 @@
                 <circle cx="37" cy="44" r="2" fill="#DC2626" />
               </svg>
               <div class="p9-place">無塵室與化工場域</div>
-              <div class="p9-desc">蝕刻強酸<strong>氫氟酸（HF，化骨水）</strong>穿透皮膚致低血鈣致命（國內中毒半導體占 61%）；顯影液 <strong>TMAH</strong> 劇毒無解毒劑（現多改 2.38% 低濃度）與特殊毒性氣體。</div>
+              <div class="p9-desc">製程會接觸<strong>強酸（如俗稱「化骨水」的氫氟酸）</strong>、劇毒顯影液與特殊有毒氣體，一旦外洩或噴濺可能危及生命。</div>
             </div>
             <div class="p9-row">
               <svg class="p9-icon" viewBox="0 0 64 64" aria-hidden="true">
@@ -2238,7 +2346,7 @@
                 <polygon points="32,44 22,56 42,56" fill="none" stroke="#DC2626" stroke-width="3" />
               </svg>
               <div class="p9-place">營造與工地現場</div>
-              <div class="p9-desc">墜落、倒塌、感電、被夾捲與飛落物；水泥六價鉻皮膚炎、結晶型二氧化矽粉塵（一級致癌物）與夏季高溫熱中暑。</div>
+              <div class="p9-desc">高處墜落、物體倒塌、感電與機具捲夾是最常見致命意外；同時要防範水泥腐蝕皮膚、工地粉塵與熱中暑。</div>
             </div>
           </div>
 
@@ -2269,10 +2377,10 @@
             </svg>
             <div class="p10-copy">
               <div class="p10-disease">電腦視覺症候群與乾眼</div>
-              <div class="p10-symptom">長盯螢幕眨眼減少，造成乾澀、視覺疲勞、頭痛與提早老花。</div>
+              <div class="p10-symptom">長時間盯螢幕讓眨眼減少，容易眼睛乾澀、疲勞、頭痛，甚至提早老花。</div>
               <div class="p10-prevent-wrap" aria-live="polite">
                 <div class="p10-prevent-inner">
-                  <div class="p10-prevent">落實 <strong>20-20-20 護眼</strong>（每 20 分鐘遠眺 6 公尺 20 秒），螢幕距眼 <strong>50–70 公分</strong>、上緣齊平或略低於視線。</div>
+                  <div class="p10-prevent">落實 <strong>20-20-20 護眼</strong>（每 20 分鐘遠眺 6 公尺外 20 秒），螢幕距眼 <strong>50–70 公分</strong>且略低於視線。</div>
                 </div>
               </div>
             </div>
@@ -2286,7 +2394,7 @@
               <line x1="16" y1="34" x2="32" y2="34" stroke="#111827" stroke-width="4" stroke-linecap="round" />
               <line x1="19" y1="52" x2="37" y2="52" stroke="#DC2626" stroke-width="5" stroke-linecap="round" />
               <line x1="16" y1="70" x2="32" y2="70" stroke="#111827" stroke-width="4" stroke-linecap="round" />
-              <!-- 右側：手掌與手腕正中神經壓迫紅環 -->
+              <!-- 右側：手掌與手腕神經壓迫紅環 -->
               <path d="M58 88 V66 L48 56 C45 53 48 48 52 50 L58 55 V29 C58 23 64 21 72 21 C80 21 86 24 86 30 V60 C86 68 82 72 78 75 V88" fill="none" stroke="#111827" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
               <line x1="68" y1="22" x2="68" y2="44" stroke="#111827" stroke-width="3.5" stroke-linecap="round" />
               <line x1="77" y1="24" x2="77" y2="45" stroke="#111827" stroke-width="3.5" stroke-linecap="round" />
@@ -2294,10 +2402,10 @@
             </svg>
             <div class="p10-copy">
               <div class="p10-disease">腕隧道與頸腰椎勞損</div>
-              <div class="p10-symptom">反覆鍵鼠壓迫正中神經致手腕麻痛（職安署以日暴露 4 小時認定）；久坐低頭易科技頸與椎間盤突出。</div>
+              <div class="p10-symptom">反覆打字用滑鼠會壓迫手腕神經造成麻痛；久坐低頭也易造成肩頸僵硬與腰椎受傷。</div>
               <div class="p10-prevent-wrap" aria-live="polite">
                 <div class="p10-prevent-inner">
-                  <div class="p10-prevent">每 <strong>30–50 分鐘</strong>起身伸展、手腕平直不懸空；架高螢幕並調椅高使膝肘呈 90 度。</div>
+                  <div class="p10-prevent">每 <strong>30–50 分鐘</strong>起身伸展、手腕保持平直不懸空；架高螢幕並調好椅高，讓膝肘呈 90 度。</div>
                 </div>
               </div>
             </div>
@@ -2312,10 +2420,10 @@
             </svg>
             <div class="p10-copy">
               <div class="p10-disease">噪音聽損・粉塵與熱危害</div>
-              <div class="p10-symptom">8 小時逾 <strong>85 分貝</strong>半年以上致不可逆聽損；二氧化矽致塵肺症；戶外高溫易熱衰竭或橫紋肌溶解。</div>
+              <div class="p10-symptom">長期處於 <strong>85 分貝</strong>以上噪音會傷聽力；吸入工地粉塵傷肺，高溫作業容易中暑或熱衰竭。</div>
               <div class="p10-prevent-wrap" aria-live="polite">
                 <div class="p10-prevent-inner">
-                  <div class="p10-prevent">依危害控制五層級（消除→取代→工程→行政→PPE）優先隔離危害，戴耳罩護具；高溫定時補水並守耳溫 38°C 停工紅線。</div>
+                  <div class="p10-prevent">優先從環境隔離危害並戴好耳罩與<strong>安全防護具</strong>；高溫定時補水，體溫過高立即停工休息。</div>
                 </div>
               </div>
             </div>
@@ -2329,19 +2437,19 @@
             </svg>
             <div class="p10-copy">
               <div class="p10-disease">過勞・代謝異常與身心耗竭</div>
-              <div class="p10-symptom">職安署爭議職業病鑑定前三：腦心血管 <strong>29.2%</strong>、肌肉骨骼 <strong>27.1%</strong>、精神 <strong>22.9%</strong>；聯安 2025 超音波脂肪肝檢出率達 <strong>64%</strong>（抽血異常僅 10%）。</div>
+              <div class="p10-symptom">長期高壓與輪班易引發心血管、肌肉與心理耗竭；健檢統計工程師<strong>脂肪肝檢出率達 64%</strong>。</div>
               <div class="p10-prevent-wrap" aria-live="polite">
                 <div class="p10-prevent-inner">
-                  <div class="p10-prevent">健檢加做腹部超音波並保留出勤／on-call 紀錄；<strong>2025.12 職安法</strong>納職場霸凌防範，<strong>2028 年起</strong>夜班滿 700 小時強制公假健檢；全台 <strong>19 家</strong>職傷專責醫院可就醫鑑定。</div>
+                  <div class="p10-prevent">健檢加做腹部超音波並留存工時紀錄；善用<strong>夜班定期健檢、職場霸凌防制</strong>與職傷醫療資源。</div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div class="source-corner">資料來源：勞動部職安署 (2025–2026) / 聯安健檢大數據 (2025) / IARC</div>
+        <div class="source-corner">資料來源：勞動部職安署 (2025–2026) / 聯安健檢大數據 (2025)</div>
       </section>
 
-      <!-- P11: 職人訪談 - 主角檔案（保留佔位文案與圖片降級框不動） -->
+      <!-- P11: 職人訪談 - 主角檔案（極簡幾何照片預留框＋現代口吻欄位提示） -->
       <section class="slide" data-page="11">
         <header class="slide-header accent-cobalt">
           <div class="chapter-label">04　職人訪談</div>
@@ -2349,17 +2457,29 @@
         </header>
         <h2 class="slide-title">聽見第一線的真實聲音</h2>
         <div class="p11-grid">
-          <div class="photo-box" style="max-height:none;">
-            <img src="images/interview.jpg" alt="工程師訪談與工作現場照片" onerror="this.parentElement.classList.add('missing')" />
+          <div class="photo-box p11-photo-box missing" style="max-height:none;">
+            <img src="images/interview.jpg" alt="工程師訪談與工作現場照片" onload="this.parentElement.classList.remove('missing')" onerror="this.parentElement.classList.add('missing')" />
             <div class="photo-fallback">
-              <div class="fallback-theme">建議照片：訪談合照或工作現場</div>
-              <div class="fallback-file">images/interview.jpg</div>
+              <svg class="p11-placeholder-svg" viewBox="0 0 160 160" aria-hidden="true">
+                <!-- 四角取景框線 -->
+                <polyline points="18,40 18,18 40,18" fill="none" stroke="#1D4ED8" stroke-width="2.5" />
+                <polyline points="120,18 142,18 142,40" fill="none" stroke="#1D4ED8" stroke-width="2.5" />
+                <polyline points="18,120 18,142 40,142" fill="none" stroke="#1D4ED8" stroke-width="2.5" />
+                <polyline points="120,142 142,142 142,120" fill="none" stroke="#1D4ED8" stroke-width="2.5" />
+                <!-- 幾何人物與鏡頭輔助線 -->
+                <circle cx="80" cy="60" r="20" fill="none" stroke="#111827" stroke-width="2.5" />
+                <path d="M44 126 C44 102 60 90 80 90 C100 90 116 102 116 126" fill="none" stroke="#111827" stroke-width="2.5" />
+                <line x1="80" y1="26" x2="80" y2="34" stroke="#8091A5" stroke-width="2" />
+                <line x1="26" y1="80" x2="34" y2="80" stroke="#8091A5" stroke-width="2" />
+                <line x1="126" y1="80" x2="134" y2="80" stroke="#8091A5" stroke-width="2" />
+              </svg>
+              <div class="p11-placeholder-label">訪談照片預留位</div>
             </div>
           </div>
           <div class="p11-table">
             <div class="p11-row"><div class="p11-key">職稱領域</div><div class="p11-val">＿＿ 領域資深工程師</div></div>
             <div class="p11-row"><div class="p11-key">實務年資</div><div class="p11-val">入行 ＿＿ 年</div></div>
-            <div class="p11-row"><div class="p11-key">核心任務</div><div class="p11-val">日常負責之主力業務</div></div>
+            <div class="p11-row"><div class="p11-key">核心任務</div><div class="p11-val">日常負責的主力工作</div></div>
             <div class="p11-row"><div class="p11-key">代表專案</div><div class="p11-val">最具代表性的實作成果</div></div>
           </div>
         </div>
@@ -2388,7 +2508,7 @@
             </div>
             <div class="p12-card is-bitter">
               <div class="p12-card-topic">苦｜最真實的工作難關</div>
-              <div class="p12-card-note">面對高壓死線與學生想像的落差</div>
+              <div class="p12-card-note">趕專案期限的壓力與學生想像的落差</div>
             </div>
           </div>
 
@@ -2438,57 +2558,60 @@
       const vernierFill = document.getElementById("vernier-fill");
       const edgePrev = document.getElementById("edge-prev");
       const edgeNext = document.getElementById("edge-next");
+      const navControls = document.getElementById("nav-controls");
+      const navPrev = document.getElementById("nav-prev");
+      const navNext = document.getElementById("nav-next");
 
       let currentIdx = 0;
       let leaveTimer = null;
       let lastWheelAt = 0;
       const WHEEL_COOLDOWN_MS = 850;
 
-      // P3 台灣 104 薪資與領域實務結構化資料
+      // P3 台灣 104 薪資與領域實務結構化資料（國中生白話版）
       const P3_DATA = [
         {
           tag: "軟體資訊",
           x: 220,
           parts: [
-            "開發軟體、SRE 系統維運、LLM／RAG 與資安防護；非主管演算法工程師年薪中位數約 ",
+            "開發網站與 App、維持系統穩定、打造 AI 應用與資安防護；演算法工程師年薪多在 ",
             { strong: "141 萬" },
-            "（104 2026）。"
+            "左右。"
           ]
         },
         {
           tag: "電機硬體",
           x: 625,
           parts: [
-            "上游 IC 設計（類比年薪中位數 ",
+            "負責晶片設計（類比年薪約 ",
             { strong: "172 萬" },
             "、數位約 ",
             { strong: "120 萬" },
-            "）、韌體（",
+            "）、韌體開發（約 ",
             { strong: "136 萬" },
-            "）與 FAE 客戶技術導入。"
+            "）與客戶技術支援。"
           ]
         },
         {
           tag: "製程製造",
           x: 1045,
           parts: [
-            "晶圓黃光／薄膜／蝕刻／擴散（PE／EE，設備中位數約 ",
+            "負責晶圓製造與機台維護（設備工程師年薪約 ",
             { strong: "80 萬" },
-            "）與機械自動化，守護良率與機台穩定。"
+            "）及自動化產線，守護產品良率與運作穩定。"
           ]
         },
         {
           tag: "土木・化工・環工",
           x: 1475,
           parts: [
-            "橋梁道路監造、化工材料量產放大與環評污染防治，肩負法定公共安全與環保合規責任。"
+            "負責橋梁道路監造、新材料工廠量產與環境污染防治，直接守護大家的公共安全與生活環境。"
           ]
         }
       ];
 
       const P4_DEFAULT_TEXT = "寫規格、同儕審查、跨部門協作缺一不可";
       const P5_DEFAULT_TAG = "跨軌養成與入職培訓";
-      const P5_DEFAULT_NOTE = "研發、IC、AI 與材料職常見碩士學歷；入職多經 1–3 個月培訓與師徒制（如台積電 NTC 機台訓練、美光 NTP）。";
+      const P5_DEFAULT_NOTE = "研發、晶片、AI 與材料等職位常見碩士學歷；入職多經 1–3 個月大廠實作新人訓與師徒制，由資深前輩帶領上手。";
 
       // 滑鼠／觸控點擊後釋放焦點，確保 Space 鍵永遠能順利翻頁
       function releaseClickFocus(el) {
@@ -2586,10 +2709,16 @@
         const pct = (((currentIdx + 1) / slides.length) * 100).toFixed(2) + "%";
         vernierFill.style.width = pct;
         const page = slides[currentIdx].dataset.page;
-        vernierFill.classList.toggle("is-alert", page === "09" || page === "10");
+        const isAlert = page === "09" || page === "10";
+        vernierFill.classList.toggle("is-alert", isAlert);
+        if (navControls) navControls.classList.toggle("is-alert", isAlert);
 
-        edgePrev.classList.toggle("disabled", currentIdx === 0);
-        edgeNext.classList.toggle("disabled", currentIdx === slides.length - 1);
+        const isFirst = currentIdx === 0;
+        const isLast = currentIdx === slides.length - 1;
+        edgePrev.classList.toggle("disabled", isFirst);
+        edgeNext.classList.toggle("disabled", isLast);
+        if (navPrev) navPrev.disabled = isFirst;
+        if (navNext) navNext.disabled = isLast;
       }
 
       function goToSlide(idx, direction) {
@@ -2631,13 +2760,27 @@
         }, 280);
       }
 
-      // 隱形左／右 8% 邊緣翻頁
+      // 隱形左／右 8% 邊緣翻頁與右下角細線翻頁鈕
       edgePrev.addEventListener("click", () => {
         if (currentIdx > 0) goToSlide(currentIdx - 1, "prev");
       });
       edgeNext.addEventListener("click", () => {
         if (currentIdx < slides.length - 1) goToSlide(currentIdx + 1, "next");
       });
+      if (navPrev) {
+        navPrev.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (currentIdx > 0) goToSlide(currentIdx - 1, "prev");
+          releaseClickFocus(this);
+        });
+      }
+      if (navNext) {
+        navNext.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (currentIdx < slides.length - 1) goToSlide(currentIdx + 1, "next");
+          releaseClickFocus(this);
+        });
+      }
 
       // 滑鼠滾輪換頁（850ms 冷卻＋忽略微小慣性殘餘）
       window.addEventListener("wheel", (e) => {
