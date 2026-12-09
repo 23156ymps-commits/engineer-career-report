@@ -112,7 +112,11 @@
     .p11-target,
     .p12-card,
     .story-card,
-    .safety-btn,
+    .pres-chap-btn,
+    .pres-tool-btn,
+    .pres-step-btn,
+    .pres-counter-btn,
+    .pres-drawer-item,
     svg text {
       -webkit-tap-highlight-color: transparent;
       user-select: none;
@@ -159,7 +163,7 @@
       display: none !important;
     }
 
-    /* 頂部進度條與幕次 */
+    /* 頂部進度條與極簡透明簡報導覽控制列 */
     .top-progress-track {
       position: fixed;
       top: 0;
@@ -167,7 +171,7 @@
       width: 100%;
       height: 3px;
       background: rgba(148, 163, 184, 0.18);
-      z-index: 90;
+      z-index: 110;
       pointer-events: none;
     }
 
@@ -182,71 +186,319 @@
       background: linear-gradient(90deg, var(--alert), #F97316);
     }
 
-    .act-counter-badge {
+    .pres-nav {
       position: fixed;
-      top: 14px;
-      right: 22px;
-      z-index: 88;
-      pointer-events: none;
+      top: 3px;
+      left: 0;
+      right: 0;
+      height: 50px;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.72);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 240ms ease, border-color 240ms ease;
+    }
+
+    html[data-theme="daylight"] .pres-nav {
+      background: rgba(247, 247, 245, 0.88);
+      border-bottom-color: rgba(15, 23, 42, 0.12);
+    }
+
+    .pres-nav-inner {
+      max-width: 1640px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 clamp(14px, 3vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pres-brand-mobile {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pres-brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cobalt);
+      box-shadow: 0 0 8px var(--cobalt);
+      flex-shrink: 0;
+    }
+
+    .pres-nav.is-alert .pres-brand-dot {
+      background: var(--alert);
+      box-shadow: 0 0 8px var(--alert);
+    }
+
+    .pres-chapters {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .pres-chap-btn {
+      appearance: none;
+      position: relative;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
       font-size: 14px;
       font-weight: 700;
-      letter-spacing: 0.14em;
-      color: var(--ink-muted);
-      opacity: 0.5;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(15, 23, 42, 0.42);
-      border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(6px);
-    }
-
-    html[data-theme="daylight"] .act-counter-badge {
-      background: rgba(255, 255, 255, 0.72);
-    }
-
-    /* 右下極隱蔽安全控制開關 */
-    .safety-dock {
-      position: fixed;
-      right: 14px;
-      bottom: 12px;
-      z-index: 95;
-      display: flex;
-      gap: 6px;
-      padding: 6px;
-      border-radius: 10px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      backdrop-filter: blur(8px);
-      opacity: 0.12;
-      transition: opacity 220ms ease;
-    }
-
-    .safety-dock:hover,
-    .safety-dock:focus-within {
-      opacity: 0.85;
-    }
-
-    .safety-btn {
-      appearance: none;
-      border: 1px solid var(--border-strong);
-      background: var(--key-bg);
-      color: var(--ink-secondary);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 5px 9px;
-      border-radius: 6px;
+      letter-spacing: 0.04em;
+      padding: 8px 11px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: border-color 160ms ease, color 160ms ease, transform 120ms ease;
+      white-space: nowrap;
+      transition: color 160ms ease, background-color 160ms ease;
     }
 
-    .safety-btn:hover {
+    .pres-chap-btn:hover {
+      color: var(--ink-primary);
+      background: rgba(148, 163, 184, 0.10);
+    }
+
+    .pres-chap-btn.is-active {
+      color: var(--ink-primary);
+      background: rgba(59, 130, 246, 0.14);
+    }
+
+    .pres-chap-btn.is-active::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--cobalt);
+    }
+
+    .pres-nav.is-alert .pres-chap-btn.is-active {
+      background: rgba(239, 68, 68, 0.14);
+    }
+
+    .pres-nav.is-alert .pres-chap-btn.is-active::after {
+      background: var(--alert);
+    }
+
+    html[data-theme="daylight"] .pres-chap-btn.is-active {
+      color: var(--cobalt-deep);
+      background: rgba(29, 78, 216, 0.10);
+    }
+
+    html[data-theme="daylight"] .pres-nav.is-alert .pres-chap-btn.is-active {
+      color: var(--alert-deep);
+      background: rgba(220, 38, 38, 0.10);
+    }
+
+    .pres-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pres-tool-btn,
+    .pres-step-btn,
+    .pres-counter-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.52);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      opacity: 0.86;
+      transition: opacity 160ms ease, border-color 160ms ease, color 160ms ease, background-color 160ms ease, transform 120ms ease;
+    }
+
+    html[data-theme="daylight"] .pres-tool-btn,
+    html[data-theme="daylight"] .pres-step-btn,
+    html[data-theme="daylight"] .pres-counter-btn {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: rgba(15, 23, 42, 0.18);
+    }
+
+    .pres-tool-btn:hover,
+    .pres-step-btn:hover:not(:disabled),
+    .pres-counter-btn:hover {
+      opacity: 1;
       color: var(--ink-primary);
       border-color: var(--cobalt);
     }
 
-    .safety-btn:active {
-      transform: translateY(1px);
+    .pres-tool-btn.is-on {
+      border-color: rgba(59, 130, 246, 0.45);
+      color: var(--ink-primary);
+    }
+
+    .pres-tool-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .pres-step-btn {
+      min-width: 34px;
+      padding: 5px 8px;
+    }
+
+    .pres-step-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+
+    .pres-counter-btn {
+      min-width: 88px;
+      color: var(--ink-primary);
+      letter-spacing: 0.1em;
+      opacity: 0.94;
+    }
+
+    .pres-counter-btn[aria-expanded="true"] {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .pres-caret {
+      font-size: 11px;
+      opacity: 0.78;
+      transition: transform 180ms ease;
+    }
+
+    .pres-counter-btn[aria-expanded="true"] .pres-caret {
+      transform: rotate(180deg);
+    }
+
+    .pres-drawer {
+      position: fixed;
+      top: 58px;
+      right: clamp(14px, 3vw, 48px);
+      width: min(370px, calc(100vw - 24px));
+      max-height: min(74vh, 560px);
+      overflow-y: auto;
+      z-index: 105;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1.5px solid var(--border-strong);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 22px 48px rgba(4, 8, 18, 0.58);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pres-drawer[hidden] {
+      display: none !important;
+    }
+
+    html[data-theme="daylight"] .pres-drawer {
+      background: rgba(255, 255, 255, 0.97);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+    }
+
+    .pres-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .pres-drawer-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pres-drawer-group-title {
+      padding: 4px 8px 2px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--cobalt);
+    }
+
+    .pres-drawer-group-title.is-alert {
+      color: var(--alert);
+    }
+
+    .pres-drawer-item {
+      appearance: none;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+    }
+
+    .pres-drawer-item:hover {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--ink-primary);
+    }
+
+    .pres-drawer-item.is-active {
+      background: var(--cobalt-soft);
+      border-color: var(--cobalt);
+      color: var(--ink-primary);
+      font-weight: 800;
+    }
+
+    .pres-drawer-item.is-alert.is-active {
+      background: var(--alert-soft);
+      border-color: var(--alert);
+    }
+
+    .pres-drawer-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      min-width: 22px;
+    }
+
+    .pres-drawer-item.is-active .pres-drawer-num {
+      color: var(--amber-bright);
+    }
+
+    html[data-theme="daylight"] .pres-drawer-item.is-active .pres-drawer-num {
+      color: var(--cobalt);
     }
 
     /* 主敘事容器與 15 幕共用版型 */
@@ -262,13 +514,9 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: clamp(24px, 3.2vh, 46px) clamp(18px, 4.2vw, 84px);
-      margin-bottom: clamp(44px, 7vh, 88px);
-      position: relative;
-    }
-
-    .act:last-child {
+      padding: calc(54px + clamp(14px, 2vh, 26px)) clamp(18px, 4.2vw, 84px) clamp(16px, 2.2vh, 30px);
       margin-bottom: 0;
+      position: relative;
     }
 
     .act-inner {
@@ -310,13 +558,6 @@
       background: currentColor;
       box-shadow: 0 0 10px currentColor;
       flex-shrink: 0;
-    }
-
-    .act-index {
-      font-size: clamp(15px, 1.05vw, 19px);
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--ink-muted);
     }
 
     .act-title {
@@ -522,14 +763,46 @@
       grid-template-columns: 1.15fr 0.85fr;
       gap: clamp(24px, 4vw, 64px);
       align-items: center;
-      min-height: clamp(380px, 60vh, 640px);
+      min-height: clamp(380px, 60vh, 620px);
     }
 
     .p01-copy {
+      position: relative;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: clamp(16px, 2.2vh, 26px);
+      gap: clamp(14px, 2vh, 22px);
+      max-width: 680px;
+      padding: clamp(18px, 2.4vw, 28px);
+      border-radius: 18px;
+      background: rgba(11, 17, 32, 0.56);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    html[data-theme="daylight"] .p01-copy {
+      background: rgba(255, 255, 255, 0.80);
+      border-color: rgba(15, 23, 42, 0.10);
+    }
+
+    .p01-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.48);
+      color: var(--amber-bright);
+      font-size: clamp(14px, 1.05vw, 18px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    html[data-theme="daylight"] .p01-kicker {
+      color: var(--amber);
     }
 
     .p01-title {
@@ -556,24 +829,31 @@
     }
 
     .p01-def {
-      font-size: clamp(21px, 1.7vw, 32px);
+      font-size: clamp(20px, 1.6vw, 30px);
       font-weight: 500;
       line-height: 1.48;
       color: var(--ink-secondary);
-      padding-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid var(--border-subtle);
       text-wrap: pretty;
     }
 
-    .p01-meta {
-      font-size: clamp(16px, 1.15vw, 21px);
+    .p01-topics {
+      font-size: clamp(14px, 1.02vw, 18px);
       font-weight: 700;
-      color: var(--amber-bright);
-      letter-spacing: 0.08em;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
     }
 
-    html[data-theme="daylight"] .p01-meta {
-      color: var(--amber);
+    .p01-start-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: clamp(14px, 0.98vw, 17px);
+      font-weight: 700;
+      color: var(--cobalt);
+      letter-spacing: 0.06em;
     }
 
     .p01-visual {
@@ -1983,14 +2263,14 @@
       opacity: 0.72;
     }
 
-    /* ================= 矮視窗筆電精準收斂（1366x650 / 1280x600 等 125%–150% DPI 縮放） ================= */
-    @media (max-height: 760px) and (min-width: 1025px) {
+    /* ================= 矮視窗筆電／教室投影收斂（1280x720 / 1366x768 等） ================= */
+    @media (max-height: 775px) and (min-width: 1025px) {
       .act {
-        padding: 16px clamp(20px, 3.6vw, 64px);
+        padding: 60px clamp(20px, 3.6vw, 64px) 12px;
       }
 
       .act-inner {
-        gap: 10px;
+        gap: 9px;
       }
 
       .act-header {
@@ -1998,28 +2278,41 @@
       }
 
       .act-title {
-        font-size: clamp(28px, 2.65vw, 44px);
+        font-size: clamp(26px, 2.5vw, 42px);
+      }
+
+      .act-subtitle {
+        font-size: clamp(16px, 1.2vw, 21px);
       }
 
       .p01-layout,
       .p15-grid {
-        min-height: 400px;
+        min-height: 390px;
+      }
+
+      .p01-copy {
+        gap: 11px;
+        padding: 16px 20px;
       }
 
       .flip-card-inner {
-        min-height: 270px;
+        min-height: 260px;
       }
 
       .flip-face {
         padding: 18px 22px;
       }
 
+      .p03-stage {
+        padding: 16px 22px;
+      }
+
       .p03-visual-box {
-        height: 220px;
+        height: 210px;
       }
 
       .phone-3d-stage {
-        height: 290px;
+        height: 280px;
       }
 
       .phone-stack {
@@ -2027,16 +2320,30 @@
         height: 196px;
       }
 
+      .p05-pipeline-box {
+        padding: 10px 18px;
+      }
+
       .p05-svg {
-        max-height: 175px;
+        max-height: 168px;
+      }
+
+      .p05-readout,
+      .p05-stat-box {
+        padding: 14px 18px;
+      }
+
+      .p06-card {
+        padding: 15px 18px;
+        gap: 8px;
       }
 
       .p08-photo {
-        height: 245px;
+        height: 235px;
       }
 
       .p10-photo {
-        height: 200px;
+        height: 190px;
       }
 
       .p10-risk-list li {
@@ -2044,16 +2351,20 @@
         font-size: 15px;
       }
 
+      .p10-anchor {
+        padding: 10px 18px;
+      }
+
       .p11-scan-box {
-        height: 300px;
+        height: 290px;
       }
 
       .p11-flip-inner {
-        min-height: 240px;
+        min-height: 230px;
       }
 
       .p12-hero {
-        max-height: 165px;
+        max-height: 155px;
       }
 
       .p12-card {
@@ -2061,17 +2372,25 @@
       }
 
       .p13-photo {
-        min-height: 280px;
+        min-height: 270px;
       }
 
       .story-card {
-        min-height: 160px;
+        min-height: 155px;
         padding: 14px 18px;
       }
     }
 
     /* ================= 平板與手機響應式斷點 ================= */
     @media (max-width: 1024px) {
+      .pres-chapters {
+        display: none;
+      }
+
+      .pres-brand-mobile {
+        display: inline-flex;
+      }
+
       .p01-layout,
       .p03-panel,
       .p04-grid,
@@ -2108,11 +2427,52 @@
       }
 
       .act {
-        margin-bottom: 36px;
+        min-height: auto;
+        padding-top: 72px;
+        margin-bottom: 24px;
+      }
+
+      .act:last-child {
+        margin-bottom: 0;
       }
     }
 
     @media (max-width: 640px) {
+      .pres-nav {
+        height: 52px;
+      }
+
+      .pres-nav-inner {
+        padding: 0 12px;
+        gap: 8px;
+      }
+
+      .pres-brand-mobile {
+        font-size: 13px;
+      }
+
+      .pres-step-btn {
+        display: none;
+      }
+
+      .pres-tool-btn,
+      .pres-counter-btn {
+        min-height: 38px;
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      .pres-tool-label {
+        display: none;
+      }
+
+      .pres-drawer {
+        top: 58px;
+        left: 12px;
+        right: 12px;
+        width: auto;
+      }
+
       .p03-roster,
       .p06-stages,
       .p04-part-keys,
@@ -2165,8 +2525,8 @@
       #webgl-stage,
       #fallback-stage,
       .top-progress-track,
-      .act-counter-badge,
-      .safety-dock {
+      .pres-nav,
+      .pres-drawer {
         display: none !important;
       }
 
@@ -2220,11 +2580,89 @@
   <div class="top-progress-track" aria-hidden="true">
     <div class="top-progress-fill" id="top-progress-fill"></div>
   </div>
-  <div class="act-counter-badge" id="act-counter-badge" aria-live="polite">01 / 15</div>
 
-  <div class="safety-dock" role="region" aria-label="簡報顯示切換工具">
-    <button type="button" class="safety-btn" id="btn-theme-toggle">DARK / DAYLIGHT</button>
-    <button type="button" class="safety-btn" id="btn-3d-toggle">3D ON / OFF</button>
+  <nav class="pres-nav" id="pres-nav" aria-label="簡報章節導覽與顯示控制">
+    <div class="pres-nav-inner">
+      <div class="pres-brand-mobile" id="pres-brand-mobile">
+        <span class="pres-brand-dot" aria-hidden="true"></span>
+        <span>00 探索｜工程師職涯簡報</span>
+      </div>
+
+      <div class="pres-chapters" id="pres-chapters" role="navigation" aria-label="六大章節快速跳轉">
+        <button type="button" class="pres-chap-btn is-active" data-chapter-idx="0" data-target-act="0" aria-current="true">00 探索</button>
+        <button type="button" class="pres-chap-btn" data-chapter-idx="1" data-target-act="1">01 介紹養成</button>
+        <button type="button" class="pres-chap-btn" data-chapter-idx="2" data-target-act="7">02 工作環境</button>
+        <button type="button" class="pres-chap-btn" data-chapter-idx="3" data-target-act="9">03 危險職病</button>
+        <button type="button" class="pres-chap-btn" data-chapter-idx="4" data-target-act="11">04 AI與專訪</button>
+        <button type="button" class="pres-chap-btn" data-chapter-idx="5" data-target-act="14">05 結語</button>
+      </div>
+
+      <div class="pres-tools">
+        <button type="button" class="pres-tool-btn" id="btn-theme-toggle" title="切換教室日光／深色模式" aria-label="切換教室日光或深色模式" aria-pressed="false">
+          <svg class="pres-tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span class="pres-tool-label" id="theme-btn-label">日光</span>
+        </button>
+
+        <button type="button" class="pres-tool-btn is-on" id="btn-3d-toggle" title="開關 3D 立體背景（教室電腦效能保底）" aria-label="開關 3D 立體背景" aria-pressed="true">
+          <svg class="pres-tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2z"></path>
+            <path d="M12 22V12M20.5 7L12 12 3.5 7"></path>
+          </svg>
+          <span id="toggle-3d-label">3D 開</span>
+        </button>
+
+        <button type="button" class="pres-step-btn" id="btn-prev-act" title="上一幕 (↑ / ←)" aria-label="上一幕" disabled>‹</button>
+        <button type="button" class="pres-step-btn" id="btn-next-act" title="下一幕 (↓ / →)" aria-label="下一幕">›</button>
+
+        <button type="button" class="pres-counter-btn" id="btn-act-menu" aria-expanded="false" aria-controls="pres-drawer" aria-label="展開 15 幕簡報目錄">
+          <span id="act-counter-text" aria-live="polite">01 / 15</span>
+          <span class="pres-caret" aria-hidden="true">▾</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="pres-drawer" id="pres-drawer" role="dialog" aria-label="簡報 15 幕快速跳轉目錄" hidden>
+    <div class="pres-drawer-head">
+      <span>快速跳轉至指定幕次</span>
+      <span>ESC 關閉</span>
+    </div>
+    <div class="pres-drawer-group">
+      <div class="pres-drawer-group-title">00 職業探索</div>
+      <button type="button" class="pres-drawer-item is-active" data-jump-act="0"><span class="pres-drawer-num">01</span><span>工程師｜問題解決者</span></button>
+    </div>
+    <div class="pres-drawer-group">
+      <div class="pres-drawer-group-title">01 職業介紹與養成</div>
+      <button type="button" class="pres-drawer-item" data-jump-act="1"><span class="pres-drawer-num">02</span><span>打破三個常見刻板印象</span></button>
+      <button type="button" class="pres-drawer-item" data-jump-act="2"><span class="pres-drawer-num">03</span><span>工程師不只是寫程式</span></button>
+      <button type="button" class="pres-drawer-item" data-jump-act="3"><span class="pres-drawer-num">04</span><span>拆解一台手機：藏著幾種工程師？</span></button>
+      <button type="button" class="pres-drawer-item" data-jump-act="4"><span class="pres-drawer-num">05</span><span>每天都在跑的設計循環</span></button>
+      <button type="button" class="pres-drawer-item" data-jump-act="5"><span class="pres-drawer-num">06</span><span>養成過程：普高與技高雙軌</span></button>
+      <button type="button" class="pres-drawer-item" data-jump-act="6"><span class="pres-drawer-num">07</span><span>成為工程師的三道門檻</span></button>
+    </div>
+    <div class="pres-drawer-group">
+      <div class="pres-drawer-group-title">02 工作環境</div>
+      <button type="button" class="pres-drawer-item" data-jump-act="7"><span class="pres-drawer-num">08</span><span>從螢幕前到第一線現場</span></button>
+      <button type="button" class="pres-drawer-item" data-jump-act="8"><span class="pres-drawer-num">09</span><span>工作環境的三個面向</span></button>
+    </div>
+    <div class="pres-drawer-group">
+      <div class="pres-drawer-group-title is-alert">03 工作危險與職業病</div>
+      <button type="button" class="pres-drawer-item is-alert" data-jump-act="9"><span class="pres-drawer-num">10</span><span>光鮮背後的潛在危險</span></button>
+      <button type="button" class="pres-drawer-item is-alert" data-jump-act="10"><span class="pres-drawer-num">11</span><span>四大常見職業病與預防</span></button>
+    </div>
+    <div class="pres-drawer-group">
+      <div class="pres-drawer-group-title">04 未來趨勢與專訪</div>
+      <button type="button" class="pres-drawer-item" data-jump-act="11"><span class="pres-drawer-num">12</span><span>AI 時代，工程師會被取代嗎？</span></button>
+      <button type="button" class="pres-drawer-item" data-jump-act="12"><span class="pres-drawer-num">13</span><span>實案專訪：受訪工程師檔案</span></button>
+      <button type="button" class="pres-drawer-item" data-jump-act="13"><span class="pres-drawer-num">14</span><span>實案專訪：真實案例與工作甘苦</span></button>
+    </div>
+    <div class="pres-drawer-group">
+      <div class="pres-drawer-group-title">05 結語</div>
+      <button type="button" class="pres-drawer-item" data-jump-act="14"><span class="pres-drawer-num">15</span><span>保持好奇，動手解決問題</span></button>
+    </div>
   </div>
 
   <main class="acts-container" id="acts-container">
@@ -2233,15 +2671,16 @@
       <div class="act-inner">
         <header class="act-header">
           <div class="act-chapter"><span class="act-chapter-dot"></span>00　職業探索</div>
-          <div class="act-index">01 / 15</div>
         </header>
         <div class="p01-layout">
           <div class="p01-copy">
+            <div class="p01-kicker">國中職業探索 3D 互動簡報</div>
             <h1 class="p01-title">工程師</h1>
             <div class="p01-rule"></div>
             <p class="p01-lead">把想像變成現實的問題解決者</p>
             <p class="p01-def">用科學和數學當工具，在時間、預算與安全的限制下，做出真正能解決問題的東西。</p>
-            <div class="p01-meta">國中職業探索報告</div>
+            <div class="p01-topics">涵蓋：破除迷思 ・ 五大領域 ・ 升學雙軌 ・ 職安風險 ・ AI 未來 ・ 實案專訪</div>
+            <div class="p01-start-hint">滑動滾輪或按 → / ↓ 開始簡報</div>
           </div>
           <div class="p01-visual">
             <svg class="p01-blueprint-svg" viewBox="0 0 460 460" aria-hidden="true">
@@ -2264,7 +2703,6 @@
       <div class="act-inner">
         <header class="act-header">
           <div class="act-chapter"><span class="act-chapter-dot"></span>01　職業介紹與養成</div>
-          <div class="act-index">02 / 15</div>
         </header>
         <h2 class="act-title">打破三個常見刻板印象</h2>
         <div class="p02-grid">
@@ -2324,7 +2762,6 @@
       <div class="act-inner">
         <header class="act-header">
           <div class="act-chapter"><span class="act-chapter-dot"></span>01　職業介紹與養成</div>
-          <div class="act-index">03 / 15</div>
         </header>
         <h2 class="act-title">工程師不只是寫程式</h2>
         <div class="p03-console">
@@ -2424,7 +2861,6 @@
       <div class="act-inner">
         <header class="act-header">
           <div class="act-chapter"><span class="act-chapter-dot"></span>01　職業介紹與養成</div>
-          <div class="act-index">04 / 15</div>
         </header>
         <h2 class="act-title">拆解一台手機：藏著幾種工程師？</h2>
         <div class="p04-grid">
@@ -2498,7 +2934,6 @@
       <div class="act-inner">
         <header class="act-header">
           <div class="act-chapter"><span class="act-chapter-dot"></span>01　職業介紹與養成</div>
-          <div class="act-index">05 / 15</div>
         </header>
         <h2 class="act-title">每天都在跑的設計循環</h2>
         <div class="p05-wrap">
@@ -2594,7 +3029,6 @@
       <div class="act-inner">
         <header class="act-header">
           <div class="act-chapter"><span class="act-chapter-dot"></span>01　職業介紹與養成</div>
-          <div class="act-index">06 / 15</div>
         </header>
         <h2 class="act-title">養成過程：普高與技高雙軌</h2>
         <div class="p06-wrap">
@@ -2668,7 +3102,6 @@
       <div class="act-inner">
         <header class="act-header">
           <div class="act-chapter"><span class="act-chapter-dot"></span>01　職業介紹與養成</div>
-          <div class="act-index">07 / 15</div>
         </header>
         <h2 class="act-title">成為工程師的三道門檻</h2>
         <div class="p07-wrap">
@@ -2704,7 +3137,6 @@
       <div class="act-inner">
         <header class="act-header">
           <div class="act-chapter"><span class="act-chapter-dot"></span>02　工作環境</div>
-          <div class="act-index">08 / 15</div>
         </header>
         <h2 class="act-title">從螢幕前到第一線現場</h2>
         <div class="p08-grid">
@@ -2742,7 +3174,6 @@
       <div class="act-inner">
         <header class="act-header">
           <div class="act-chapter"><span class="act-chapter-dot"></span>02　工作環境</div>
-          <div class="act-index">09 / 15</div>
         </header>
         <h2 class="act-title">工作環境的三個面向</h2>
         <div class="p09-wrap">
@@ -2806,7 +3237,6 @@
       <div class="act-inner">
         <header class="act-header">
           <div class="act-chapter"><span class="act-chapter-dot"></span>03　工作危險與職業病</div>
-          <div class="act-index">10 / 15</div>
         </header>
         <h2 class="act-title">光鮮背後的潛在危險</h2>
         <p class="act-subtitle">先分清楚兩種風險：馬上發生的「職業災害」 vs. 長期累積的「職業病」</p>
@@ -2875,7 +3305,6 @@
       <div class="act-inner">
         <header class="act-header">
           <div class="act-chapter"><span class="act-chapter-dot"></span>03　工作危險與職業病</div>
-          <div class="act-index">11 / 15</div>
         </header>
         <h2 class="act-title">四大常見職業病與預防</h2>
         <div class="p11-layout">
@@ -2997,7 +3426,6 @@
       <div class="act-inner">
         <header class="act-header">
           <div class="act-chapter"><span class="act-chapter-dot"></span>04　未來趨勢與專訪</div>
-          <div class="act-index">12 / 15</div>
         </header>
         <h2 class="act-title">AI 時代，工程師會被取代嗎？</h2>
         <div class="p12-wrap">
@@ -3032,7 +3460,6 @@
       <div class="act-inner">
         <header class="act-header">
           <div class="act-chapter"><span class="act-chapter-dot"></span>04　未來趨勢與專訪</div>
-          <div class="act-index">13 / 15</div>
         </header>
         <h2 class="act-title" id="p13-slide-title">實案專訪：受訪工程師檔案</h2>
         <div class="p13-grid">
@@ -3061,7 +3488,6 @@
       <div class="act-inner">
         <header class="act-header">
           <div class="act-chapter"><span class="act-chapter-dot"></span>04　未來趨勢與專訪</div>
-          <div class="act-index">14 / 15</div>
         </header>
         <h2 class="act-title" id="p14-slide-title">實案專訪：真實案例與工作甘苦</h2>
         <div class="p14-grid" id="p14-cards-grid"></div>
@@ -3073,7 +3499,6 @@
       <div class="act-inner">
         <header class="act-header">
           <div class="act-chapter"><span class="act-chapter-dot"></span>05　結語</div>
-          <div class="act-index">15 / 15</div>
         </header>
         <div class="p15-grid">
           <div class="p15-copy">
@@ -3154,7 +3579,17 @@
       const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const acts = Array.from(document.querySelectorAll(".act"));
       const progressFill = document.getElementById("top-progress-fill");
-      const counterBadge = document.getElementById("act-counter-badge");
+      const presNav = document.getElementById("pres-nav");
+      const presBrandLabel = document.querySelector("#pres-brand-mobile span:last-child");
+      const counterText = document.getElementById("act-counter-text");
+      const chapBtns = Array.from(document.querySelectorAll(".pres-chap-btn"));
+      const drawer = document.getElementById("pres-drawer");
+      const actMenuBtn = document.getElementById("btn-act-menu");
+      const drawerItems = Array.from(document.querySelectorAll(".pres-drawer-item"));
+      const prevActBtn = document.getElementById("btn-prev-act");
+      const nextActBtn = document.getElementById("btn-next-act");
+      const ACT_TO_CHAPTER = [0, 1, 1, 1, 1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 5];
+      const CHAPTER_NAMES = ["00 探索", "01 介紹養成", "02 工作環境", "03 危險職病", "04 AI與專訪", "05 結語"];
 
       // 全域防卡鍵鐵律：點擊頁內互動元件後釋放焦點，確保 Space / 方向鍵隨時翻頁
       function releaseFocus(el) {
@@ -3187,17 +3622,32 @@
       }
 
       // =======================================================================
-      // 1. 角落救命開關：DARK / DAYLIGHT 與 3D ON / OFF
+      // 1. 頂部顯示控制：日光／深色切換與 3D ON / OFF + 目錄抽屜
       // =======================================================================
       const themeBtn = document.getElementById("btn-theme-toggle");
+      const themeBtnLabel = document.getElementById("theme-btn-label");
       const toggle3dBtn = document.getElementById("btn-3d-toggle");
+      const toggle3dLabel = document.getElementById("toggle-3d-label");
       let is3dEnabled = true;
 
+      function syncThemeButton(theme) {
+        const isDaylight = theme === "daylight";
+        if (themeBtn) {
+          themeBtn.setAttribute("aria-pressed", isDaylight ? "true" : "false");
+          themeBtn.classList.toggle("is-on", isDaylight);
+        }
+        if (themeBtnLabel) {
+          themeBtnLabel.textContent = isDaylight ? "深色" : "日光";
+        }
+      }
+
       if (themeBtn) {
+        syncThemeButton(document.documentElement.getAttribute("data-theme") || "dark");
         themeBtn.addEventListener("click", function () {
           const root = document.documentElement;
           const next = root.getAttribute("data-theme") === "daylight" ? "dark" : "daylight";
           root.setAttribute("data-theme", next);
+          syncThemeButton(next);
           releaseFocus(this);
         });
       }
@@ -3206,7 +3656,29 @@
         toggle3dBtn.addEventListener("click", function () {
           is3dEnabled = !is3dEnabled;
           document.documentElement.setAttribute("data-3d", is3dEnabled ? "on" : "off");
+          this.setAttribute("aria-pressed", is3dEnabled ? "true" : "false");
+          this.classList.toggle("is-on", is3dEnabled);
+          if (toggle3dLabel) toggle3dLabel.textContent = is3dEnabled ? "3D 開" : "3D 關";
           releaseFocus(this);
+        });
+      }
+
+      function setDrawerOpen(open) {
+        if (!drawer || !actMenuBtn) return;
+        drawer.hidden = !open;
+        actMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      if (actMenuBtn && drawer) {
+        actMenuBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          setDrawerOpen(drawer.hidden);
+          releaseFocus(this);
+        });
+        document.addEventListener("click", (e) => {
+          if (!drawer.hidden && !drawer.contains(e.target) && !actMenuBtn.contains(e.target)) {
+            setDrawerOpen(false);
+          }
         });
       }
 
@@ -3504,13 +3976,14 @@
       init3DEngine();
 
       // =======================================================================
-      // 4. GSAP ScrollTrigger 章節配色與防連跳單幕控場
+      // 4. GSAP ScrollTrigger 章節配色、頂部導覽同步與防連跳單幕控場
       // =======================================================================
-      const hasGSAP = typeof window.gsap === "function" && typeof window.ScrollTrigger === "function";
+      const hasGSAP = Boolean(window.gsap && typeof window.gsap.to === "function" && window.ScrollTrigger);
+      const hasScrollTo = Boolean(window.ScrollToPlugin);
       if (hasGSAP) {
-        gsap.registerPlugin(ScrollTrigger);
-        if (typeof window.ScrollToPlugin === "function") {
-          gsap.registerPlugin(ScrollToPlugin);
+        gsap.registerPlugin(window.ScrollTrigger);
+        if (hasScrollTo) {
+          gsap.registerPlugin(window.ScrollToPlugin);
         }
 
         const tl = gsap.timeline({
@@ -3538,7 +4011,7 @@
       }
 
       function getCurrentActIdx() {
-        const mid = window.scrollY + window.innerHeight * 0.48;
+        const mid = window.scrollY + window.innerHeight * 0.5;
         let bestIdx = 0;
         let bestDist = Infinity;
         acts.forEach((act, idx) => {
@@ -3572,18 +4045,33 @@
         });
       }
 
-      function updateScrollChrome() {
-        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const pct = Math.min(100, Math.max(4, (window.scrollY / maxScroll) * 100));
-        if (progressFill) progressFill.style.width = pct.toFixed(2) + "%";
-
-        const idx = getCurrentActIdx();
+      function syncNavToAct(idx) {
         const actNum = idx + 1;
         const padded = actNum < 10 ? "0" + actNum : String(actNum);
-        if (counterBadge) counterBadge.textContent = padded + " / 15";
+        if (counterText) counterText.textContent = padded + " / 15";
 
         const isAlertAct = actNum === 10 || actNum === 11;
         if (progressFill) progressFill.classList.toggle("is-alert", isAlertAct);
+        if (presNav) presNav.classList.toggle("is-alert", isAlertAct);
+
+        const chapIdx = ACT_TO_CHAPTER[idx] ?? 0;
+        chapBtns.forEach((btn, i) => {
+          const active = i === chapIdx;
+          btn.classList.toggle("is-active", active);
+          if (active) btn.setAttribute("aria-current", "true");
+          else btn.removeAttribute("aria-current");
+        });
+        if (presBrandLabel) {
+          presBrandLabel.textContent = (CHAPTER_NAMES[chapIdx] || "00 探索") + "｜工程師職涯簡報";
+        }
+
+        drawerItems.forEach((item) => {
+          const itemIdx = parseInt(item.dataset.jumpAct || "-1", 10);
+          item.classList.toggle("is-active", itemIdx === idx);
+        });
+
+        if (prevActBtn) prevActBtn.disabled = idx <= 0;
+        if (nextActBtn) nextActBtn.disabled = idx >= acts.length - 1;
 
         if (actNum === 5 && !countedP05) {
           countedP05 = true;
@@ -3595,16 +4083,27 @@
         }
       }
 
-      window.addEventListener("scroll", updateScrollChrome, { passive: true });
-      window.addEventListener("resize", updateScrollChrome, { passive: true });
-      updateScrollChrome();
+      function updateScrollChrome() {
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.max(4, (window.scrollY / maxScroll) * 100));
+        if (progressFill) progressFill.style.width = pct.toFixed(2) + "%";
+
+        const idx = pendingTargetIdx !== null ? pendingTargetIdx : getCurrentActIdx();
+        syncNavToAct(idx);
+      }
 
       let activeSnapTween = null;
       let pendingTargetIdx = null;
 
-      function snapToAct(targetIdx, durationSec = 0.85) {
+      window.addEventListener("scroll", updateScrollChrome, { passive: true });
+      window.addEventListener("resize", updateScrollChrome, { passive: true });
+      updateScrollChrome();
+
+      function snapToAct(targetIdx, durationSec = 0.78) {
         const clamped = Math.max(0, Math.min(acts.length - 1, targetIdx));
+        setDrawerOpen(false);
         pendingTargetIdx = clamped;
+        syncNavToAct(clamped);
         const destY = getCenteredScrollY(acts[clamped]);
 
         if (activeSnapTween) {
@@ -3615,23 +4114,60 @@
         if (prefersReducedMotion) {
           window.scrollTo(0, destY);
           pendingTargetIdx = null;
+          updateScrollChrome();
           return;
         }
 
-        if (hasGSAP && typeof window.ScrollToPlugin === "function") {
+        if (hasGSAP && hasScrollTo) {
           activeSnapTween = gsap.to(window, {
             scrollTo: { y: destY, autoKill: false },
             duration: durationSec,
-            ease: "power2.inOut",
+            ease: "power3.inOut",
             onComplete: () => {
               activeSnapTween = null;
               pendingTargetIdx = null;
+              updateScrollChrome();
             }
           });
         } else {
           window.scrollTo({ top: destY, behavior: "smooth" });
-          setTimeout(() => { pendingTargetIdx = null; }, Math.round(durationSec * 1000));
+          setTimeout(() => {
+            pendingTargetIdx = null;
+            updateScrollChrome();
+          }, Math.round(durationSec * 1000));
         }
+      }
+
+      chapBtns.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const targetIdx = parseInt(this.dataset.targetAct || "0", 10);
+          snapToAct(targetIdx, 0.72);
+          releaseFocus(this);
+        });
+      });
+
+      drawerItems.forEach((item) => {
+        item.addEventListener("click", function () {
+          const targetIdx = parseInt(this.dataset.jumpAct || "0", 10);
+          snapToAct(targetIdx, 0.72);
+          releaseFocus(this);
+        });
+      });
+
+      if (prevActBtn) {
+        prevActBtn.addEventListener("click", function () {
+          const currIdx = pendingTargetIdx !== null ? pendingTargetIdx : getCurrentActIdx();
+          snapToAct(currIdx - 1, 0.68);
+          releaseFocus(this);
+        });
+      }
+
+      if (nextActBtn) {
+        nextActBtn.addEventListener("click", function () {
+          const currIdx = pendingTargetIdx !== null ? pendingTargetIdx : getCurrentActIdx();
+          snapToAct(currIdx + 1, 0.68);
+          releaseFocus(this);
+        });
       }
 
       // 桌機／筆電滾輪防連跳單幕步進（讓畫面精準停在整幕中央，絕不卡在兩幕交界）
@@ -3639,25 +4175,33 @@
       window.addEventListener("wheel", (e) => {
         if (e.ctrlKey || e.metaKey) return;
         if (window.innerWidth <= 1024) return;
+        if (drawer && !drawer.hidden) return;
+        if (e.target && e.target.closest && e.target.closest("#pres-drawer")) return;
+
         const currIdx = pendingTargetIdx !== null ? pendingTargetIdx : getCurrentActIdx();
         const currAct = acts[currIdx];
-        if (!currAct || currAct.offsetHeight > window.innerHeight + 4) return;
+        if (!currAct || currAct.offsetHeight > window.innerHeight + 24) return;
 
         e.preventDefault();
         if (Math.abs(e.deltaY) < 18) return;
         const now = Date.now();
-        if (now - lastWheelSnapAt < 720) return;
+        if (now - lastWheelSnapAt < 620) return;
         lastWheelSnapAt = now;
 
         if (e.deltaY > 0 && currIdx < acts.length - 1) {
-          snapToAct(currIdx + 1, 0.72);
+          snapToAct(currIdx + 1, 0.68);
         } else if (e.deltaY < 0 && currIdx > 0) {
-          snapToAct(currIdx - 1, 0.72);
+          snapToAct(currIdx - 1, 0.68);
         }
       }, { passive: false });
 
-      // 鍵盤單鍵絲滑對齊
+      // 鍵盤單鍵絲滑對齊 & ESC 關閉目錄抽屜
       document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawer && !drawer.hidden) {
+          e.preventDefault();
+          setDrawerOpen(false);
+          return;
+        }
         if (e.metaKey || e.ctrlKey || e.altKey) return;
         const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
         if (tag === "input" || tag === "textarea") return;
@@ -3665,16 +4209,16 @@
         const baseIdx = pendingTargetIdx !== null ? pendingTargetIdx : getCurrentActIdx();
         if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
           e.preventDefault();
-          snapToAct(baseIdx + 1, 0.85);
+          snapToAct(baseIdx + 1, 0.72);
         } else if (e.key === "ArrowUp" || e.key === "ArrowLeft" || e.key === "PageUp") {
           e.preventDefault();
-          snapToAct(baseIdx - 1, 0.85);
+          snapToAct(baseIdx - 1, 0.72);
         } else if (e.key === "Home") {
           e.preventDefault();
-          snapToAct(0, 0.85);
+          snapToAct(0, 0.72);
         } else if (e.key === "End") {
           e.preventDefault();
-          snapToAct(acts.length - 1, 0.85);
+          snapToAct(acts.length - 1, 0.72);
         }
       });
 
