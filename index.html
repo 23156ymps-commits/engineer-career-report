@@ -136,7 +136,7 @@
     .flip-card,
     .phone-layer,
     .p05-node,
-    .p11-target,
+    .p11-organ-card,
     .p12-card,
     .story-card,
     .pres-chap-btn,
@@ -703,16 +703,6 @@
       box-shadow: 0 22px 44px rgba(245, 158, 11, 0.24);
     }
 
-    .p02-grid.has-spotlight > .flip-card.is-spotlight-active:not(.is-flipped) .flip-cue-pill {
-      border-color: var(--amber);
-      background: var(--amber-soft);
-      color: var(--amber-bright);
-    }
-
-    html[data-theme="daylight"] .p02-grid.has-spotlight > .flip-card.is-spotlight-active:not(.is-flipped) .flip-cue-pill {
-      color: #92400E;
-    }
-
     .p08-grid.has-spotlight > .p08-card.is-spotlight-active {
       border-color: transparent;
       box-shadow: none;
@@ -1041,8 +1031,8 @@
       padding: clamp(22px, 2.4vw, 34px);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
+      justify-content: flex-start;
+      gap: 18px;
       border: 1.5px solid var(--border-strong);
       background: var(--bg-panel);
       box-shadow: 0 16px 34px rgba(6, 10, 22, 0.36);
@@ -1050,6 +1040,8 @@
 
     .flip-back {
       transform: rotateY(180deg);
+      justify-content: center;
+      gap: 16px;
       border-color: var(--cobalt);
       background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-card-alt) 100%);
     }
@@ -1067,21 +1059,7 @@
       line-height: 1.3;
       color: var(--ink-primary);
       text-wrap: balance;
-    }
-
-    .flip-cue-pill {
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 15px;
-      border-radius: 999px;
-      border: 1.5px solid var(--cobalt);
-      background: var(--cobalt-soft);
-      color: var(--ink-primary);
-      font-size: clamp(14px, 1vw, 18px);
-      font-weight: 800;
-      transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+      margin: auto 0;
     }
 
     .flip-stamp {
@@ -1115,12 +1093,6 @@
       line-height: 1.48;
       color: var(--ink-primary);
       text-wrap: pretty;
-    }
-
-    .flip-back-hint {
-      font-size: clamp(14px, 0.95vw, 17px);
-      color: var(--ink-muted);
-      font-weight: 700;
     }
 
     /* ================= P03 五大領域切換台（精簡單排頂鈕＋Grid 鎖高） ================= */
@@ -2136,154 +2108,148 @@
       color: var(--ink-primary);
     }
 
-    /* ================= P11 正面工學掃描 + 3D 翻轉處方（Daylight 相容色＋Grid 鎖高） ================= */
+    /* ================= P11 2×2 器官部位卡＋直覺接續翻面（Grid 鎖高） ================= */
     .p11-layout {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
+      grid-template-columns: 0.96fr 1.04fr;
       gap: clamp(18px, 2.4vw, 32px);
       align-items: stretch;
     }
 
-    .p11-scan-box {
-      position: relative;
-      height: clamp(320px, 47vh, 450px);
-      padding: 14px;
-      overflow: hidden;
-      border-color: rgba(239, 68, 68, 0.40);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .p11-organ-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(12px, 1.4vw, 18px);
     }
 
-    .p11-svg {
-      width: 100%;
-      height: 100%;
-      max-height: 420px;
-      color: var(--ink-primary);
-    }
-
-    .p11-target {
-      cursor: pointer;
-    }
-
-    .p11-pulse-ring {
-      fill: none;
-      stroke: var(--alert);
-      stroke-width: 2;
-      opacity: 0.55;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: p11Pulse 2s ease-out infinite;
-    }
-
-    @keyframes p11Pulse {
-      0% { transform: scale(0.85); opacity: 0.85; }
-      100% { transform: scale(1.75); opacity: 0; }
-    }
-
-    .p11-dot-core {
-      fill: var(--alert);
-      stroke: #FEF2F2;
-      stroke-width: 2.5;
-      transition: fill 180ms ease;
-    }
-
-    .p11-target.is-active .p11-dot-core {
-      fill: var(--amber-bright);
-    }
-
-    .p11-leader {
-      fill: none;
-      stroke: var(--border-strong);
-      stroke-width: 1.6;
-      transition: stroke 180ms ease, stroke-width 180ms ease;
-    }
-
-    .p11-target.is-active .p11-leader {
-      stroke: var(--amber-bright);
-      stroke-width: 2.2;
-    }
-
-    html[data-theme="daylight"] .p11-target.is-active .p11-leader {
-      stroke: var(--amber);
-    }
-
-    .p11-label-bg {
-      fill: rgba(15, 23, 42, 0.88);
-      stroke: var(--border-strong);
-      stroke-width: 1.4;
-      transition: fill 180ms ease, stroke 180ms ease;
-    }
-
-    .p11-target.is-active .p11-label-bg {
-      fill: rgba(239, 68, 68, 0.22);
-      stroke: var(--amber-bright);
-      stroke-width: 1.8;
-    }
-
-    html[data-theme="daylight"] .p11-label-bg {
-      fill: rgba(255, 255, 255, 0.94);
-    }
-
-    html[data-theme="daylight"] .p11-target.is-active .p11-label-bg {
-      fill: #FEF2F2;
-      stroke: var(--alert);
-    }
-
-    .p11-label-text {
-      fill: var(--ink-primary);
-      font-size: 15px;
-      font-weight: 800;
-    }
-
-    .p11-hit {
-      fill: transparent;
-    }
-
-    .p11-reticle {
-      transition: transform 320ms var(--ease-mech);
-      pointer-events: none;
-    }
-
-    .p11-right {
+    .p11-organ-card {
+      appearance: none;
+      text-align: left;
+      padding: clamp(16px, 1.8vw, 24px);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: clamp(148px, 20vh, 195px);
+      cursor: pointer;
+      opacity: 0.62;
+      border-color: var(--border-subtle);
+      transition: opacity 220ms ease, transform 220ms var(--ease-mech), border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
     }
 
-    .p11-mode-row {
+    .p11-organ-card:hover {
+      opacity: 0.92;
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .p11-organ-card.is-active {
+      opacity: 1;
+      transform: translateY(-3px) scale(1.015);
+      border-color: var(--alert);
+      background: linear-gradient(180deg, var(--alert-soft), var(--bg-panel) 65%);
+      box-shadow: 0 16px 34px rgba(239, 68, 68, 0.22);
+    }
+
+    .p11-organ-card.is-active.is-rx {
+      border-color: var(--ok);
+      background: linear-gradient(180deg, var(--ok-soft), var(--bg-panel) 65%);
+      box-shadow: 0 16px 34px rgba(16, 185, 129, 0.22);
+    }
+
+    .p11-organ-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
-      position: relative;
-      z-index: 3;
     }
 
-    .p11-part-pills {
+    .p11-organ-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-secondary);
+      flex-shrink: 0;
+      transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease;
     }
 
-    .p11-part-pills .keycap {
-      padding: 8px 13px;
+    .p11-organ-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .p11-organ-card.is-active .p11-organ-icon {
+      background: var(--alert-soft);
+      border-color: var(--alert);
+      color: var(--alert);
+    }
+
+    .p11-organ-card.is-active.is-rx .p11-organ-icon {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .p11-organ-state {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      opacity: 0;
+      border: 1px solid transparent;
+      transition: opacity 180ms ease, color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .p11-organ-card.is-active .p11-organ-state {
+      opacity: 1;
+      background: var(--alert-soft);
+      border-color: var(--alert);
+      color: var(--alert);
+    }
+
+    .p11-organ-card.is-active.is-rx .p11-organ-state {
+      opacity: 1;
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .p11-organ-title {
+      font-size: clamp(20px, 1.55vw, 27px);
+      font-weight: 900;
+      color: var(--ink-primary);
+      line-height: 1.25;
+    }
+
+    .p11-organ-sub {
       font-size: clamp(14px, 1.02vw, 18px);
+      font-weight: 600;
+      color: var(--ink-secondary);
+      line-height: 1.4;
     }
 
     .p11-flip-panel {
-      flex: 1;
-      display: flex;
       perspective: 2200px;
-      padding: 4px 0;
+      display: flex;
+      cursor: pointer;
     }
 
     .p11-flip-inner {
       flex: 1;
       display: grid;
       width: 100%;
-      min-height: clamp(240px, 34vh, 330px);
+      min-height: clamp(310px, 42vh, 410px);
       transform-style: preserve-3d;
       transition: transform 560ms var(--ease-mech);
     }
@@ -2790,12 +2756,14 @@
         padding: 10px 18px;
       }
 
-      .p11-scan-box {
-        height: 290px;
+      .p11-organ-card {
+        min-height: 132px;
+        padding: 14px 16px;
+        gap: 8px;
       }
 
       .p11-flip-inner {
-        min-height: 230px;
+        min-height: 278px;
       }
 
       .p12-hero {
@@ -2868,12 +2836,14 @@
         font-size: clamp(28px, 2.5vw, 42px);
       }
 
-      .p11-scan-box {
-        height: 268px;
+      .p11-organ-card {
+        min-height: 118px;
+        padding: 12px 14px;
+        gap: 6px;
       }
 
       .p11-flip-inner {
-        min-height: 208px;
+        min-height: 248px;
       }
 
       .p12-hero {
@@ -3100,14 +3070,13 @@
 
     /* 減低動態偏好（保留溫和 150ms 狀態切換，不砍成 0.01ms） */
     @media (prefers-reduced-motion: reduce) {
-      .p05-pipe.is-bug,
-      .p11-pulse-ring {
+      .p05-pipe.is-bug {
         animation: none !important;
       }
 
       .flip-card-inner,
       .p11-flip-inner,
-      .p11-reticle,
+      .p11-organ-card,
       .phone-stack,
       .phone-layer,
       .mech-toggle-knob,
@@ -3339,13 +3308,11 @@
               <div class="flip-face">
                 <div class="flip-tag">迷思 01</div>
                 <div class="flip-myth-q">工程師整天都在寫程式？</div>
-                <span class="flip-cue-pill">點選聚焦此迷思</span>
               </div>
               <div class="flip-face flip-back">
                 <div class="flip-stamp">迷思破解</div>
                 <div class="flip-truth-title">其實分成五大領域，不只寫程式</div>
                 <p class="flip-truth-desc">從寫 App、設計晶片、顧晶圓產線、做機械手臂到蓋橋梁都有工程師，寫程式只是其中一種。</p>
-                <span class="flip-back-hint">點擊收合，或直接點下一張</span>
               </div>
             </div>
           </article>
@@ -3355,13 +3322,11 @@
               <div class="flip-face">
                 <div class="flip-tag">迷思 02</div>
                 <div class="flip-myth-q">當工程師一定要先考過國家執照？</div>
-                <span class="flip-cue-pill">點選聚焦此迷思</span>
               </div>
               <div class="flip-face flip-back">
                 <div class="flip-stamp">迷思破解</div>
                 <div class="flip-truth-title">看工作會不會影響大眾安全</div>
                 <p class="flip-truth-desc">蓋橋梁、配高壓電這類關係生命安全的工作要考國家技師；寫軟體、設計晶片主要看實作能力與作品。</p>
-                <span class="flip-back-hint">點擊收合，或直接點下一張</span>
               </div>
             </div>
           </article>
@@ -3371,13 +3336,11 @@
               <div class="flip-face">
                 <div class="flip-tag">迷思 03</div>
                 <div class="flip-myth-q">工程師都在冷氣房坐辦公室？</div>
-                <span class="flip-cue-pill">點選聚焦此迷思</span>
               </div>
               <div class="flip-face flip-back">
                 <div class="flip-stamp">迷思破解</div>
                 <div class="flip-truth-title">很多工程師要進無塵室或跑工地</div>
                 <p class="flip-truth-desc">除了坐辦公室看螢幕，也有人每天穿全套無塵衣在產線輪班，或戴安全帽在太陽下巡工地。</p>
-                <span class="flip-back-hint">點擊收合，或直接點下一張</span>
               </div>
             </div>
           </article>
@@ -3946,7 +3909,7 @@
       </div>
     </section>
 
-    <!-- P11｜四大常見職業病與預防（正面半身工學掃描 + Grid 鎖高 3D 翻轉） -->
+    <!-- P11｜四大常見職業病與預防（2×2 部位器官卡＋直接點卡翻面處方） -->
     <section class="act is-alert" data-act="11" id="act-11">
       <div class="act-inner">
         <header class="act-header">
@@ -3954,140 +3917,108 @@
         </header>
         <h2 class="act-title">四大常見職業病與預防</h2>
         <div class="p11-layout">
-          <div class="console-panel p11-scan-box">
-            <svg class="p11-svg" viewBox="0 0 520 380" aria-label="工程師正面半身工學掃描示意圖">
-              <!-- 四角 HUD 取景框與垂直對位中線 -->
-              <path d="M24 12 L12 12 L12 24 M496 12 L508 12 L508 24 M24 368 L12 368 L12 356 M496 368 L508 368 L508 356" fill="none" stroke="var(--cobalt-ink)" stroke-width="1.6" opacity="0.48" />
-              <line x1="260" y1="22" x2="260" y2="358" stroke="var(--border-subtle)" stroke-width="1" stroke-dasharray="4 6" opacity="0.55" />
+          <div class="p11-organ-grid" role="tablist" aria-label="四大職業病部位切換">
+            <button type="button" class="console-panel p11-organ-card is-active" data-ill="0" aria-pressed="true">
+              <div class="p11-organ-top">
+                <span class="p11-organ-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg>
+                </span>
+                <span class="p11-organ-state">症狀</span>
+              </div>
+              <div>
+                <div class="p11-organ-title">眼睛乾澀</div>
+                <div class="p11-organ-sub">久盯多螢幕・視覺疲勞</div>
+              </div>
+            </button>
 
-              <!-- 對稱正面工學藍圖人形半身 -->
-              <path d="M 228 96 C 228 60 242 46 260 46 C 278 46 292 60 292 96 C 292 124 278 140 260 140 C 242 140 228 124 228 96 Z" fill="rgba(59, 130, 246, 0.07)" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
-              <path d="M 240 76 C 244 64 252 60 260 60 C 268 60 276 64 280 76" fill="none" stroke="var(--cobalt-ink)" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.72" />
-              <rect x="238" y="91" width="16" height="9" rx="4.5" fill="rgba(59, 130, 246, 0.14)" stroke="var(--cobalt-ink)" stroke-width="1.8" />
-              <rect x="266" y="91" width="16" height="9" rx="4.5" fill="rgba(59, 130, 246, 0.14)" stroke="var(--cobalt-ink)" stroke-width="1.8" />
-              <line x1="254" y1="95.5" x2="266" y2="95.5" stroke="var(--cobalt-ink)" stroke-width="1.8" />
-              <path d="M 228 94 C 219 94 218 114 228 116" fill="none" stroke="var(--ink-muted)" stroke-width="2.4" stroke-linecap="round" />
-              <path d="M 292 94 C 301 94 302 114 292 116" fill="none" stroke="var(--ink-muted)" stroke-width="2.4" stroke-linecap="round" />
-              <path d="M 246 138 L 244 160 M 274 138 L 276 160" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
-              <path d="M 244 160 C 224 164 202 172 194 192 L 184 274 C 182 288 190 296 202 294 L 210 292" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M 276 160 C 296 164 318 172 326 192 L 336 274 C 338 288 330 296 318 294 L 310 292" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M 216 206 L 222 332 M 304 206 L 298 332" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
-              <path d="M 222 332 Q 260 342 298 332" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
-              <line x1="260" y1="178" x2="260" y2="306" stroke="var(--ink-muted)" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.55" />
-              <ellipse cx="260" cy="284" rx="22" ry="11" fill="rgba(59, 130, 246, 0.08)" stroke="var(--cobalt-ink)" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.72" />
-              <circle cx="196" cy="282" r="5" fill="none" stroke="var(--cobalt-ink)" stroke-width="1.5" opacity="0.65" />
-              <circle cx="324" cy="282" r="5" fill="none" stroke="var(--cobalt-ink)" stroke-width="1.5" opacity="0.65" />
+            <button type="button" class="console-panel p11-organ-card" data-ill="1" aria-pressed="false">
+              <div class="p11-organ-top">
+                <span class="p11-organ-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+                </span>
+                <span class="p11-organ-state">症狀</span>
+              </div>
+              <div>
+                <div class="p11-organ-title">手腕下背</div>
+                <div class="p11-organ-sub">重複鍵鼠・久坐痠痛</div>
+              </div>
+            </button>
 
-              <!-- 平滑追蹤 HUD 準星環（不貫穿人形與文字） -->
-              <g id="p11-reticle" class="p11-reticle" transform="translate(274, 95)">
-                <circle cx="0" cy="0" r="21" fill="none" stroke="var(--alert)" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.88" />
-                <line x1="0" y1="-28" x2="0" y2="-21" stroke="var(--amber-bright)" stroke-width="2" />
-                <line x1="0" y1="21" x2="0" y2="28" stroke="var(--amber-bright)" stroke-width="2" />
-                <line x1="-28" y1="0" x2="-21" y2="0" stroke="var(--amber-bright)" stroke-width="2" />
-                <line x1="21" y1="0" x2="28" y2="0" stroke="var(--amber-bright)" stroke-width="2" />
-              </g>
+            <button type="button" class="console-panel p11-organ-card" data-ill="2" aria-pressed="false">
+              <div class="p11-organ-top">
+                <span class="p11-organ-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/></svg>
+                </span>
+                <span class="p11-organ-state">症狀</span>
+              </div>
+              <div>
+                <div class="p11-organ-title">聽力粉塵</div>
+                <div class="p11-organ-sub">85 分貝噪音・吸入粉塵</div>
+              </div>
+            </button>
 
-              <!-- 4 個對稱外置引線標籤（左右各 2，完全不遮擋人形） -->
-              <g class="p11-target is-active" data-ill="0" tabindex="0" role="button" aria-label="眼睛疲勞與乾澀">
-                <polyline class="p11-leader" points="274,95 346,74 374,74" />
-                <circle class="p11-pulse-ring" cx="274" cy="95" r="12" />
-                <circle class="p11-dot-core" cx="274" cy="95" r="7" />
-                <rect class="p11-label-bg" x="374" y="56" width="128" height="36" rx="9" />
-                <text class="p11-label-text" x="438" y="79" text-anchor="middle">眼睛疲勞</text>
-                <rect class="p11-hit" x="260" y="50" width="248" height="62" />
-              </g>
-
-              <g class="p11-target" data-ill="1" tabindex="0" role="button" aria-label="手腕麻痛與下背勞損">
-                <polyline class="p11-leader" points="324,282 350,282 374,282" />
-                <circle class="p11-pulse-ring" cx="324" cy="282" r="12" />
-                <circle class="p11-dot-core" cx="324" cy="282" r="7" />
-                <rect class="p11-label-bg" x="374" y="264" width="128" height="36" rx="9" />
-                <text class="p11-label-text" x="438" y="287" text-anchor="middle">手腕・下背</text>
-                <rect class="p11-hit" x="306" y="256" width="202" height="54" />
-              </g>
-
-              <g class="p11-target" data-ill="2" tabindex="0" role="button" aria-label="聽力受損">
-                <polyline class="p11-leader" points="222,106 174,162 146,162" />
-                <circle class="p11-pulse-ring" cx="222" cy="106" r="12" />
-                <circle class="p11-dot-core" cx="222" cy="106" r="7" />
-                <rect class="p11-label-bg" x="18" y="144" width="128" height="36" rx="9" />
-                <text class="p11-label-text" x="82" y="167" text-anchor="middle">聽力受損</text>
-                <rect class="p11-hit" x="12" y="92" width="224" height="96" />
-              </g>
-
-              <g class="p11-target" data-ill="3" tabindex="0" role="button" aria-label="高壓過勞">
-                <polyline class="p11-leader" points="250,66 174,56 146,56" />
-                <circle class="p11-pulse-ring" cx="250" cy="66" r="12" />
-                <circle class="p11-dot-core" cx="250" cy="66" r="7" />
-                <rect class="p11-label-bg" x="18" y="38" width="128" height="36" rx="9" />
-                <text class="p11-label-text" x="82" y="61" text-anchor="middle">大腦壓力</text>
-                <rect class="p11-hit" x="12" y="32" width="252" height="54" />
-              </g>
-            </svg>
+            <button type="button" class="console-panel p11-organ-card" data-ill="3" aria-pressed="false">
+              <div class="p11-organ-top">
+                <span class="p11-organ-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></svg>
+                </span>
+                <span class="p11-organ-state">症狀</span>
+              </div>
+              <div>
+                <div class="p11-organ-title">高壓過勞</div>
+                <div class="p11-organ-sub">輪班作息・64% 脂肪肝</div>
+              </div>
+            </button>
           </div>
 
-          <div class="p11-right">
-            <div class="p11-mode-row">
-              <div class="p11-part-pills">
-                <button type="button" class="keycap is-alert is-active" data-ill-btn="0" aria-pressed="true"><span class="key-led"></span><span>眼睛乾澀</span></button>
-                <button type="button" class="keycap is-alert" data-ill-btn="1" aria-pressed="false"><span class="key-led"></span><span>手腕下背</span></button>
-                <button type="button" class="keycap is-alert" data-ill-btn="2" aria-pressed="false"><span class="key-led"></span><span>聽力受損</span></button>
-                <button type="button" class="keycap is-alert" data-ill-btn="3" aria-pressed="false"><span class="key-led"></span><span>高壓過勞</span></button>
-              </div>
-              <button type="button" class="keycap is-amber" id="p11-flip-btn" aria-pressed="false">
-                <span class="key-led"></span><span>症狀掃描 ⇄ 預防處方</span>
-              </button>
-            </div>
-
-            <div class="p11-flip-panel" id="p11-flip-panel">
-              <div class="p11-flip-inner">
-                <div class="p11-face">
-                  <div class="grid-stack" id="p11-sym-stack">
-                    <div class="p11-item is-stack-active" data-ill-sym="0">
-                      <span class="p11-face-tag">症狀掃描</span>
-                      <div class="p11-face-title">眼睛乾澀與視覺疲勞</div>
-                      <div class="p11-face-desc">一直盯著螢幕會忘記眨眼，久了容易眼睛乾澀刺痛、視線模糊、頭痛甚至提早老花。</div>
-                    </div>
-                    <div class="p11-item" data-ill-sym="1">
-                      <span class="p11-face-tag">症狀掃描</span>
-                      <div class="p11-face-title">手腕麻痛與肩頸下背痠痛</div>
-                      <div class="p11-face-desc">長時間重複打字滑鼠會壓迫手腕神經讓手指麻痛；久坐低頭也很容易讓脖子跟下背受傷。</div>
-                    </div>
-                    <div class="p11-item" data-ill-sym="2">
-                      <span class="p11-face-tag">症狀掃描</span>
-                      <div class="p11-face-title">噪音傷聽力與粉塵傷肺</div>
-                      <div class="p11-face-desc">長期待在 <span class="nowrap-unit">85 分貝</span>以上的工廠或工地會永久傷到聽力；吸進粉塵或氣體也會影響肺部。</div>
-                    </div>
-                    <div class="p11-item" data-ill-sym="3">
-                      <span class="p11-face-tag">症狀掃描</span>
-                      <div class="p11-face-title">高壓過勞與身體亮紅燈</div>
-                      <div class="p11-face-desc">長期高壓加上輪班常會睡不好、代謝變差；健檢統計工程師脂肪肝檢出率高達 <span class="nowrap-unit">64%</span>。</div>
-                    </div>
+          <div class="p11-flip-panel" id="p11-flip-panel" tabindex="0" role="button" aria-label="切換症狀與預防方法">
+            <div class="p11-flip-inner">
+              <div class="p11-face">
+                <div class="grid-stack" id="p11-sym-stack">
+                  <div class="p11-item is-stack-active" data-ill-sym="0">
+                    <span class="p11-face-tag">症狀掃描</span>
+                    <div class="p11-face-title">眼睛乾澀與視覺疲勞</div>
+                    <div class="p11-face-desc">一直盯著螢幕會忘記眨眼，久了容易眼睛乾澀刺痛、視線模糊、頭痛甚至提早老花。</div>
+                  </div>
+                  <div class="p11-item" data-ill-sym="1">
+                    <span class="p11-face-tag">症狀掃描</span>
+                    <div class="p11-face-title">手腕麻痛與肩頸下背痠痛</div>
+                    <div class="p11-face-desc">長時間重複打字滑鼠會壓迫手腕神經讓手指麻痛；久坐低頭也很容易讓脖子跟下背受傷。</div>
+                  </div>
+                  <div class="p11-item" data-ill-sym="2">
+                    <span class="p11-face-tag">症狀掃描</span>
+                    <div class="p11-face-title">噪音傷聽力與粉塵傷肺</div>
+                    <div class="p11-face-desc">長期待在 <span class="nowrap-unit">85 分貝</span>以上的工廠或工地會永久傷到聽力；吸進粉塵或氣體也會影響肺部。</div>
+                  </div>
+                  <div class="p11-item" data-ill-sym="3">
+                    <span class="p11-face-tag">症狀掃描</span>
+                    <div class="p11-face-title">高壓過勞與身體亮紅燈</div>
+                    <div class="p11-face-desc">長期高壓加上輪班常會睡不好、代謝變差；健檢統計工程師脂肪肝檢出率高達 <span class="nowrap-unit">64%</span>。</div>
                   </div>
                 </div>
+              </div>
 
-                <div class="p11-face p11-face-back">
-                  <div class="grid-stack" id="p11-rx-stack">
-                    <div class="p11-item is-stack-active" data-ill-rx="0">
-                      <span class="p11-face-tag">預防方法</span>
-                      <div class="p11-face-title">20-20-20 護眼小習慣</div>
-                      <div class="p11-face-desc">每看螢幕 <span class="nowrap-unit">20 分鐘</span>，就看 <span class="nowrap-unit">6 公尺</span>外遠方 <span class="nowrap-unit">20 秒</span>；螢幕離眼睛 <span class="nowrap-unit">50–70 公分</span>並稍微低於視線。</div>
-                    </div>
-                    <div class="p11-item" data-ill-rx="1">
-                      <span class="p11-face-tag">預防方法</span>
-                      <div class="p11-face-title">每 <span class="nowrap-unit">30–50 分鐘</span>起來動一動</div>
-                      <div class="p11-face-desc">打字時手腕保持平直不要懸空，調整椅高讓膝蓋跟手肘呈 90 度，固定起身伸展一下。</div>
-                    </div>
-                    <div class="p11-item" data-ill-rx="2">
-                      <span class="p11-face-tag">預防方法</span>
-                      <div class="p11-face-title">隔音集塵＋戴好安全防護具</div>
-                      <div class="p11-face-desc">先用工程隔音和集塵設備減少危害，工作時一定要戴防音耳罩與安全防護具、定時補水降溫。</div>
-                    </div>
-                    <div class="p11-item" data-ill-rx="3">
-                      <span class="p11-face-tag">預防方法</span>
-                      <div class="p11-face-title">規律作息＋善用健檢與保護資源</div>
-                      <div class="p11-face-desc">維持運動與正常作息、記下工時紀錄，善用夜班定期健檢、職場霸凌防制與職傷醫療資源。</div>
-                    </div>
+              <div class="p11-face p11-face-back">
+                <div class="grid-stack" id="p11-rx-stack">
+                  <div class="p11-item is-stack-active" data-ill-rx="0">
+                    <span class="p11-face-tag">預防方法</span>
+                    <div class="p11-face-title">20-20-20 護眼小習慣</div>
+                    <div class="p11-face-desc">每看螢幕 <span class="nowrap-unit">20 分鐘</span>，就看 <span class="nowrap-unit">6 公尺</span>外遠方 <span class="nowrap-unit">20 秒</span>；螢幕離眼睛 <span class="nowrap-unit">50–70 公分</span>並稍微低於視線。</div>
+                  </div>
+                  <div class="p11-item" data-ill-rx="1">
+                    <span class="p11-face-tag">預防方法</span>
+                    <div class="p11-face-title">每 <span class="nowrap-unit">30–50 分鐘</span>起來動一動</div>
+                    <div class="p11-face-desc">打字時手腕保持平直不要懸空，調整椅高讓膝蓋跟手肘呈 90 度，固定起身伸展一下。</div>
+                  </div>
+                  <div class="p11-item" data-ill-rx="2">
+                    <span class="p11-face-tag">預防方法</span>
+                    <div class="p11-face-title">隔音集塵＋戴好安全防護具</div>
+                    <div class="p11-face-desc">先用工程隔音和集塵設備減少危害，工作時一定要戴防音耳罩與安全防護具、定時補水降溫。</div>
+                  </div>
+                  <div class="p11-item" data-ill-rx="3">
+                    <span class="p11-face-tag">預防方法</span>
+                    <div class="p11-face-title">規律作息＋善用健檢與保護資源</div>
+                    <div class="p11-face-desc">維持運動與正常作息、記下工時紀錄，善用夜班定期健檢、職場霸凌防制與職傷醫療資源。</div>
                   </div>
                 </div>
               </div>
@@ -4717,15 +4648,6 @@
         });
       }
 
-      function syncP02CardCues() {
-        document.querySelectorAll(".p02-grid .flip-card").forEach((c) => {
-          const pill = c.querySelector(".flip-cue-pill");
-          if (!pill) return;
-          const isReadyToFlip = c.classList.contains("is-spotlight-active") && !c.classList.contains("is-flipped");
-          pill.textContent = isReadyToFlip ? "再點一次・翻牌看真相" : "點選聚焦此迷思";
-        });
-      }
-
       function clearSpotlightGroup(group) {
         if (!group) return;
         group.classList.remove("has-spotlight");
@@ -4733,14 +4655,9 @@
           item.classList.remove("is-spotlight-active", "is-focus", "is-focused");
           if (item.classList.contains("flip-card")) {
             item.classList.remove("is-flipped");
-            item.setAttribute("aria-pressed", "false");
-          } else {
-            item.setAttribute("aria-pressed", "false");
           }
+          item.setAttribute("aria-pressed", "false");
         });
-        if (group.classList.contains("p02-grid")) {
-          syncP02CardCues();
-        }
       }
 
       function clearSpotlightIn(rootEl) {
@@ -5050,11 +4967,9 @@
             card.classList.remove("is-flipped");
             card.setAttribute("aria-pressed", "false");
             if (p02Grid) toggleSpotlightItem(p02Grid, card, true);
-            syncP02CardCues();
           } else if (!isFlipped) {
             card.classList.add("is-flipped");
             card.setAttribute("aria-pressed", "true");
-            syncP02CardCues();
           } else {
             clearSpotlightGroup(p02Grid);
           }
@@ -5377,62 +5292,59 @@
         });
       });
 
-      // P11：正面半身工學掃描 + 3D 翻轉處方（Grid 1/1 零跳動）
-      const P11_COORDS = [
-        { x: 274, y: 95 },
-        { x: 324, y: 282 },
-        { x: 222, y: 106 },
-        { x: 250, y: 66 }
-      ];
-      const p11Targets = Array.from(document.querySelectorAll(".p11-target"));
-      const p11Pills = Array.from(document.querySelectorAll("[data-ill-btn]"));
-      const p11Reticle = document.getElementById("p11-reticle");
+      // P11：2×2 部位器官卡＋直接點同一卡切換症狀／預防（可連續接下去點下一張）
+      const p11OrganCards = Array.from(document.querySelectorAll(".p11-organ-card"));
       const p11SymStack = document.getElementById("p11-sym-stack");
       const p11RxStack = document.getElementById("p11-rx-stack");
       const p11FlipPanel = document.getElementById("p11-flip-panel");
-      const p11FlipBtn = document.getElementById("p11-flip-btn");
+      let p11CurrentIdx = 0;
+      let p11IsRx = false;
 
-      function selectP11Ill(idx) {
-        const pt = P11_COORDS[idx] || P11_COORDS[0];
-        p11Targets.forEach((t, i) => t.classList.toggle("is-active", i === idx));
-        p11Pills.forEach((p, i) => {
-          const active = i === idx;
-          p.classList.toggle("is-active", active);
-          p.setAttribute("aria-pressed", active ? "true" : "false");
-        });
-        if (p11Reticle) {
-          p11Reticle.setAttribute("transform", `translate(${pt.x}, ${pt.y})`);
-        }
-        activateInStack(p11SymStack, `[data-ill-sym="${idx}"]`);
-        activateInStack(p11RxStack, `[data-ill-rx="${idx}"]`);
-      }
-
-      p11Targets.forEach((t) => {
-        t.addEventListener("click", function () {
-          selectP11Ill(parseInt(this.dataset.ill || "0", 10));
-          releaseFocus(this);
-        });
-        t.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            selectP11Ill(parseInt(t.dataset.ill || "0", 10));
+      function renderP11() {
+        p11OrganCards.forEach((card, i) => {
+          const active = i === p11CurrentIdx;
+          card.classList.toggle("is-active", active);
+          card.classList.toggle("is-rx", active && p11IsRx);
+          card.setAttribute("aria-pressed", active ? "true" : "false");
+          const badge = card.querySelector(".p11-organ-state");
+          if (badge) {
+            badge.textContent = p11IsRx ? "預防" : "症狀";
           }
         });
-      });
+        if (p11FlipPanel) {
+          p11FlipPanel.classList.toggle("is-rx", p11IsRx);
+        }
+        activateInStack(p11SymStack, `[data-ill-sym="${p11CurrentIdx}"]`);
+        activateInStack(p11RxStack, `[data-ill-rx="${p11CurrentIdx}"]`);
+      }
 
-      p11Pills.forEach((p) => {
-        p.addEventListener("click", function () {
-          selectP11Ill(parseInt(this.dataset.illBtn || "0", 10));
+      p11OrganCards.forEach((card) => {
+        card.addEventListener("click", function () {
+          const idx = parseInt(this.dataset.ill || "0", 10);
+          if (idx === p11CurrentIdx) {
+            p11IsRx = !p11IsRx;
+          } else {
+            p11CurrentIdx = idx;
+            p11IsRx = false;
+          }
+          renderP11();
           releaseFocus(this);
         });
       });
 
-      if (p11FlipBtn && p11FlipPanel) {
-        p11FlipBtn.addEventListener("click", function () {
-          const isRx = p11FlipPanel.classList.toggle("is-rx");
-          this.classList.toggle("is-active", isRx);
-          this.setAttribute("aria-pressed", isRx ? "true" : "false");
+      if (p11FlipPanel) {
+        p11FlipPanel.addEventListener("click", function () {
+          p11IsRx = !p11IsRx;
+          renderP11();
           releaseFocus(this);
+        });
+        p11FlipPanel.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            e.stopPropagation();
+            p11IsRx = !p11IsRx;
+            renderP11();
+          }
         });
       }
 
