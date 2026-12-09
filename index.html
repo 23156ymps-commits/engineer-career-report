@@ -698,6 +698,21 @@
       box-shadow: 0 22px 44px rgba(59, 130, 246, 0.30);
     }
 
+    .p02-grid.has-spotlight > .flip-card.is-spotlight-active:not(.is-flipped) .flip-face:first-child {
+      border-color: var(--amber-bright);
+      box-shadow: 0 22px 44px rgba(245, 158, 11, 0.24);
+    }
+
+    .p02-grid.has-spotlight > .flip-card.is-spotlight-active:not(.is-flipped) .flip-cue-pill {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: var(--amber-bright);
+    }
+
+    html[data-theme="daylight"] .p02-grid.has-spotlight > .flip-card.is-spotlight-active:not(.is-flipped) .flip-cue-pill {
+      color: #92400E;
+    }
+
     .p08-grid.has-spotlight > .p08-card.is-spotlight-active {
       border-color: transparent;
       box-shadow: none;
@@ -1043,7 +1058,7 @@
       font-size: clamp(15px, 1.05vw, 19px);
       font-weight: 800;
       letter-spacing: 0.1em;
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
     }
 
     .flip-myth-q {
@@ -1066,6 +1081,7 @@
       color: var(--ink-primary);
       font-size: clamp(14px, 1vw, 18px);
       font-weight: 800;
+      transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
     }
 
     .flip-stamp {
@@ -2120,18 +2136,19 @@
       color: var(--ink-primary);
     }
 
-    /* ================= P11 側面半身掃描 + 3D 翻轉處方（Daylight 相容色＋Grid 鎖高） ================= */
+    /* ================= P11 正面工學掃描 + 3D 翻轉處方（Daylight 相容色＋Grid 鎖高） ================= */
     .p11-layout {
       display: grid;
       grid-template-columns: 0.9fr 1.1fr;
       gap: clamp(18px, 2.4vw, 32px);
-      align-items: center;
+      align-items: stretch;
     }
 
     .p11-scan-box {
       position: relative;
       height: clamp(320px, 47vh, 450px);
-      padding: 16px;
+      padding: 14px;
+      overflow: hidden;
       border-color: rgba(239, 68, 68, 0.40);
       display: flex;
       align-items: center;
@@ -2141,7 +2158,7 @@
     .p11-svg {
       width: 100%;
       height: 100%;
-      max-height: 410px;
+      max-height: 420px;
       color: var(--ink-primary);
     }
 
@@ -2223,18 +2240,15 @@
       fill: transparent;
     }
 
-    .p11-scan-line {
-      stroke: var(--alert);
-      stroke-width: 2.2;
-      stroke-dasharray: 6 5;
-      opacity: 0.72;
-      transition: all 240ms var(--ease-mech);
+    .p11-reticle {
+      transition: transform 320ms var(--ease-mech);
+      pointer-events: none;
     }
 
     .p11-right {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
     .p11-mode-row {
@@ -2259,11 +2273,14 @@
     }
 
     .p11-flip-panel {
+      flex: 1;
+      display: flex;
       perspective: 2200px;
-      padding: 6px 0;
+      padding: 4px 0;
     }
 
     .p11-flip-inner {
+      flex: 1;
       display: grid;
       width: 100%;
       min-height: clamp(240px, 34vh, 330px);
@@ -3090,6 +3107,7 @@
 
       .flip-card-inner,
       .p11-flip-inner,
+      .p11-reticle,
       .phone-stack,
       .phone-layer,
       .mech-toggle-knob,
@@ -3321,13 +3339,13 @@
               <div class="flip-face">
                 <div class="flip-tag">迷思 01</div>
                 <div class="flip-myth-q">工程師整天都在寫程式？</div>
-                <span class="flip-cue-pill">翻牌看真相</span>
+                <span class="flip-cue-pill">點選聚焦此迷思</span>
               </div>
               <div class="flip-face flip-back">
                 <div class="flip-stamp">迷思破解</div>
                 <div class="flip-truth-title">其實分成五大領域，不只寫程式</div>
                 <p class="flip-truth-desc">從寫 App、設計晶片、顧晶圓產線、做機械手臂到蓋橋梁都有工程師，寫程式只是其中一種。</p>
-                <span class="flip-back-hint">點擊翻回題面</span>
+                <span class="flip-back-hint">點擊收合，或直接點下一張</span>
               </div>
             </div>
           </article>
@@ -3337,13 +3355,13 @@
               <div class="flip-face">
                 <div class="flip-tag">迷思 02</div>
                 <div class="flip-myth-q">當工程師一定要先考過國家執照？</div>
-                <span class="flip-cue-pill">翻牌看真相</span>
+                <span class="flip-cue-pill">點選聚焦此迷思</span>
               </div>
               <div class="flip-face flip-back">
                 <div class="flip-stamp">迷思破解</div>
                 <div class="flip-truth-title">看工作會不會影響大眾安全</div>
                 <p class="flip-truth-desc">蓋橋梁、配高壓電這類關係生命安全的工作要考國家技師；寫軟體、設計晶片主要看實作能力與作品。</p>
-                <span class="flip-back-hint">點擊翻回題面</span>
+                <span class="flip-back-hint">點擊收合，或直接點下一張</span>
               </div>
             </div>
           </article>
@@ -3353,13 +3371,13 @@
               <div class="flip-face">
                 <div class="flip-tag">迷思 03</div>
                 <div class="flip-myth-q">工程師都在冷氣房坐辦公室？</div>
-                <span class="flip-cue-pill">翻牌看真相</span>
+                <span class="flip-cue-pill">點選聚焦此迷思</span>
               </div>
               <div class="flip-face flip-back">
                 <div class="flip-stamp">迷思破解</div>
                 <div class="flip-truth-title">很多工程師要進無塵室或跑工地</div>
                 <p class="flip-truth-desc">除了坐辦公室看螢幕，也有人每天穿全套無塵衣在產線輪班，或戴安全帽在太陽下巡工地。</p>
-                <span class="flip-back-hint">點擊翻回題面</span>
+                <span class="flip-back-hint">點擊收合，或直接點下一張</span>
               </div>
             </div>
           </article>
@@ -3928,7 +3946,7 @@
       </div>
     </section>
 
-    <!-- P11｜四大常見職業病與預防（側面半身掃描 + Grid 鎖高 3D 翻轉） -->
+    <!-- P11｜四大常見職業病與預防（正面半身工學掃描 + Grid 鎖高 3D 翻轉） -->
     <section class="act is-alert" data-act="11" id="act-11">
       <div class="act-inner">
         <header class="act-header">
@@ -3937,62 +3955,73 @@
         <h2 class="act-title">四大常見職業病與預防</h2>
         <div class="p11-layout">
           <div class="console-panel p11-scan-box">
-            <svg class="p11-svg" viewBox="0 0 520 360" aria-label="工程師側面坐姿工作掃描示意圖">
-              <!-- 工作桌、螢幕與鍵盤 -->
-              <line x1="270" y1="292" x2="495" y2="292" stroke="var(--ink-muted)" stroke-width="4" stroke-linecap="round" />
-              <rect x="408" y="138" width="16" height="118" rx="4" fill="none" stroke="var(--ink-muted)" stroke-width="3" />
-              <line x1="416" y1="256" x2="416" y2="292" stroke="var(--ink-muted)" stroke-width="3" />
-              <line x1="390" y1="292" x2="442" y2="292" stroke="var(--ink-muted)" stroke-width="4" />
-              <rect x="318" y="278" width="54" height="11" rx="3" fill="none" stroke="var(--ink-muted)" stroke-width="2.5" />
+            <svg class="p11-svg" viewBox="0 0 520 380" aria-label="工程師正面半身工學掃描示意圖">
+              <!-- 四角 HUD 取景框與垂直對位中線 -->
+              <path d="M24 12 L12 12 L12 24 M496 12 L508 12 L508 24 M24 368 L12 368 L12 356 M496 368 L508 368 L508 356" fill="none" stroke="var(--cobalt-ink)" stroke-width="1.6" opacity="0.48" />
+              <line x1="260" y1="22" x2="260" y2="358" stroke="var(--border-subtle)" stroke-width="1" stroke-dasharray="4 6" opacity="0.55" />
 
-              <!-- 工學座椅背輪廓 -->
-              <path d="M178 160 C172 204 176 246 184 282 L222 282" fill="none" stroke="var(--ink-muted)" stroke-width="3" stroke-linecap="round" opacity="0.65" />
+              <!-- 對稱正面工學藍圖人形半身 -->
+              <path d="M 228 96 C 228 60 242 46 260 46 C 278 46 292 60 292 96 C 292 124 278 140 260 140 C 242 140 228 124 228 96 Z" fill="rgba(59, 130, 246, 0.07)" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+              <path d="M 240 76 C 244 64 252 60 260 60 C 268 60 276 64 280 76" fill="none" stroke="var(--cobalt-ink)" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.72" />
+              <rect x="238" y="91" width="16" height="9" rx="4.5" fill="rgba(59, 130, 246, 0.14)" stroke="var(--cobalt-ink)" stroke-width="1.8" />
+              <rect x="266" y="91" width="16" height="9" rx="4.5" fill="rgba(59, 130, 246, 0.14)" stroke="var(--cobalt-ink)" stroke-width="1.8" />
+              <line x1="254" y1="95.5" x2="266" y2="95.5" stroke="var(--cobalt-ink)" stroke-width="1.8" />
+              <path d="M 228 94 C 219 94 218 114 228 116" fill="none" stroke="var(--ink-muted)" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M 292 94 C 301 94 302 114 292 116" fill="none" stroke="var(--ink-muted)" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M 246 138 L 244 160 M 274 138 L 276 160" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M 244 160 C 224 164 202 172 194 192 L 184 274 C 182 288 190 296 202 294 L 210 292" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 276 160 C 296 164 318 172 326 192 L 336 274 C 338 288 330 296 318 294 L 310 292" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 216 206 L 222 332 M 304 206 L 298 332" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M 222 332 Q 260 342 298 332" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.65" />
+              <line x1="260" y1="178" x2="260" y2="306" stroke="var(--ink-muted)" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.55" />
+              <ellipse cx="260" cy="284" rx="22" ry="11" fill="rgba(59, 130, 246, 0.08)" stroke="var(--cobalt-ink)" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.72" />
+              <circle cx="196" cy="282" r="5" fill="none" stroke="var(--cobalt-ink)" stroke-width="1.5" opacity="0.65" />
+              <circle cx="324" cy="282" r="5" fill="none" stroke="var(--cobalt-ink)" stroke-width="1.5" opacity="0.65" />
 
-              <!-- 側面半身坐姿輪廓（比例勻稱＋留白引線） -->
-              <path d="M214 114 C214 70 242 48 274 52 C296 56 306 78 302 104 C298 118 290 128 282 134 L282 152" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
-              <path d="M302 94 L312 106 L300 112 L294 124 L282 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M244 100 C238 100 236 114 244 116" fill="none" stroke="var(--ink-muted)" stroke-width="2.5" stroke-linecap="round" />
-              <path d="M238 134 C212 162 198 220 206 292" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
-              <path d="M282 152 C294 176 298 228 292 292" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
-              <path d="M258 164 L274 242 L318 270" fill="none" stroke="var(--cobalt)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- 平滑追蹤 HUD 準星環（不貫穿人形與文字） -->
+              <g id="p11-reticle" class="p11-reticle" transform="translate(274, 95)">
+                <circle cx="0" cy="0" r="21" fill="none" stroke="var(--alert)" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.88" />
+                <line x1="0" y1="-28" x2="0" y2="-21" stroke="var(--amber-bright)" stroke-width="2" />
+                <line x1="0" y1="21" x2="0" y2="28" stroke="var(--amber-bright)" stroke-width="2" />
+                <line x1="-28" y1="0" x2="-21" y2="0" stroke="var(--amber-bright)" stroke-width="2" />
+                <line x1="21" y1="0" x2="28" y2="0" stroke="var(--amber-bright)" stroke-width="2" />
+              </g>
 
-              <!-- 掃描線置於標籤下層，避免貫穿文字 -->
-              <line id="p11-scan-line" class="p11-scan-line" x1="282" y1="92" x2="508" y2="92" />
-
+              <!-- 4 個對稱外置引線標籤（左右各 2，完全不遮擋人形） -->
               <g class="p11-target is-active" data-ill="0" tabindex="0" role="button" aria-label="眼睛疲勞與乾澀">
-                <polyline class="p11-leader" points="282,92 316,54 356,54" />
-                <circle class="p11-pulse-ring" cx="282" cy="92" r="13" />
-                <circle class="p11-dot-core" cx="282" cy="92" r="7.5" />
-                <rect class="p11-label-bg" x="358" y="36" width="110" height="34" rx="8" />
-                <text class="p11-label-text" x="413" y="58" text-anchor="middle">眼睛疲勞</text>
-                <rect class="p11-hit" x="262" y="32" width="212" height="80" />
+                <polyline class="p11-leader" points="274,95 346,74 374,74" />
+                <circle class="p11-pulse-ring" cx="274" cy="95" r="12" />
+                <circle class="p11-dot-core" cx="274" cy="95" r="7" />
+                <rect class="p11-label-bg" x="374" y="56" width="128" height="36" rx="9" />
+                <text class="p11-label-text" x="438" y="79" text-anchor="middle">眼睛疲勞</text>
+                <rect class="p11-hit" x="260" y="50" width="248" height="62" />
               </g>
 
               <g class="p11-target" data-ill="1" tabindex="0" role="button" aria-label="手腕麻痛與下背勞損">
-                <polyline class="p11-leader" points="304,266 336,318 358,318" />
-                <circle class="p11-pulse-ring" cx="304" cy="266" r="13" />
-                <circle class="p11-dot-core" cx="304" cy="266" r="7.5" />
-                <rect class="p11-label-bg" x="358" y="300" width="124" height="34" rx="8" />
-                <text class="p11-label-text" x="420" y="322" text-anchor="middle">手腕・下背</text>
-                <rect class="p11-hit" x="284" y="246" width="204" height="94" />
+                <polyline class="p11-leader" points="324,282 350,282 374,282" />
+                <circle class="p11-pulse-ring" cx="324" cy="282" r="12" />
+                <circle class="p11-dot-core" cx="324" cy="282" r="7" />
+                <rect class="p11-label-bg" x="374" y="264" width="128" height="36" rx="9" />
+                <text class="p11-label-text" x="438" y="287" text-anchor="middle">手腕・下背</text>
+                <rect class="p11-hit" x="306" y="256" width="202" height="54" />
               </g>
 
               <g class="p11-target" data-ill="2" tabindex="0" role="button" aria-label="聽力受損">
-                <polyline class="p11-leader" points="240,108 180,140 134,140" />
-                <circle class="p11-pulse-ring" cx="240" cy="108" r="13" />
-                <circle class="p11-dot-core" cx="240" cy="108" r="7.5" />
-                <rect class="p11-label-bg" x="18" y="122" width="116" height="34" rx="8" />
-                <text class="p11-label-text" x="76" y="144" text-anchor="middle">聽力受損</text>
-                <rect class="p11-hit" x="12" y="92" width="246" height="72" />
+                <polyline class="p11-leader" points="222,106 174,162 146,162" />
+                <circle class="p11-pulse-ring" cx="222" cy="106" r="12" />
+                <circle class="p11-dot-core" cx="222" cy="106" r="7" />
+                <rect class="p11-label-bg" x="18" y="144" width="128" height="36" rx="9" />
+                <text class="p11-label-text" x="82" y="167" text-anchor="middle">聽力受損</text>
+                <rect class="p11-hit" x="12" y="92" width="224" height="96" />
               </g>
 
               <g class="p11-target" data-ill="3" tabindex="0" role="button" aria-label="高壓過勞">
-                <polyline class="p11-leader" points="248,66 180,50 134,50" />
-                <circle class="p11-pulse-ring" cx="248" cy="66" r="13" />
-                <circle class="p11-dot-core" cx="248" cy="66" r="7.5" />
-                <rect class="p11-label-bg" x="18" y="32" width="116" height="34" rx="8" />
-                <text class="p11-label-text" x="76" y="54" text-anchor="middle">大腦壓力</text>
-                <rect class="p11-hit" x="12" y="24" width="254" height="58" />
+                <polyline class="p11-leader" points="250,66 174,56 146,56" />
+                <circle class="p11-pulse-ring" cx="250" cy="66" r="12" />
+                <circle class="p11-dot-core" cx="250" cy="66" r="7" />
+                <rect class="p11-label-bg" x="18" y="38" width="128" height="36" rx="9" />
+                <text class="p11-label-text" x="82" y="61" text-anchor="middle">大腦壓力</text>
+                <rect class="p11-hit" x="12" y="32" width="252" height="54" />
               </g>
             </svg>
           </div>
@@ -4688,15 +4717,30 @@
         });
       }
 
+      function syncP02CardCues() {
+        document.querySelectorAll(".p02-grid .flip-card").forEach((c) => {
+          const pill = c.querySelector(".flip-cue-pill");
+          if (!pill) return;
+          const isReadyToFlip = c.classList.contains("is-spotlight-active") && !c.classList.contains("is-flipped");
+          pill.textContent = isReadyToFlip ? "再點一次・翻牌看真相" : "點選聚焦此迷思";
+        });
+      }
+
       function clearSpotlightGroup(group) {
         if (!group) return;
         group.classList.remove("has-spotlight");
         Array.from(group.querySelectorAll(":scope > .spotlight-item")).forEach((item) => {
           item.classList.remove("is-spotlight-active", "is-focus", "is-focused");
-          if (!item.classList.contains("flip-card")) {
+          if (item.classList.contains("flip-card")) {
+            item.classList.remove("is-flipped");
+            item.setAttribute("aria-pressed", "false");
+          } else {
             item.setAttribute("aria-pressed", "false");
           }
         });
+        if (group.classList.contains("p02-grid")) {
+          syncP02CardCues();
+        }
       }
 
       function clearSpotlightIn(rootEl) {
@@ -4989,33 +5033,42 @@
       // 5. 精簡互動機關實作（全部採用 Grid 1/1 零跳動堆疊）
       // =======================================================================
 
-      // P02：整張卡片點擊 3D 翻牌 + 柔和聚光燈聚焦
+      // P02：兩段式講解翻牌（點未亮卡→收合前卡並亮起此卡迷思面；再點→翻至真相；第三次或點空白→全亮復原）
       const p02Grid = document.querySelector(".p02-grid");
-      document.querySelectorAll(".flip-card").forEach((card) => {
-        const flip = () => {
-          const flipped = card.classList.toggle("is-flipped");
-          card.setAttribute("aria-pressed", flipped ? "true" : "false");
-          if (p02Grid) {
-            if (flipped) {
-              toggleSpotlightItem(p02Grid, card, true);
-            } else {
-              const otherFlipped = Array.from(p02Grid.querySelectorAll(".flip-card.is-flipped"));
-              if (otherFlipped.length === 0) {
-                clearSpotlightGroup(p02Grid);
-              } else if (card.classList.contains("is-spotlight-active")) {
-                toggleSpotlightItem(p02Grid, otherFlipped[0], true);
+      const p02Cards = Array.from(document.querySelectorAll(".p02-grid .flip-card"));
+      p02Cards.forEach((card) => {
+        const handleP02Tap = () => {
+          const isSpotlighted = card.classList.contains("is-spotlight-active");
+          const isFlipped = card.classList.contains("is-flipped");
+          if (!isSpotlighted) {
+            p02Cards.forEach((other) => {
+              if (other !== card) {
+                other.classList.remove("is-flipped");
+                other.setAttribute("aria-pressed", "false");
               }
-            }
+            });
+            card.classList.remove("is-flipped");
+            card.setAttribute("aria-pressed", "false");
+            if (p02Grid) toggleSpotlightItem(p02Grid, card, true);
+            syncP02CardCues();
+          } else if (!isFlipped) {
+            card.classList.add("is-flipped");
+            card.setAttribute("aria-pressed", "true");
+            syncP02CardCues();
+          } else {
+            clearSpotlightGroup(p02Grid);
           }
         };
-        card.addEventListener("click", function () {
-          flip();
+        card.addEventListener("click", function (e) {
+          e.stopPropagation();
+          handleP02Tap();
           releaseFocus(this);
         });
         card.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
+          if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            flip();
+            e.stopPropagation();
+            handleP02Tap();
           }
         });
       });
@@ -5324,16 +5377,16 @@
         });
       });
 
-      // P11：側面半身掃描 + 3D 翻轉處方（Grid 1/1 零跳動）
+      // P11：正面半身工學掃描 + 3D 翻轉處方（Grid 1/1 零跳動）
       const P11_COORDS = [
-        { x: 282, y: 92 },
-        { x: 304, y: 266 },
-        { x: 240, y: 108 },
-        { x: 248, y: 66 }
+        { x: 274, y: 95 },
+        { x: 324, y: 282 },
+        { x: 222, y: 106 },
+        { x: 250, y: 66 }
       ];
       const p11Targets = Array.from(document.querySelectorAll(".p11-target"));
       const p11Pills = Array.from(document.querySelectorAll("[data-ill-btn]"));
-      const p11ScanLine = document.getElementById("p11-scan-line");
+      const p11Reticle = document.getElementById("p11-reticle");
       const p11SymStack = document.getElementById("p11-sym-stack");
       const p11RxStack = document.getElementById("p11-rx-stack");
       const p11FlipPanel = document.getElementById("p11-flip-panel");
@@ -5347,10 +5400,8 @@
           p.classList.toggle("is-active", active);
           p.setAttribute("aria-pressed", active ? "true" : "false");
         });
-        if (p11ScanLine) {
-          p11ScanLine.setAttribute("x1", String(pt.x));
-          p11ScanLine.setAttribute("y1", String(pt.y));
-          p11ScanLine.setAttribute("y2", String(pt.y));
+        if (p11Reticle) {
+          p11Reticle.setAttribute("transform", `translate(${pt.x}, ${pt.y})`);
         }
         activateInStack(p11SymStack, `[data-ill-sym="${idx}"]`);
         activateInStack(p11RxStack, `[data-ill-rx="${idx}"]`);
