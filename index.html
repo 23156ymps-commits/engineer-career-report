@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>工程師｜國中職業探索 3D 互動簡報</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1120'/%3E%3Cpolygon points='32,9 52,20.5 52,43.5 32,55 12,43.5 12,20.5' fill='none' stroke='%233B82F6' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23F59E0B'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" />
   <style>
     :root {
       --bg-base: #0B1120;
@@ -15,6 +19,7 @@
       --ink-secondary: #CBD5E1;
       --ink-muted: #94A3B8;
       --cobalt: #3B82F6;
+      --cobalt-ink: #60A5FA;
       --cobalt-deep: #1D4ED8;
       --cobalt-soft: rgba(59, 130, 246, 0.16);
       --amber: #F59E0B;
@@ -27,12 +32,17 @@
       --ok-soft: rgba(16, 185, 129, 0.16);
       --border-subtle: rgba(148, 163, 184, 0.24);
       --border-strong: rgba(148, 163, 184, 0.48);
+      --accent-cobalt-border: rgba(96, 165, 250, 0.34);
+      --accent-amber-border: rgba(251, 191, 36, 0.36);
+      --accent-alert-border: rgba(239, 68, 68, 0.44);
+      --accent-ok-border: rgba(16, 185, 129, 0.44);
       --key-bg: #1E293B;
       --key-edge: #090E1A;
       --vignette-color: rgba(11, 17, 32, 0.78);
       --grid-line: rgba(59, 130, 246, 0.08);
       --ease-mech: cubic-bezier(0.22, 1, 0.36, 1);
-      --font-sans: "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", "Microsoft JhengHei UI", "Segoe UI", system-ui, sans-serif;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Noto Sans CJK TC", "Microsoft JhengHei", "Microsoft JhengHei UI", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     html[data-theme="daylight"] {
@@ -45,6 +55,7 @@
       --ink-secondary: #334155;
       --ink-muted: #475569;
       --cobalt: #1D4ED8;
+      --cobalt-ink: #1D4ED8;
       --cobalt-deep: #1E3A8A;
       --cobalt-soft: rgba(29, 78, 216, 0.10);
       --amber: #B45309;
@@ -57,6 +68,10 @@
       --ok-soft: rgba(4, 120, 87, 0.12);
       --border-subtle: rgba(15, 23, 42, 0.16);
       --border-strong: rgba(15, 23, 42, 0.38);
+      --accent-cobalt-border: rgba(29, 78, 216, 0.28);
+      --accent-amber-border: rgba(180, 83, 9, 0.30);
+      --accent-alert-border: rgba(220, 38, 38, 0.32);
+      --accent-ok-border: rgba(4, 120, 87, 0.32);
       --key-bg: #FFFFFF;
       --key-edge: #CBD5E1;
       --vignette-color: rgba(17, 24, 39, 0.22);
@@ -80,6 +95,18 @@
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
       scroll-behavior: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(148, 163, 184, 0.36) transparent;
+    }
+
+    ::selection {
+      background: rgba(59, 130, 246, 0.32);
+      color: var(--ink-primary);
+    }
+
+    html[data-theme="daylight"] ::selection {
+      background: rgba(29, 78, 216, 0.20);
+      color: #0F172A;
     }
 
     body {
@@ -117,11 +144,26 @@
     .pres-step-btn,
     .pres-counter-btn,
     .pres-drawer-item,
+    .p05-mobile-step,
     svg text {
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
       font-family: var(--font-sans);
+    }
+
+    #act-counter-text,
+    .pres-drawer-num,
+    .p05-stat-num,
+    .p06-stage-idx,
+    .gate-num,
+    .p09-ratio-num,
+    .p10-anchor-num,
+    .phone-layer-code,
+    .phone-callout-code,
+    .p05-mobile-step-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
 
     button:focus:not(:focus-visible),
@@ -444,7 +486,7 @@
       font-size: 12px;
       font-weight: 800;
       letter-spacing: 0.08em;
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
     }
 
     .pres-drawer-group-title.is-alert {
@@ -544,7 +586,7 @@
       font-size: clamp(15px, 1.1vw, 20px);
       font-weight: 700;
       letter-spacing: 0.12em;
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
     }
 
     .act.is-alert .act-chapter {
@@ -888,7 +930,7 @@
       font-size: clamp(26px, 2.4vw, 44px);
       font-weight: 800;
       line-height: 1.28;
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
       text-wrap: balance;
     }
 
@@ -916,7 +958,7 @@
       gap: 10px;
       font-size: clamp(14px, 0.98vw, 17px);
       font-weight: 700;
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
       letter-spacing: 0.06em;
     }
 
@@ -1048,7 +1090,7 @@
       font-size: clamp(23px, 1.85vw, 33px);
       font-weight: 900;
       line-height: 1.3;
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
       text-wrap: balance;
     }
 
@@ -1109,7 +1151,7 @@
     .p03-domain-tag {
       font-size: clamp(28px, 2.3vw, 42px);
       font-weight: 900;
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
     }
 
     .p03-salary-pill {
@@ -1140,9 +1182,9 @@
       line-height: 1.45;
       color: var(--ink-secondary);
       padding: 12px 16px;
-      border-left: 4px solid var(--cobalt);
+      border: 1px solid var(--accent-cobalt-border);
       background: var(--cobalt-soft);
-      border-radius: 0 8px 8px 0;
+      border-radius: 10px;
     }
 
     .p03-visual-box {
@@ -1441,7 +1483,12 @@
 
     .p04-detail-box {
       padding: clamp(18px, 2vw, 28px);
-      border-left: 5px solid var(--cobalt);
+      border-color: var(--accent-cobalt-border);
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.08), var(--bg-panel) 55%);
+    }
+
+    html[data-theme="daylight"] .p04-detail-box {
+      background: linear-gradient(180deg, rgba(29, 78, 216, 0.05), var(--bg-panel) 55%);
     }
 
     .p04-detail-item {
@@ -1490,6 +1537,10 @@
 
     .p05-pipeline-box {
       padding: clamp(12px, 1.5vh, 20px) clamp(16px, 2vw, 26px);
+    }
+
+    .p05-mobile-steps {
+      display: none;
     }
 
     .p05-svg {
@@ -1566,12 +1617,19 @@
 
     .p05-readout {
       padding: clamp(16px, 1.8vw, 24px);
-      border-left: 5px solid var(--cobalt);
-      transition: border-color 200ms ease;
+      border-color: var(--accent-cobalt-border);
+      transition: border-color 200ms ease, box-shadow 200ms ease;
     }
 
-    .p05-readout.is-bug { border-left-color: var(--alert); }
-    .p05-readout.is-ok { border-left-color: var(--ok); }
+    .p05-readout.is-bug {
+      border-color: var(--accent-alert-border);
+      box-shadow: inset 0 0 0 1px rgba(239, 68, 68, 0.24);
+    }
+
+    .p05-readout.is-ok {
+      border-color: var(--accent-ok-border);
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.24);
+    }
 
     .p05-readout-item {
       display: flex;
@@ -1583,7 +1641,7 @@
     .p05-readout-tag {
       font-size: clamp(16px, 1.15vw, 21px);
       font-weight: 900;
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
     }
 
     .p05-readout.is-bug .p05-readout-tag { color: var(--alert); }
@@ -1598,11 +1656,16 @@
 
     .p05-stat-box {
       padding: clamp(16px, 1.8vw, 24px);
-      border-left: 5px solid var(--amber);
+      border-color: var(--accent-amber-border);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.09), var(--bg-panel) 60%);
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 4px;
+    }
+
+    html[data-theme="daylight"] .p05-stat-box {
+      background: linear-gradient(180deg, rgba(217, 119, 6, 0.06), var(--bg-panel) 60%);
     }
 
     .p05-stat-num {
@@ -1685,18 +1748,18 @@
       flex-direction: column;
       justify-content: flex-start;
       gap: 12px;
-      border-top: 4px solid var(--cobalt);
+      border-color: var(--accent-cobalt-border);
     }
 
     .p06-stages.is-tech .p06-card {
-      border-top-color: var(--amber);
+      border-color: var(--accent-amber-border);
     }
 
     .p06-stage-idx {
       font-size: clamp(14px, 1vw, 18px);
       font-weight: 900;
       letter-spacing: 0.08em;
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
     }
 
     .p06-stages.is-tech .p06-stage-idx {
@@ -1723,7 +1786,8 @@
 
     .p06-summary-bar {
       padding: clamp(14px, 1.6vh, 20px) 22px;
-      border-left: 5px solid var(--cobalt);
+      border-color: var(--accent-cobalt-border);
+      background: linear-gradient(90deg, var(--cobalt-soft), var(--bg-panel) 45%);
       font-size: clamp(18px, 1.32vw, 24px);
       font-weight: 700;
       color: var(--ink-primary);
@@ -1748,14 +1812,14 @@
       flex-direction: column;
       justify-content: flex-start;
       gap: 14px;
-      border-top: 4px solid var(--cobalt);
+      border-color: var(--accent-cobalt-border);
     }
 
     .gate-num {
       font-size: clamp(34px, 3vw, 52px);
       font-weight: 900;
       line-height: 1;
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
     }
 
     .gate-title {
@@ -1810,7 +1874,7 @@
 
     .p08-caption {
       padding: 16px 20px;
-      border-left: 5px solid var(--cobalt);
+      border-color: var(--accent-cobalt-border);
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1853,13 +1917,13 @@
 
     .p09-board {
       padding: clamp(20px, 2.4vw, 34px);
-      border-top: 4px solid var(--cobalt);
+      border-color: var(--accent-cobalt-border);
     }
 
     .p09-mode-panel {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: clamp(14px, 1.8vh, 20px);
     }
 
@@ -1876,7 +1940,7 @@
     .p09-board-title {
       font-size: clamp(26px, 2.2vw, 40px);
       font-weight: 900;
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
     }
 
     .p09-board-tag {
@@ -1938,7 +2002,7 @@
     .p09-ratio-num {
       font-size: clamp(26px, 2.1vw, 36px);
       font-weight: 900;
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
     }
 
     .p09-ratio-desc {
@@ -2026,7 +2090,7 @@
       padding: 10px 14px;
       border-radius: 8px;
       background: var(--alert-soft);
-      border-left: 4px solid var(--alert);
+      border: 1px solid var(--accent-alert-border);
       font-size: clamp(16px, 1.18vw, 22px);
       line-height: 1.42;
       color: var(--ink-primary);
@@ -2034,7 +2098,8 @@
 
     .p10-anchor {
       padding: clamp(12px, 1.5vh, 18px) 22px;
-      border-left: 6px solid var(--alert);
+      border-color: var(--accent-alert-border);
+      background: linear-gradient(90deg, var(--alert-soft), var(--bg-panel) 50%);
       display: flex;
       align-items: baseline;
       gap: 20px;
@@ -2296,13 +2361,13 @@
       flex-direction: column;
       justify-content: center;
       gap: 12px;
-      border-top: 4px solid var(--cobalt);
+      border-color: var(--accent-cobalt-border);
       cursor: pointer;
       transition: transform 240ms var(--ease-mech), box-shadow 240ms ease, border-color 220ms ease;
     }
 
     .p12-card.is-human {
-      border-top-color: var(--amber);
+      border-color: var(--accent-amber-border);
     }
 
     .p12-card.is-focus {
@@ -2317,7 +2382,7 @@
     .p12-card-head {
       font-size: clamp(22px, 1.75vw, 31px);
       font-weight: 900;
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
     }
 
     .p12-card.is-human .p12-card-head {
@@ -2398,7 +2463,7 @@
       border-radius: 999px;
       border: 1px solid rgba(59, 130, 246, 0.5);
       background: var(--cobalt-soft);
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
       font-size: 13px;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -2449,7 +2514,7 @@
 
     .p13-row {
       display: grid;
-      grid-template-columns: clamp(120px, 12vw, 190px) 1fr;
+      grid-template-columns: clamp(164px, 15vw, 200px) 1fr;
       gap: 16px;
       align-items: baseline;
       padding: clamp(14px, 1.9vh, 22px) 0;
@@ -2463,7 +2528,7 @@
     .p13-key {
       font-size: clamp(18px, 1.35vw, 25px);
       font-weight: 900;
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
     }
 
     .p13-val {
@@ -2483,19 +2548,19 @@
 
     .story-card {
       padding: clamp(18px, 2vw, 26px);
-      min-height: clamp(190px, 25vh, 240px);
+      min-height: clamp(168px, 22vh, 210px);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: flex-start;
+      gap: 14px;
       cursor: pointer;
-      border-top: 4px solid var(--cobalt);
+      border-color: var(--accent-cobalt-border);
       transition: transform 260ms var(--ease-mech), box-shadow 260ms ease;
     }
 
-    .story-card[data-accent="cobalt"] { border-top-color: var(--cobalt); }
-    .story-card[data-accent="alert"] { border-top-color: var(--alert); }
-    .story-card[data-accent="amber"] { border-top-color: var(--amber); }
+    .story-card[data-accent="cobalt"] { border-color: var(--accent-cobalt-border); }
+    .story-card[data-accent="alert"] { border-color: var(--accent-alert-border); }
+    .story-card[data-accent="amber"] { border-color: var(--accent-amber-border); }
 
     .story-card.is-focused {
       transform: perspective(1000px) rotateX(3deg) translateY(-4px);
@@ -2513,7 +2578,7 @@
     .story-tag {
       font-size: clamp(19px, 1.4vw, 26px);
       font-weight: 900;
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
     }
 
     .story-card[data-accent="alert"] .story-tag { color: var(--alert); }
@@ -2576,7 +2641,7 @@
       font-size: clamp(21px, 1.68vw, 31px);
       font-weight: 600;
       line-height: 1.48;
-      color: var(--cobalt);
+      color: var(--cobalt-ink);
       text-wrap: pretty;
     }
 
@@ -2735,6 +2800,90 @@
       }
     }
 
+    /* 720p 教室投影超緊湊微調（1280x720） */
+    @media (max-height: 730px) and (min-width: 1025px) {
+      .act {
+        padding: 56px clamp(18px, 3.2vw, 52px) 10px;
+      }
+
+      .act-inner {
+        gap: 7px;
+      }
+
+      .act-title {
+        font-size: clamp(24px, 2.3vw, 36px);
+      }
+
+      .act-subtitle {
+        font-size: clamp(14px, 1.1vw, 18px);
+      }
+
+      .p01-layout,
+      .p15-grid {
+        min-height: 360px;
+      }
+
+      .p03-visual-box {
+        height: 190px;
+      }
+
+      .phone-3d-stage {
+        height: 270px;
+      }
+
+      .p05-svg {
+        max-height: 148px;
+      }
+
+      .p08-photo {
+        height: 205px;
+      }
+
+      .p10-photo {
+        height: 168px;
+      }
+
+      .p10-anchor {
+        padding: 8px 16px;
+      }
+
+      .p10-anchor-num {
+        font-size: clamp(28px, 2.5vw, 42px);
+      }
+
+      .p11-scan-box {
+        height: 268px;
+      }
+
+      .p11-flip-inner {
+        min-height: 208px;
+      }
+
+      .p12-hero {
+        height: 158px;
+        max-height: 158px;
+      }
+
+      .p12-card {
+        padding: 12px 16px;
+        gap: 8px;
+      }
+
+      .p13-photo {
+        min-height: 245px;
+      }
+
+      .p13-row {
+        padding: 10px 0;
+      }
+
+      .story-card {
+        min-height: 138px;
+        padding: 12px 16px;
+        gap: 8px;
+      }
+    }
+
     /* ================= 平板與手機響應式斷點 ================= */
     @media (max-width: 1024px) {
       .pres-chapters {
@@ -2832,6 +2981,90 @@
       .p04-part-keys,
       .p09-tabs {
         grid-template-columns: 1fr;
+      }
+
+      .p05-svg {
+        display: none;
+      }
+
+      .p05-mobile-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .p05-mobile-step {
+        appearance: none;
+        min-height: 46px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1.5px solid var(--border-strong);
+        background: var(--bg-card);
+        color: var(--ink-primary);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 16px;
+        font-weight: 800;
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 180ms ease, background-color 180ms ease;
+      }
+
+      .p05-mobile-step-num {
+        font-size: 14px;
+        font-weight: 900;
+        color: var(--cobalt-ink);
+        min-width: 24px;
+      }
+
+      .p05-mobile-step.is-active {
+        border-color: var(--cobalt);
+        background: var(--cobalt-soft);
+      }
+
+      .p05-mobile-step.is-bug {
+        border-color: var(--alert);
+        background: var(--alert-soft);
+      }
+
+      .p05-mobile-step.is-bug::after {
+        content: "發現 Bug ↺";
+        margin-left: auto;
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--alert);
+      }
+
+      .p05-mobile-step.is-ok {
+        border-color: var(--ok);
+        background: var(--ok-soft);
+      }
+
+      .p05-mobile-step.is-ok::after {
+        content: "通過 ✓";
+        margin-left: auto;
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--ok);
+      }
+
+      .p06-switch-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .p06-switch-bar .mech-toggle {
+        display: none;
+      }
+
+      .p06-switch-bar .keycap {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 8px;
+        font-size: 15px;
+        gap: 6px;
       }
 
       .phone-3d-stage.is-exploded .phone-stack {
@@ -3343,30 +3576,37 @@
 
               <g class="p05-node is-active" data-step="0" tabindex="0" role="button">
                 <rect class="p05-node-rect" x="30" y="24" width="220" height="112" rx="12" />
-                <text x="140" y="64" text-anchor="middle" fill="var(--cobalt)" font-size="22" font-weight="900">01</text>
+                <text x="140" y="64" text-anchor="middle" fill="var(--cobalt-ink)" font-size="22" font-weight="900">01</text>
                 <text x="140" y="106" text-anchor="middle" fill="currentColor" font-size="28" font-weight="800">定義問題</text>
               </g>
               <g class="p05-node" data-step="1" tabindex="0" role="button">
                 <rect class="p05-node-rect" x="330" y="24" width="220" height="112" rx="12" />
-                <text x="440" y="64" text-anchor="middle" fill="var(--cobalt)" font-size="22" font-weight="900">02</text>
+                <text x="440" y="64" text-anchor="middle" fill="var(--cobalt-ink)" font-size="22" font-weight="900">02</text>
                 <text x="440" y="106" text-anchor="middle" fill="currentColor" font-size="28" font-weight="800">規劃設計</text>
               </g>
               <g class="p05-node" data-step="2" tabindex="0" role="button">
                 <rect class="p05-node-rect" x="630" y="24" width="220" height="112" rx="12" />
-                <text x="740" y="64" text-anchor="middle" fill="var(--cobalt)" font-size="22" font-weight="900">03</text>
+                <text x="740" y="64" text-anchor="middle" fill="var(--cobalt-ink)" font-size="22" font-weight="900">03</text>
                 <text x="740" y="106" text-anchor="middle" fill="currentColor" font-size="28" font-weight="800">動手製作</text>
               </g>
               <g class="p05-node" data-step="3" tabindex="0" role="button">
                 <rect class="p05-node-rect" x="930" y="24" width="220" height="112" rx="12" />
-                <text x="1040" y="64" text-anchor="middle" fill="var(--cobalt)" font-size="22" font-weight="900">04</text>
+                <text x="1040" y="64" text-anchor="middle" fill="var(--cobalt-ink)" font-size="22" font-weight="900">04</text>
                 <text x="1040" y="106" text-anchor="middle" fill="currentColor" font-size="28" font-weight="800">測試除錯</text>
               </g>
               <g class="p05-node" data-step="4" tabindex="0" role="button">
                 <rect class="p05-node-rect" x="1230" y="24" width="220" height="112" rx="12" />
-                <text x="1340" y="64" text-anchor="middle" fill="var(--cobalt)" font-size="22" font-weight="900">05</text>
+                <text x="1340" y="64" text-anchor="middle" fill="var(--cobalt-ink)" font-size="22" font-weight="900">05</text>
                 <text x="1340" y="106" text-anchor="middle" fill="currentColor" font-size="28" font-weight="800">持續優化</text>
               </g>
             </svg>
+            <div class="p05-mobile-steps" role="tablist" aria-label="五步驟工程設計循環清單">
+              <button type="button" class="p05-mobile-step is-active" data-step="0" aria-pressed="true"><span class="p05-mobile-step-num">01</span><span>定義問題</span></button>
+              <button type="button" class="p05-mobile-step" data-step="1" aria-pressed="false"><span class="p05-mobile-step-num">02</span><span>規劃設計</span></button>
+              <button type="button" class="p05-mobile-step" data-step="2" aria-pressed="false"><span class="p05-mobile-step-num">03</span><span>動手製作</span></button>
+              <button type="button" class="p05-mobile-step" data-step="3" aria-pressed="false"><span class="p05-mobile-step-num">04</span><span>測試除錯</span></button>
+              <button type="button" class="p05-mobile-step" data-step="4" aria-pressed="false"><span class="p05-mobile-step-num">05</span><span>持續優化</span></button>
+            </div>
           </div>
 
           <div class="p05-bottom">
@@ -3456,7 +3696,7 @@
               </article>
             </div>
 
-            <div class="p06-stages is-tech spotlight-group" id="p06-track-tech">
+            <div class="p06-stages is-tech spotlight-group" id="p06-track-tech" aria-hidden="true" inert>
               <article class="console-panel p06-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
                 <span class="p06-stage-idx">階段 01</span>
                 <h3 class="p06-stage-title">高職五大群科</h3>
@@ -4902,8 +5142,9 @@
         });
       });
 
-      // P05：設計循環單鍵 Bug 模擬 + 節點點擊（Grid 1/1 零跳動）
+      // P05：設計循環單鍵 Bug 模擬 + 節點點擊（桌面 SVG 與手機直式步驟同步）
       const p05Nodes = Array.from(document.querySelectorAll(".p05-node"));
+      const p05MobileSteps = Array.from(document.querySelectorAll(".p05-mobile-step"));
       const p05Pipes = ["pipe-1-2", "pipe-2-3", "pipe-3-4", "pipe-4-5"].map((id) => document.getElementById(id));
       const p05FeedbackPipe = document.getElementById("pipe-feedback");
       const p05Readout = document.getElementById("p05-readout");
@@ -4912,22 +5153,48 @@
 
       function clearP05Classes() {
         p05Nodes.forEach((n) => n.classList.remove("is-active", "is-bug", "is-ok"));
+        p05MobileSteps.forEach((s) => {
+          s.classList.remove("is-active", "is-bug", "is-ok");
+          s.setAttribute("aria-pressed", "false");
+        });
         p05Pipes.forEach((p) => p && p.classList.remove("is-lit", "is-bug", "is-ok"));
         if (p05FeedbackPipe) p05FeedbackPipe.classList.remove("is-lit", "is-bug", "is-ok");
         if (p05Readout) p05Readout.classList.remove("is-bug", "is-ok");
       }
 
+      function selectP05Step(idx) {
+        clearP05Classes();
+        p05BugState = 0;
+        if (p05BugBtn) {
+          p05BugBtn.classList.remove("is-active");
+          p05BugBtn.setAttribute("aria-pressed", "false");
+          p05BugBtn.querySelector("span:last-child").textContent = "模擬發現 Bug";
+        }
+        p05Nodes.forEach((n, i) => n.classList.toggle("is-active", i === idx));
+        p05MobileSteps.forEach((s, i) => {
+          const active = i === idx;
+          s.classList.toggle("is-active", active);
+          s.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        activateInStack(p05Readout, `[data-p05-item="${idx}"]`);
+      }
+
       p05Nodes.forEach((node) => {
         node.addEventListener("click", function () {
-          clearP05Classes();
-          p05BugState = 0;
-          if (p05BugBtn) {
-            p05BugBtn.classList.remove("is-active");
-            p05BugBtn.querySelector("span:last-child").textContent = "模擬發現 Bug";
+          selectP05Step(parseInt(this.dataset.step || "0", 10));
+          releaseFocus(this);
+        });
+        node.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectP05Step(parseInt(node.dataset.step || "0", 10));
           }
-          const idx = parseInt(this.dataset.step || "0", 10);
-          p05Nodes.forEach((n, i) => n.classList.toggle("is-active", i === idx));
-          activateInStack(p05Readout, `[data-p05-item="${idx}"]`);
+        });
+      });
+
+      p05MobileSteps.forEach((step) => {
+        step.addEventListener("click", function () {
+          selectP05Step(parseInt(this.dataset.step || "0", 10));
           releaseFocus(this);
         });
       });
@@ -4938,19 +5205,29 @@
           if (p05BugState !== 1) {
             p05BugState = 1;
             this.classList.add("is-active");
+            this.setAttribute("aria-pressed", "true");
             this.querySelector("span:last-child").textContent = "修正並驗證通關";
             p05Nodes[2].classList.add("is-active");
             p05Nodes[3].classList.add("is-bug");
+            if (p05MobileSteps[2]) {
+              p05MobileSteps[2].classList.add("is-active");
+              p05MobileSteps[2].setAttribute("aria-pressed", "true");
+            }
+            if (p05MobileSteps[3]) p05MobileSteps[3].classList.add("is-bug");
             if (p05FeedbackPipe) p05FeedbackPipe.classList.add("is-bug");
             if (p05Readout) p05Readout.classList.add("is-bug");
             activateInStack(p05Readout, `[data-p05-item="bug"]`);
           } else {
             p05BugState = 2;
             this.classList.remove("is-active");
+            this.setAttribute("aria-pressed", "false");
             this.querySelector("span:last-child").textContent = "模擬發現 Bug";
             p05Nodes[2].classList.add("is-ok");
             p05Nodes[3].classList.add("is-ok");
             p05Nodes[4].classList.add("is-ok");
+            [2, 3, 4].forEach((i) => {
+              if (p05MobileSteps[i]) p05MobileSteps[i].classList.add("is-ok");
+            });
             if (p05Pipes[2]) p05Pipes[2].classList.add("is-ok");
             if (p05Pipes[3]) p05Pipes[3].classList.add("is-ok");
             if (p05Readout) p05Readout.classList.add("is-ok");
@@ -4983,8 +5260,16 @@
           p06BtnTech.classList.toggle("is-active", isTech);
           p06BtnTech.setAttribute("aria-pressed", isTech ? "true" : "false");
         }
-        if (p06TrackAcademic) p06TrackAcademic.classList.toggle("is-stack-active", !isTech);
-        if (p06TrackTech) p06TrackTech.classList.toggle("is-stack-active", isTech);
+        if (p06TrackAcademic) {
+          p06TrackAcademic.classList.toggle("is-stack-active", !isTech);
+          p06TrackAcademic.setAttribute("aria-hidden", isTech ? "true" : "false");
+          p06TrackAcademic.inert = isTech;
+        }
+        if (p06TrackTech) {
+          p06TrackTech.classList.toggle("is-stack-active", isTech);
+          p06TrackTech.setAttribute("aria-hidden", isTech ? "false" : "true");
+          p06TrackTech.inert = !isTech;
+        }
       }
 
       if (p06Toggle) {
