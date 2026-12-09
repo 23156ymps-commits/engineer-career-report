@@ -602,14 +602,78 @@
       grid-area: 1 / 1;
       visibility: hidden;
       opacity: 0;
+      transform: translateY(6px);
       pointer-events: none;
-      transition: opacity 220ms ease;
+      transition: opacity 200ms ease, transform 220ms var(--ease-mech);
     }
 
     .grid-stack > .is-stack-active {
       visibility: visible;
       opacity: 1;
+      transform: translateY(0);
       pointer-events: auto;
+    }
+
+    /* 講解聚光燈聚焦系統（預設全亮；點擊亮起微放大，同組其餘暗化至 ~46%） */
+    .spotlight-item {
+      cursor: pointer;
+      transition: opacity 240ms ease, transform 240ms var(--ease-mech), filter 240ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .spotlight-group.has-spotlight > .spotlight-item:not(.is-spotlight-active) {
+      opacity: 0.46;
+      filter: saturate(0.72);
+      transform: scale(0.988);
+    }
+
+    .spotlight-group.has-spotlight > .spotlight-item.is-spotlight-active {
+      opacity: 1;
+      filter: none;
+      transform: translateY(-4px) scale(1.018);
+      border-color: var(--cobalt);
+      box-shadow: 0 20px 42px rgba(59, 130, 246, 0.26), 0 0 0 1px rgba(59, 130, 246, 0.35);
+      z-index: 2;
+    }
+
+    .p06-stages.is-tech.has-spotlight > .spotlight-item.is-spotlight-active,
+    .spotlight-group.has-spotlight > .spotlight-item[data-accent="amber"].is-spotlight-active,
+    .spotlight-group.has-spotlight > .p12-card.is-human.is-spotlight-active {
+      border-color: var(--amber-bright);
+      box-shadow: 0 20px 42px rgba(245, 158, 11, 0.26), 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+
+    .spotlight-group.has-spotlight > .spotlight-item[data-accent="alert"].is-spotlight-active {
+      border-color: var(--alert);
+      box-shadow: 0 20px 42px rgba(239, 68, 68, 0.28), 0 0 0 1px rgba(239, 68, 68, 0.35);
+    }
+
+    .p02-grid.has-spotlight > .flip-card.is-spotlight-active {
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .p02-grid.has-spotlight > .flip-card.is-spotlight-active .flip-face {
+      box-shadow: 0 22px 44px rgba(59, 130, 246, 0.30);
+    }
+
+    .p08-grid.has-spotlight > .p08-card.is-spotlight-active {
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .p08-grid.has-spotlight > .p08-card.is-spotlight-active .photo-frame,
+    .p08-grid.has-spotlight > .p08-card.is-spotlight-active .p08-caption {
+      border-color: var(--cobalt);
+      box-shadow: 0 18px 38px rgba(59, 130, 246, 0.25);
+    }
+
+    html[data-theme="daylight"] .spotlight-group.has-spotlight > .spotlight-item:not(.is-spotlight-active) {
+      opacity: 0.44;
+      filter: saturate(0.65);
+    }
+
+    html[data-theme="daylight"] .spotlight-group.has-spotlight > .spotlight-item.is-spotlight-active {
+      box-shadow: 0 16px 34px rgba(29, 78, 216, 0.16), 0 0 0 1px rgba(29, 78, 216, 0.30);
     }
 
     /* 立體機械鍵帽 */
@@ -866,10 +930,20 @@
       width: min(100%, 430px);
       height: auto;
       opacity: 0.34;
+      transition: opacity 240ms ease;
     }
 
-    html[data-3d="off"] .p01-blueprint-svg {
-      opacity: 0.92;
+    html[data-3d="on"] .p01-blueprint-svg,
+    html[data-3d="on"] .p15-ring-svg {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    html[data-3d="off"] .p01-blueprint-svg,
+    html[data-3d="off"] .p15-ring-svg {
+      opacity: 0.9;
+      visibility: visible;
     }
 
     /* ================= P02 3D 翻牌（整卡點擊＋CSS Grid 鎖高） ================= */
@@ -2219,10 +2293,24 @@
     }
 
     .p15-copy {
+      position: relative;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: clamp(16px, 2.2vh, 26px);
+      max-width: 680px;
+      padding: clamp(18px, 2.4vw, 28px);
+      border-radius: 18px;
+      background: rgba(11, 17, 32, 0.56);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    html[data-theme="daylight"] .p15-copy {
+      background: rgba(255, 255, 255, 0.80);
+      border-color: rgba(15, 23, 42, 0.10);
     }
 
     .p15-quote {
@@ -2486,12 +2574,27 @@
       }
     }
 
-    /* 減低動態偏好 */
+    /* 減低動態偏好（保留溫和 150ms 狀態切換，不砍成 0.01ms） */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+      .p05-pipe.is-bug,
+      .p11-pulse-ring {
+        animation: none !important;
+      }
+
+      .flip-card-inner,
+      .p11-flip-inner,
+      .phone-stack,
+      .phone-layer,
+      .mech-toggle-knob,
+      .spotlight-item,
+      .grid-stack > * {
+        transition-duration: 150ms !important;
+      }
+
+      .grid-stack > *,
+      .spotlight-group.has-spotlight > .spotlight-item.is-spotlight-active,
+      .spotlight-group.has-spotlight > .spotlight-item:not(.is-spotlight-active) {
+        transform: none !important;
       }
     }
 
@@ -2705,8 +2808,8 @@
           <div class="act-chapter"><span class="act-chapter-dot"></span>01　職業介紹與養成</div>
         </header>
         <h2 class="act-title">打破三個常見刻板印象</h2>
-        <div class="p02-grid">
-          <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+        <div class="p02-grid spotlight-group">
+          <article class="flip-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
             <div class="flip-card-inner">
               <div class="flip-face">
                 <div class="flip-tag">迷思 01</div>
@@ -2722,7 +2825,7 @@
             </div>
           </article>
 
-          <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+          <article class="flip-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
             <div class="flip-card-inner">
               <div class="flip-face">
                 <div class="flip-tag">迷思 02</div>
@@ -2738,7 +2841,7 @@
             </div>
           </article>
 
-          <article class="flip-card" tabindex="0" role="button" aria-pressed="false">
+          <article class="flip-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
             <div class="flip-card-inner">
               <div class="flip-face">
                 <div class="flip-tag">迷思 03</div>
@@ -3045,46 +3148,46 @@
           </div>
 
           <div class="grid-stack" aria-live="polite">
-            <div class="p06-stages is-stack-active" id="p06-track-academic">
-              <article class="console-panel p06-card">
+            <div class="p06-stages is-stack-active spotlight-group" id="p06-track-academic">
+              <article class="console-panel p06-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
                 <span class="p06-stage-idx">階段 01</span>
                 <h3 class="p06-stage-title">高中打基礎</h3>
                 <p class="p06-stage-desc">在自然組把數學、物理、化學和資訊課學紮實，練習用邏輯拆解問題。</p>
               </article>
-              <article class="console-panel p06-card">
+              <article class="console-panel p06-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
                 <span class="p06-stage-idx">階段 02</span>
                 <h3 class="p06-stage-title">大學與研究所</h3>
                 <p class="p06-stage-desc">透過學測或分科進大學理工科系；想做晶片研發或 AI，很多人會再讀碩士。</p>
               </article>
-              <article class="console-panel p06-card">
+              <article class="console-panel p06-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
                 <span class="p06-stage-idx">階段 03</span>
                 <h3 class="p06-stage-title">專題與企業實習</h3>
                 <p class="p06-stage-desc">大學做專題、比賽或去公司實習；剛進大廠通常有 <span class="nowrap-unit">1–3 個月</span>新人訓練與前輩帶。</p>
               </article>
-              <article class="console-panel p06-card">
+              <article class="console-panel p06-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
                 <span class="p06-stage-idx">階段 04</span>
                 <h3 class="p06-stage-title">技術軌或管理軌</h3>
                 <p class="p06-stage-desc">工作 <span class="nowrap-unit">5–8 年</span>後可以選繼續鑽研專業技術軌，或轉往管理軌帶團隊。</p>
               </article>
             </div>
 
-            <div class="p06-stages is-tech" id="p06-track-tech">
-              <article class="console-panel p06-card">
+            <div class="p06-stages is-tech spotlight-group" id="p06-track-tech">
+              <article class="console-panel p06-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
                 <span class="p06-stage-idx">階段 01</span>
                 <h3 class="p06-stage-title">高職五大群科</h3>
                 <p class="p06-stage-desc">選電機電子、機械、土木建築、資訊或化工群，高中就開始進實習工場動手做。</p>
               </article>
-              <article class="console-panel p06-card">
+              <article class="console-panel p06-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
                 <span class="p06-stage-idx">階段 02</span>
                 <h3 class="p06-stage-title">統測升科技大學</h3>
                 <p class="p06-stage-desc">考統測進科技大學，把高職練熟的實作手感結合更完整的工程原理。</p>
               </article>
-              <article class="console-panel p06-card">
+              <article class="console-panel p06-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
                 <span class="p06-stage-idx">階段 03</span>
                 <h3 class="p06-stage-title">考技術士與實習</h3>
                 <p class="p06-stage-desc">在學期間考丙級、乙級技術士證照並累積實習經驗，進職場很快就能上手。</p>
               </article>
-              <article class="console-panel p06-card">
+              <article class="console-panel p06-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
                 <span class="p06-stage-idx">階段 04</span>
                 <h3 class="p06-stage-title">資深技術也能領高薪</h3>
                 <p class="p06-stage-desc">工作 <span class="nowrap-unit">5–8 年</span>後一樣有雙軌制，專心走專業技術軌，待遇也能跟主管一樣高。</p>
@@ -3105,20 +3208,20 @@
         </header>
         <h2 class="act-title">成為工程師的三道門檻</h2>
         <div class="p07-wrap">
-          <div class="p07-cards">
-            <article class="console-panel gate-card">
+          <div class="p07-cards spotlight-group">
+            <article class="console-panel gate-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
               <span class="gate-num">01</span>
               <h3 class="gate-title">理工相關科系</h3>
               <p class="gate-body">電機、資訊、機械、土木、化工等理工科系畢業，還是大多數科技廠與製造業最基本的入場門票。</p>
             </article>
 
-            <article class="console-panel gate-card">
+            <article class="console-panel gate-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
               <span class="gate-num">02</span>
               <h3 class="gate-title">國家考試與證照</h3>
               <p class="gate-body">只要關係到大眾生命安全（像蓋橋梁、配電力、管工安），就必須考過台灣技師高考 <span class="nowrap-unit">32 類科</span>或技術士檢定。</p>
             </article>
 
-            <article class="console-panel gate-card">
+            <article class="console-panel gate-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
               <span class="gate-num">03</span>
               <h3 class="gate-title">實戰作品集與國際認證</h3>
               <p class="gate-body">軟體與資料領域不一定要考國家執照，面試直接看作品集；讀通過國際工程教育認證的科系，學歷在美、日、星也承認。</p>
@@ -3139,8 +3242,8 @@
           <div class="act-chapter"><span class="act-chapter-dot"></span>02　工作環境</div>
         </header>
         <h2 class="act-title">從螢幕前到第一線現場</h2>
-        <div class="p08-grid">
-          <div class="p08-card">
+        <div class="p08-grid spotlight-group">
+          <div class="p08-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
             <div class="photo-frame p08-photo">
               <img src="images/env-office.jpg" alt="研發辦公室多螢幕工作站" style="object-position: 68% center;" />
             </div>
@@ -3153,7 +3256,7 @@
             </div>
           </div>
 
-          <div class="p08-card">
+          <div class="p08-card spotlight-item" tabindex="0" role="button" aria-pressed="false">
             <div class="photo-frame p08-photo">
               <img src="images/env-field.jpg" alt="無塵室與自動化產線現場" style="object-position: 58% 45%;" />
             </div>
@@ -3189,10 +3292,10 @@
                 <span class="p09-board-title">生理面向｜身體與作息的負擔</span>
                 <span class="p09-board-tag">不同工作場地有不同辛苦的地方</span>
               </div>
-              <div class="p09-points">
-                <div class="p09-point"><div class="p09-point-k">辦公室久坐盯螢幕</div><div class="p09-point-v">長時間坐著看多台螢幕、一直敲鍵盤滑鼠，眼睛、肩頸和手腕很容易痠痛。</div></div>
-                <div class="p09-point"><div class="p09-point-k">無塵室久站與輪班</div><div class="p09-point-v">穿無塵衣常要久站、少喝水憋尿，日夜輪班也很容易打亂生理時鐘。</div></div>
-                <div class="p09-point"><div class="p09-point-k">工地與廠房體力考驗</div><div class="p09-point-v">跑工地要忍受大太陽與粉塵，在工廠裡則要面對機台持續運轉的噪音。</div></div>
+              <div class="p09-points spotlight-group">
+                <div class="p09-point spotlight-item" tabindex="0" role="button" aria-pressed="false"><div class="p09-point-k">辦公室久坐盯螢幕</div><div class="p09-point-v">長時間坐著看多台螢幕、一直敲鍵盤滑鼠，眼睛、肩頸和手腕很容易痠痛。</div></div>
+                <div class="p09-point spotlight-item" tabindex="0" role="button" aria-pressed="false"><div class="p09-point-k">無塵室久站與輪班</div><div class="p09-point-v">穿無塵衣常要久站、少喝水憋尿，日夜輪班也很容易打亂生理時鐘。</div></div>
+                <div class="p09-point spotlight-item" tabindex="0" role="button" aria-pressed="false"><div class="p09-point-k">工地與廠房體力考驗</div><div class="p09-point-v">跑工地要忍受大太陽與粉塵，在工廠裡則要面對機台持續運轉的噪音。</div></div>
               </div>
             </div>
 
@@ -3201,10 +3304,10 @@
                 <span class="p09-board-title">心理面向｜高壓責任與解題成就感</span>
                 <span class="p09-board-tag">壓力很大，但做出成果也很有成就感</span>
               </div>
-              <div class="p09-points">
-                <div class="p09-point"><div class="p09-point-k">出錯的代價很高</div><div class="p09-point-v">產線停機或系統當機損失很大，趕進度加上半夜待命處理問題，精神很緊繃。</div></div>
-                <div class="p09-point"><div class="p09-point-k">新技術一直追著跑</div><div class="p09-point-v">工具和 AI 更新超快，要一直學新東西，連用 AI 寫程式也常要花時間檢查錯誤。</div></div>
-                <div class="p09-point"><div class="p09-point-k">解開難題超有成就感</div><div class="p09-point-v">卡很久的問題終於修好，或看到自己參與的產品、建築真的被大家使用，會很有成就感。</div></div>
+              <div class="p09-points spotlight-group">
+                <div class="p09-point spotlight-item" tabindex="0" role="button" aria-pressed="false"><div class="p09-point-k">出錯的代價很高</div><div class="p09-point-v">產線停機或系統當機損失很大，趕進度加上半夜待命處理問題，精神很緊繃。</div></div>
+                <div class="p09-point spotlight-item" tabindex="0" role="button" aria-pressed="false"><div class="p09-point-k">新技術一直追著跑</div><div class="p09-point-v">工具和 AI 更新超快，要一直學新東西，連用 AI 寫程式也常要花時間檢查錯誤。</div></div>
+                <div class="p09-point spotlight-item" tabindex="0" role="button" aria-pressed="false"><div class="p09-point-k">解開難題超有成就感</div><div class="p09-point-v">卡很久的問題終於修好，或看到自己參與的產品、建築真的被大家使用，會很有成就感。</div></div>
               </div>
             </div>
 
@@ -3213,10 +3316,10 @@
                 <span class="p09-board-title">社會面向｜團隊合作與生活時間</span>
                 <span class="p09-board-tag">很看重溝通配合，也要顧好生活平衡</span>
               </div>
-              <div class="p09-points">
-                <div class="p09-point"><div class="p09-point-k">幾乎都要跨部門合作</div><div class="p09-point-v">很少有人能自己做完所有事，每天都要跟企劃、產線、包商或客戶溝通協調。</div></div>
-                <div class="p09-point"><div class="p09-point-k">加班輪班會壓縮生活</div><div class="p09-point-v">趕工期或輪夜班時，陪家人和自己休息的時間容易變少。</div></div>
-                <div class="p09-point"><div class="p09-point-k">男女比例還是差很多</div><div class="p09-point-v">目前科技業工程師還是男生居多，越往高階主管，男女比例差距越明顯。</div></div>
+              <div class="p09-points spotlight-group">
+                <div class="p09-point spotlight-item" tabindex="0" role="button" aria-pressed="false"><div class="p09-point-k">幾乎都要跨部門合作</div><div class="p09-point-v">很少有人能自己做完所有事，每天都要跟企劃、產線、包商或客戶溝通協調。</div></div>
+                <div class="p09-point spotlight-item" tabindex="0" role="button" aria-pressed="false"><div class="p09-point-k">加班輪班會壓縮生活</div><div class="p09-point-v">趕工期或輪夜班時，陪家人和自己休息的時間容易變少。</div></div>
+                <div class="p09-point spotlight-item" tabindex="0" role="button" aria-pressed="false"><div class="p09-point-k">男女比例還是差很多</div><div class="p09-point-v">目前科技業工程師還是男生居多，越往高階主管，男女比例差距越明顯。</div></div>
               </div>
               <div class="p09-ratio-box">
                 <div class="p09-ratio-top">
@@ -3433,8 +3536,8 @@
             <img src="images/ai-future.jpg" alt="穿橘色工作服的工程師操作筆電並與機械手臂協作" />
           </div>
 
-          <div class="p12-cards">
-            <div class="console-panel p12-card" id="p12-card-ai" tabindex="0" role="button" aria-pressed="false">
+          <div class="p12-cards spotlight-group">
+            <div class="console-panel p12-card spotlight-item" id="p12-card-ai" tabindex="0" role="button" aria-pressed="false">
               <div class="p12-card-head">AI 很會做的事｜幫工程師省時間的助手</div>
               <ul>
                 <li>很快寫出基本程式碼草稿和測試範例</li>
@@ -3442,7 +3545,7 @@
                 <li>幫忙比對大量數據、跑初步模擬計算</li>
               </ul>
             </div>
-            <div class="console-panel p12-card is-human is-focus" id="p12-card-human" tabindex="0" role="button" aria-pressed="true">
+            <div class="console-panel p12-card is-human spotlight-item" id="p12-card-human" tabindex="0" role="button" aria-pressed="false">
               <div class="p12-card-head">工程師不能被取代的事｜做決定與扛責任</div>
               <ul>
                 <li>聽懂大家真正遇到的困難，搞清楚要解決什麼問題</li>
@@ -3490,7 +3593,7 @@
           <div class="act-chapter"><span class="act-chapter-dot"></span>04　未來趨勢與專訪</div>
         </header>
         <h2 class="act-title" id="p14-slide-title">實案專訪：真實案例與工作甘苦</h2>
-        <div class="p14-grid" id="p14-cards-grid"></div>
+        <div class="p14-grid spotlight-group" id="p14-cards-grid"></div>
       </div>
     </section>
 
@@ -3600,14 +3703,14 @@
       }
 
       document.addEventListener("mousedown", (e) => {
-        const interactive = e.target && e.target.closest ? e.target.closest("button, [role='button']") : null;
+        const interactive = e.target && e.target.closest ? e.target.closest("button, [role='button'], .spotlight-item") : null;
         if (interactive) {
           e.preventDefault();
         }
       });
 
       document.addEventListener("click", (e) => {
-        const interactive = e.target && e.target.closest ? e.target.closest("button, [role='button']") : null;
+        const interactive = e.target && e.target.closest ? e.target.closest("button, [role='button'], .spotlight-item") : null;
         if (interactive) {
           setTimeout(() => releaseFocus(interactive), 0);
         }
@@ -3722,7 +3825,7 @@
           p14Grid.textContent = "";
           INTERVIEW_DATA.cards.forEach((card) => {
             const el = document.createElement("article");
-            el.className = "console-panel story-card";
+            el.className = "console-panel story-card spotlight-item";
             el.setAttribute("data-accent", card.accent || "cobalt");
             el.setAttribute("tabindex", "0");
             el.setAttribute("role", "button");
@@ -3748,30 +3851,6 @@
 
             el.appendChild(head);
             el.appendChild(body);
-
-            const toggleCard = () => {
-              const wasFocused = el.classList.contains("is-focused");
-              Array.from(p14Grid.children).forEach((c) => {
-                c.classList.remove("is-focused");
-                c.setAttribute("aria-pressed", "false");
-              });
-              if (!wasFocused) {
-                el.classList.add("is-focused");
-                el.setAttribute("aria-pressed", "true");
-              }
-            };
-
-            el.addEventListener("click", function () {
-              toggleCard();
-              releaseFocus(this);
-            });
-            el.addEventListener("keydown", (e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                toggleCard();
-              }
-            });
-
             p14Grid.appendChild(el);
           });
         }
@@ -3792,15 +3871,19 @@
       }, { passive: true });
 
       const scrollState = {
-        camZ: 10.6,
-        coreX: 2.35,
-        coreY: 0,
-        rotY: 0,
-        rotX: 0.25,
+        camZ: 10.4,
+        coreX: 2.65,
+        coreY: 0.05,
+        rotY: 0.2,
+        rotX: 0.24,
         corridorSpread: 0,
+        stageOpacity: 1.0,
         r: 0.23,
         g: 0.51,
-        b: 0.96
+        b: 0.96,
+        accentR: 0.96,
+        accentG: 0.62,
+        accentB: 0.04
       };
 
       function init3DEngine() {
@@ -3918,11 +4001,24 @@
               ringMeshes[1].rotation.z -= delta * 0.38;
               ringMeshes[2].rotation.x += delta * 0.32;
 
+              const vis = Math.max(0.15, Math.min(1.0, scrollState.stageOpacity));
               outerMat.color.setRGB(scrollState.r, scrollState.g, scrollState.b);
+              outerMat.opacity = 0.44 * vis;
+              innerMat.color.setRGB(scrollState.accentR, scrollState.accentG, scrollState.accentB);
+              innerMat.opacity = 0.52 * vis;
+              pointsMat.opacity = 0.68 * vis;
+              rayMat.color.setRGB(scrollState.accentR, scrollState.accentG, scrollState.accentB);
+              rayMat.opacity = 0.34 * vis;
+
               ringMeshes[0].material.color.setRGB(scrollState.r, scrollState.g, scrollState.b);
+              ringMeshes.forEach((m) => {
+                m.material.opacity = 0.34 * vis;
+              });
+
               corrMat.color.setRGB(scrollState.r, scrollState.g, scrollState.b);
-              corrMat.opacity = 0.07 + scrollState.corridorSpread * 0.24;
+              corrMat.opacity = (0.06 + scrollState.corridorSpread * 0.22) * Math.max(0.45, vis);
               corridorGroup.scale.setScalar(1 + scrollState.corridorSpread * 0.24);
+              dustMat.opacity = 0.40 * Math.max(0.45, vis);
               dustPoints.rotation.y = t * 0.08;
 
               renderer.render(scene, camera);
@@ -3976,7 +4072,7 @@
       init3DEngine();
 
       // =======================================================================
-      // 4. GSAP ScrollTrigger 章節配色、頂部導覽同步與防連跳單幕控場
+      // 4. GSAP 章節 3D 運鏡、三層視差進場、頂部導覽同步與防連跳單幕控場
       // =======================================================================
       const hasGSAP = Boolean(window.gsap && typeof window.gsap.to === "function" && window.ScrollTrigger);
       const hasScrollTo = Boolean(window.ScrollToPlugin);
@@ -3985,20 +4081,105 @@
         if (hasScrollTo) {
           gsap.registerPlugin(window.ScrollToPlugin);
         }
+      }
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: "#acts-container",
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 1
+      function getChapterCameraPreset(actIdx) {
+        const chapIdx = ACT_TO_CHAPTER[actIdx] ?? 0;
+        switch (chapIdx) {
+          case 0:
+            return { coreX: 2.65, coreY: 0.05, camZ: 10.4, rotX: 0.24, rotY: 0.2, corridorSpread: 0.0, stageOpacity: 1.0, r: 0.23, g: 0.51, b: 0.96, accentR: 0.96, accentG: 0.62, accentB: 0.04 };
+          case 1:
+            return { coreX: 1.4, coreY: -0.15, camZ: 9.2, rotX: 0.36, rotY: 0.8 + actIdx * 0.42, corridorSpread: 0.14, stageOpacity: 0.30, r: 0.23, g: 0.51, b: 0.96, accentR: 0.96, accentG: 0.62, accentB: 0.04 };
+          case 2:
+            return { coreX: 0.0, coreY: 0.0, camZ: 7.2, rotX: 0.14, rotY: 3.4 + (actIdx - 7) * 0.45, corridorSpread: 0.85, stageOpacity: 0.32, r: 0.22, g: 0.62, b: 0.96, accentR: 0.96, accentG: 0.62, accentB: 0.04 };
+          case 3:
+            return { coreX: 0.0, coreY: 0.12, camZ: 7.8, rotX: 0.56, rotY: 4.8 + (actIdx - 9) * 0.45, corridorSpread: 0.35, stageOpacity: 0.34, r: 0.94, g: 0.27, b: 0.27, accentR: 0.98, accentG: 0.45, accentB: 0.09 };
+          case 4:
+            return { coreX: -1.1, coreY: 0.0, camZ: 8.6, rotX: 0.28, rotY: 6.0 + (actIdx - 11) * 0.45, corridorSpread: 0.25, stageOpacity: 0.32, r: 0.38, g: 0.55, b: 0.98, accentR: 0.96, accentG: 0.62, accentB: 0.04 };
+          case 5:
+          default:
+            return { coreX: 2.5, coreY: 0.0, camZ: 10.0, rotX: 0.22, rotY: 7.5, corridorSpread: 0.05, stageOpacity: 0.95, r: 0.23, g: 0.51, b: 0.96, accentR: 0.96, accentG: 0.62, accentB: 0.04 };
+        }
+      }
+
+      function applyChapter3DCamera(actIdx) {
+        const preset = getChapterCameraPreset(actIdx);
+        if (!hasGSAP || prefersReducedMotion) {
+          Object.assign(scrollState, preset);
+          return;
+        }
+        gsap.to(scrollState, {
+          ...preset,
+          duration: 0.95,
+          ease: "power3.out",
+          overwrite: "auto"
+        });
+      }
+
+      function clearSpotlightGroup(group) {
+        if (!group) return;
+        group.classList.remove("has-spotlight");
+        Array.from(group.querySelectorAll(":scope > .spotlight-item")).forEach((item) => {
+          item.classList.remove("is-spotlight-active", "is-focus", "is-focused");
+          if (!item.classList.contains("flip-card")) {
+            item.setAttribute("aria-pressed", "false");
           }
         });
+      }
 
-        tl.to(scrollState, { coreX: 0, camZ: 8.6, rotY: 2.2, rotX: 0.4, corridorSpread: 0.1, r: 0.23, g: 0.51, b: 0.96, duration: 0.45 })
-          .to(scrollState, { coreX: 0, camZ: 6.8, rotY: 3.6, rotX: 0.15, corridorSpread: 1.0, r: 0.28, g: 0.58, b: 0.96, duration: 0.16 })
-          .to(scrollState, { coreX: 0, camZ: 7.4, rotY: 5.0, rotX: 0.55, corridorSpread: 0.45, r: 0.94, g: 0.27, b: 0.27, duration: 0.15 })
-          .to(scrollState, { coreX: 2.1, camZ: 9.8, rotY: 7.2, rotX: 0.22, corridorSpread: 0.15, r: 0.23, g: 0.51, b: 0.96, duration: 0.24 });
+      function clearSpotlightIn(rootEl) {
+        if (!rootEl) return;
+        rootEl.querySelectorAll(".spotlight-group").forEach((group) => clearSpotlightGroup(group));
+      }
+
+      function toggleSpotlightItem(group, item, forceOn) {
+        if (!group || !item) return false;
+        const alreadyActive = item.classList.contains("is-spotlight-active");
+        if (!forceOn && alreadyActive) {
+          clearSpotlightGroup(group);
+          return false;
+        }
+        group.classList.add("has-spotlight");
+        Array.from(group.querySelectorAll(":scope > .spotlight-item")).forEach((sibling) => {
+          const active = sibling === item;
+          sibling.classList.toggle("is-spotlight-active", active);
+          if (!sibling.classList.contains("flip-card")) {
+            sibling.setAttribute("aria-pressed", active ? "true" : "false");
+          }
+        });
+        return true;
+      }
+
+      function animateActEntrance(idx, prevIdx) {
+        if (prefersReducedMotion || !hasGSAP || window.innerWidth <= 1024) return;
+        const prevAct = acts[prevIdx];
+        if (prevAct) {
+          const prevInner = prevAct.querySelector(".act-inner");
+          if (prevInner) {
+            const prevTargets = Array.from(prevInner.children);
+            gsap.killTweensOf(prevTargets);
+            gsap.set(prevTargets, { clearProps: "transform,opacity" });
+          }
+        }
+        const currAct = acts[idx];
+        if (!currAct) return;
+        const inner = currAct.querySelector(".act-inner");
+        if (!inner) return;
+        const targets = Array.from(inner.children);
+        const dir = idx > prevIdx ? 1 : -1;
+        gsap.fromTo(
+          targets,
+          { y: dir * 24, opacity: 0.28 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.52,
+            stagger: 0.055,
+            ease: "power3.out",
+            overwrite: "auto",
+            clearProps: "transform,opacity"
+          }
+        );
       }
 
       function getCenteredScrollY(actEl) {
@@ -4045,7 +4226,17 @@
         });
       }
 
+      let lastActiveActIdx = 0;
+
       function syncNavToAct(idx) {
+        if (idx !== lastActiveActIdx) {
+          const prevIdx = lastActiveActIdx;
+          clearSpotlightIn(acts[prevIdx]);
+          applyChapter3DCamera(idx);
+          animateActEntrance(idx, prevIdx);
+          lastActiveActIdx = idx;
+        }
+
         const actNum = idx + 1;
         const padded = actNum < 10 ? "0" + actNum : String(actNum);
         if (counterText) counterText.textContent = padded + " / 15";
@@ -4226,11 +4417,24 @@
       // 5. 精簡互動機關實作（全部採用 Grid 1/1 零跳動堆疊）
       // =======================================================================
 
-      // P02：整張卡片點擊 3D 翻牌
+      // P02：整張卡片點擊 3D 翻牌 + 柔和聚光燈聚焦
+      const p02Grid = document.querySelector(".p02-grid");
       document.querySelectorAll(".flip-card").forEach((card) => {
         const flip = () => {
           const flipped = card.classList.toggle("is-flipped");
           card.setAttribute("aria-pressed", flipped ? "true" : "false");
+          if (p02Grid) {
+            if (flipped) {
+              toggleSpotlightItem(p02Grid, card, true);
+            } else {
+              const otherFlipped = Array.from(p02Grid.querySelectorAll(".flip-card.is-flipped"));
+              if (otherFlipped.length === 0) {
+                clearSpotlightGroup(p02Grid);
+              } else if (card.classList.contains("is-spotlight-active")) {
+                toggleSpotlightItem(p02Grid, otherFlipped[0], true);
+              }
+            }
+          }
         };
         card.addEventListener("click", function () {
           flip();
@@ -4242,6 +4446,36 @@
             flip();
           }
         });
+      });
+
+      // 統一聚光燈聚焦控制器（Act 06, 07, 08, 09, 12, 14）
+      document.querySelectorAll(".spotlight-group").forEach((group) => {
+        if (group.classList.contains("p02-grid")) return;
+        Array.from(group.querySelectorAll(":scope > .spotlight-item")).forEach((item) => {
+          const activate = () => toggleSpotlightItem(group, item, false);
+          item.addEventListener("click", function (e) {
+            e.stopPropagation();
+            activate();
+            releaseFocus(this);
+          });
+          item.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              e.stopPropagation();
+              activate();
+            }
+          });
+        });
+      });
+
+      // 點擊幕內空白處恢復該幕全亮
+      document.addEventListener("click", (e) => {
+        if (!e.target || !e.target.closest) return;
+        if (e.target.closest(".pres-nav, .pres-drawer, .spotlight-item, button, [role='button']")) return;
+        const actEl = e.target.closest(".act");
+        if (actEl) {
+          clearSpotlightIn(actEl);
+        }
       });
 
       // P03：五大領域切換（Grid 1/1 零跳動）
@@ -4378,6 +4612,7 @@
 
       function setP06Track(isTech) {
         p06IsTech = isTech;
+        clearSpotlightIn(document.getElementById("act-06"));
         if (p06Toggle) {
           p06Toggle.classList.toggle("is-tech", isTech);
           p06Toggle.setAttribute("aria-checked", isTech ? "true" : "false");
@@ -4425,6 +4660,7 @@
             b.setAttribute("aria-pressed", active ? "true" : "false");
           });
           activateInStack(p09Board, `[data-env-panel="${idx}"]`);
+          clearSpotlightIn(p09Board);
           releaseFocus(this);
         });
       });
@@ -4499,21 +4735,6 @@
           releaseFocus(this);
         });
       }
-
-      // P12：AI 時代雙欄點擊強調（不反灰）
-      const p12CardAi = document.getElementById("p12-card-ai");
-      const p12CardHuman = document.getElementById("p12-card-human");
-      [p12CardAi, p12CardHuman].forEach((card) => {
-        if (!card) return;
-        card.addEventListener("click", function () {
-          const isHuman = this === p12CardHuman;
-          p12CardAi.classList.toggle("is-focus", !isHuman);
-          p12CardAi.setAttribute("aria-pressed", !isHuman ? "true" : "false");
-          p12CardHuman.classList.toggle("is-focus", isHuman);
-          p12CardHuman.setAttribute("aria-pressed", isHuman ? "true" : "false");
-          releaseFocus(this);
-        });
-      });
 
       // P15：回到開頭
       const p15TopBtn = document.getElementById("p15-top-btn");
