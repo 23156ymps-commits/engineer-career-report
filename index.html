@@ -1162,6 +1162,16 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      filter: contrast(1.04) saturate(0.95);
+      transition: transform 420ms var(--ease-mech), filter 260ms ease;
+    }
+
+    .p03-panel.is-stack-active .p03-visual-box img {
+      transform: scale(1.02);
+    }
+
+    html[data-theme="daylight"] .p03-visual-box img {
+      filter: none;
     }
 
     .p03-chip-overlay {
@@ -1203,15 +1213,29 @@
       border-radius: 16px;
       border: 1.5px solid var(--border-subtle);
       background: radial-gradient(circle at center, rgba(59, 130, 246, 0.14), transparent 70%);
+      cursor: pointer;
+      transition: border-color 220ms ease;
+    }
+
+    .phone-3d-stage:not(.is-exploded):hover {
+      border-color: var(--amber);
+    }
+
+    .phone-3d-stage.is-exploded {
+      cursor: default;
     }
 
     .phone-stack {
       position: relative;
-      width: clamp(148px, 12.5vw, 198px);
-      height: clamp(206px, 17.5vw, 276px);
+      width: clamp(142px, 11.8vw, 186px);
+      height: clamp(198px, 16.5vw, 260px);
       transform-style: preserve-3d;
       transform: rotateX(55deg) rotateZ(-32deg);
-      transition: transform 500ms var(--ease-mech);
+      transition: transform 520ms var(--ease-mech);
+    }
+
+    .phone-3d-stage.is-exploded .phone-stack {
+      transform: translateX(-82px) rotateX(54deg) rotateZ(-30deg);
     }
 
     .phone-layer {
@@ -1229,41 +1253,173 @@
       box-shadow: 0 10px 22px rgba(5, 10, 20, 0.45);
     }
 
-    .phone-layer[data-layer="0"] { transform: translateZ(32px); background: linear-gradient(135deg, rgba(59, 130, 246, 0.40), rgba(15, 23, 42, 0.90)); }
-    .phone-layer[data-layer="1"] { transform: translateZ(16px); background: linear-gradient(135deg, rgba(16, 185, 129, 0.36), rgba(15, 23, 42, 0.92)); }
+    .phone-layer[data-layer="0"] { transform: translateZ(30px); background: linear-gradient(135deg, rgba(59, 130, 246, 0.42), rgba(15, 23, 42, 0.90)); }
+    .phone-layer[data-layer="1"] { transform: translateZ(15px); background: linear-gradient(135deg, rgba(16, 185, 129, 0.36), rgba(15, 23, 42, 0.92)); }
     .phone-layer[data-layer="2"] { transform: translateZ(0px);  background: linear-gradient(135deg, rgba(245, 158, 11, 0.36), rgba(15, 23, 42, 0.92)); }
-    .phone-layer[data-layer="3"] { transform: translateZ(-16px); background: linear-gradient(135deg, rgba(148, 163, 184, 0.38), rgba(15, 23, 42, 0.94)); }
-    .phone-layer[data-layer="4"] { transform: translateZ(-32px); background: linear-gradient(135deg, rgba(139, 92, 246, 0.36), rgba(15, 23, 42, 0.96)); }
+    .phone-layer[data-layer="3"] { transform: translateZ(-15px); background: linear-gradient(135deg, rgba(148, 163, 184, 0.38), rgba(15, 23, 42, 0.94)); }
+    .phone-layer[data-layer="4"] { transform: translateZ(-30px); background: linear-gradient(135deg, rgba(139, 92, 246, 0.36), rgba(15, 23, 42, 0.96)); }
 
-    .phone-3d-stage.is-exploded .phone-layer[data-layer="0"] { transform: translateZ(72px); }
-    .phone-3d-stage.is-exploded .phone-layer[data-layer="1"] { transform: translateZ(36px); }
+    .phone-3d-stage.is-exploded .phone-layer[data-layer="0"] { transform: translateZ(80px); }
+    .phone-3d-stage.is-exploded .phone-layer[data-layer="1"] { transform: translateZ(40px); }
     .phone-3d-stage.is-exploded .phone-layer[data-layer="2"] { transform: translateZ(0px); }
-    .phone-3d-stage.is-exploded .phone-layer[data-layer="3"] { transform: translateZ(-36px); }
-    .phone-3d-stage.is-exploded .phone-layer[data-layer="4"] { transform: translateZ(-72px); }
+    .phone-3d-stage.is-exploded .phone-layer[data-layer="3"] { transform: translateZ(-40px); }
+    .phone-3d-stage.is-exploded .phone-layer[data-layer="4"] { transform: translateZ(-80px); }
 
     .phone-layer.is-selected {
       border-color: var(--amber-bright);
       box-shadow: 0 0 24px rgba(245, 158, 11, 0.55);
     }
 
-    .phone-3d-stage.is-exploded .phone-layer[data-layer="0"].is-selected { transform: translateZ(82px) translateX(-10px); }
-    .phone-3d-stage.is-exploded .phone-layer[data-layer="1"].is-selected { transform: translateZ(46px) translateX(-10px); }
-    .phone-3d-stage.is-exploded .phone-layer[data-layer="2"].is-selected { transform: translateZ(10px) translateX(-10px); }
-    .phone-3d-stage.is-exploded .phone-layer[data-layer="3"].is-selected { transform: translateZ(-26px) translateX(-10px); }
-    .phone-3d-stage.is-exploded .phone-layer[data-layer="4"].is-selected { transform: translateZ(-62px) translateX(-10px); }
+    .phone-3d-stage.is-exploded .phone-layer[data-layer="0"].is-selected { transform: translateZ(90px) translateX(-12px); }
+    .phone-3d-stage.is-exploded .phone-layer[data-layer="1"].is-selected { transform: translateZ(50px) translateX(-12px); }
+    .phone-3d-stage.is-exploded .phone-layer[data-layer="2"].is-selected { transform: translateZ(10px) translateX(-12px); }
+    .phone-3d-stage.is-exploded .phone-layer[data-layer="3"].is-selected { transform: translateZ(-30px) translateX(-12px); }
+    .phone-3d-stage.is-exploded .phone-layer[data-layer="4"].is-selected { transform: translateZ(-70px) translateX(-12px); }
 
     .phone-layer-code {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 900;
       letter-spacing: 0.1em;
       color: var(--amber-bright);
     }
 
-    .phone-layer-name {
-      font-size: clamp(14px, 1.05vw, 18px);
+    .phone-layer-mark {
+      align-self: flex-end;
+      font-size: 11px;
       font-weight: 800;
-      color: #F8FAFC;
-      line-height: 1.25;
+      letter-spacing: 0.14em;
+      color: rgba(248, 250, 252, 0.78);
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.55);
+      transition: opacity 220ms ease;
+    }
+
+    .phone-3d-stage:not(.is-exploded) .phone-layer:not([data-layer="0"]) .phone-layer-code,
+    .phone-3d-stage:not(.is-exploded) .phone-layer:not([data-layer="0"]) .phone-layer-mark {
+      opacity: 0;
+    }
+
+    .phone-stage-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: rgba(15, 23, 42, 0.82);
+      color: var(--amber-bright);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms ease;
+      white-space: nowrap;
+    }
+
+    html[data-theme="daylight"] .phone-stage-cue {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--amber);
+    }
+
+    .phone-3d-stage.is-exploded .phone-stage-cue {
+      opacity: 0;
+      transform: translateX(-50%) translateY(8px);
+    }
+
+    .phone-callouts {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%) translateX(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      width: min(50%, 234px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 320ms ease, transform 360ms var(--ease-mech);
+      z-index: 6;
+    }
+
+    .phone-3d-stage.is-exploded .phone-callouts {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .phone-callout-btn {
+      appearance: none;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(15, 23, 42, 0.86);
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms var(--ease-mech);
+    }
+
+    .phone-callout-btn::before {
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: 50%;
+      width: 12px;
+      height: 1.5px;
+      background: var(--border-strong);
+      transition: background-color 180ms ease;
+    }
+
+    .phone-callout-btn:hover {
+      border-color: var(--cobalt);
+      color: var(--ink-primary);
+    }
+
+    .phone-callout-btn.is-selected {
+      border-color: var(--amber-bright);
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--ink-primary);
+      transform: translateX(-4px);
+    }
+
+    .phone-callout-btn.is-selected::before {
+      background: var(--amber-bright);
+    }
+
+    .phone-callout-code {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--amber-bright);
+      flex-shrink: 0;
+    }
+
+    html[data-theme="daylight"] .phone-callout-btn {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(15, 23, 42, 0.2);
+      color: var(--ink-secondary);
+    }
+
+    html[data-theme="daylight"] .phone-callout-btn.is-selected {
+      background: #FEF3C7;
+      border-color: var(--amber);
+      color: #78350F;
+    }
+
+    html[data-theme="daylight"] .phone-callout-code {
+      color: var(--amber);
     }
 
     .p04-controls {
@@ -1954,17 +2110,66 @@
       fill: var(--amber-bright);
     }
 
+    .p11-leader {
+      fill: none;
+      stroke: var(--border-strong);
+      stroke-width: 1.6;
+      transition: stroke 180ms ease, stroke-width 180ms ease;
+    }
+
+    .p11-target.is-active .p11-leader {
+      stroke: var(--amber-bright);
+      stroke-width: 2.2;
+    }
+
+    html[data-theme="daylight"] .p11-target.is-active .p11-leader {
+      stroke: var(--amber);
+    }
+
+    .p11-label-bg {
+      fill: rgba(15, 23, 42, 0.88);
+      stroke: var(--border-strong);
+      stroke-width: 1.4;
+      transition: fill 180ms ease, stroke 180ms ease;
+    }
+
+    .p11-target.is-active .p11-label-bg {
+      fill: rgba(239, 68, 68, 0.22);
+      stroke: var(--amber-bright);
+      stroke-width: 1.8;
+    }
+
+    html[data-theme="daylight"] .p11-label-bg {
+      fill: rgba(255, 255, 255, 0.94);
+    }
+
+    html[data-theme="daylight"] .p11-target.is-active .p11-label-bg {
+      fill: #FEF2F2;
+      stroke: var(--alert);
+    }
+
+    .p11-label-text {
+      fill: var(--ink-primary);
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .p11-hit {
+      fill: transparent;
+    }
+
     .p11-scan-line {
       stroke: var(--alert);
-      stroke-width: 2.5;
+      stroke-width: 2.2;
       stroke-dasharray: 6 5;
+      opacity: 0.72;
       transition: all 240ms var(--ease-mech);
     }
 
     .p11-right {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 20px;
     }
 
     .p11-mode-row {
@@ -1973,6 +2178,8 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+      position: relative;
+      z-index: 3;
     }
 
     .p11-part-pills {
@@ -1987,13 +2194,14 @@
     }
 
     .p11-flip-panel {
-      perspective: 1200px;
+      perspective: 2200px;
+      padding: 6px 0;
     }
 
     .p11-flip-inner {
       display: grid;
       width: 100%;
-      min-height: clamp(260px, 38vh, 360px);
+      min-height: clamp(240px, 34vh, 330px);
       transform-style: preserve-3d;
       transition: transform 560ms var(--ease-mech);
     }
@@ -2066,15 +2274,14 @@
     }
 
     .p12-hero {
-      width: 100%;
-      max-height: clamp(190px, 29vh, 295px);
-      aspect-ratio: 2.15 / 1;
+      width: min(100%, 900px);
+      height: clamp(200px, 31vh, 295px);
       margin: 0 auto;
     }
 
     .p12-hero img {
       object-fit: cover;
-      object-position: center 25%;
+      object-position: center 16%;
     }
 
     .p12-cards {
@@ -2171,22 +2378,66 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      padding: 28px;
+      gap: 14px;
+      padding: 26px 24px;
       text-align: center;
       width: 100%;
       height: 100%;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 28px 28px;
     }
 
     .p13-photo.is-empty .p13-placeholder {
       display: flex;
     }
 
+    .p13-id-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(59, 130, 246, 0.5);
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
     .p13-placeholder-label {
-      font-size: clamp(18px, 1.3vw, 24px);
-      font-weight: 700;
-      letter-spacing: 0.12em;
+      font-size: clamp(20px, 1.45vw, 26px);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--ink-primary);
+    }
+
+    .p13-id-meta {
+      font-size: clamp(14px, 1vw, 17px);
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      max-width: 280px;
+    }
+
+    .p13-id-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .p13-id-chip {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(15, 23, 42, 0.55);
       color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    html[data-theme="daylight"] .p13-id-chip {
+      background: rgba(255, 255, 255, 0.85);
     }
 
     .p13-profile {
@@ -2400,12 +2651,26 @@
       }
 
       .phone-3d-stage {
-        height: 280px;
+        height: 295px;
       }
 
       .phone-stack {
-        width: 140px;
-        height: 196px;
+        width: 130px;
+        height: 182px;
+      }
+
+      .phone-3d-stage.is-exploded .phone-stack {
+        transform: translateX(-62px) rotateX(54deg) rotateZ(-30deg);
+      }
+
+      .phone-callouts {
+        width: min(52%, 212px);
+        gap: 7px;
+      }
+
+      .phone-callout-btn {
+        padding: 5px 9px;
+        font-size: 12px;
       }
 
       .p05-pipeline-box {
@@ -2452,7 +2717,8 @@
       }
 
       .p12-hero {
-        max-height: 155px;
+        height: 178px;
+        max-height: 178px;
       }
 
       .p12-card {
@@ -2566,6 +2832,14 @@
       .p04-part-keys,
       .p09-tabs {
         grid-template-columns: 1fr;
+      }
+
+      .phone-3d-stage.is-exploded .phone-stack {
+        transform: rotateX(54deg) rotateZ(-30deg);
+      }
+
+      .phone-callouts {
+        display: none;
       }
 
       .p13-row {
@@ -2900,7 +3174,8 @@
                 <div class="p03-output">生活常見成果：手機導航、行動支付、線上學習平台</div>
               </div>
               <div class="p03-visual-box">
-                <svg viewBox="0 0 360 220" width="82%" aria-hidden="true"><rect x="36" y="24" width="288" height="172" rx="10" fill="none" stroke="#3B82F6" stroke-width="2.5"/><line x1="36" y1="54" x2="324" y2="54" stroke="#3B82F6" stroke-width="1.5"/><circle cx="56" cy="39" r="5" fill="#EF4444"/><circle cx="74" cy="39" r="5" fill="#F59E0B"/><circle cx="92" cy="39" r="5" fill="#10B981"/><line x1="62" y1="86" x2="178" y2="86" stroke="#60A5FA" stroke-width="6" stroke-linecap="round"/><line x1="62" y1="112" x2="254" y2="112" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/><line x1="88" y1="138" x2="218" y2="138" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/><line x1="62" y1="164" x2="152" y2="164" stroke="#3B82F6" stroke-width="6" stroke-linecap="round"/></svg>
+                <img src="images/field-software.jpg" alt="軟體工程師操作雙螢幕開發程式與系統介面實景" />
+                <div class="p03-chip-overlay"><span class="p03-chip-label">軟體開發視角｜把需求寫成穩定可靠的系統與 App</span></div>
               </div>
             </div>
 
@@ -2925,8 +3200,8 @@
                 <div class="p03-output">生活常見成果：高階矽晶圓，是電腦和手機的核心零件</div>
               </div>
               <div class="p03-visual-box">
-                <img src="images/field-chip.jpg" alt="半導體矽晶圓製程實景" />
-                <div class="p03-chip-overlay"><span class="p03-chip-label">晶圓產線視角｜每個步驟都不能出錯</span></div>
+                <img src="images/field-semiconductor.jpg" alt="無塵室機台前方的晶圓傳送盒與矽晶圓實景" />
+                <div class="p03-chip-overlay"><span class="p03-chip-label">無塵室晶圓盒｜每個奈米級製程步驟都不能出錯</span></div>
               </div>
             </div>
 
@@ -2938,7 +3213,8 @@
                 <div class="p03-output">生活常見成果：工廠機械手臂、高鐵車廂機構、筆電散熱模組</div>
               </div>
               <div class="p03-visual-box">
-                <svg viewBox="0 0 360 220" width="82%" aria-hidden="true"><circle cx="126" cy="112" r="54" fill="none" stroke="#3B82F6" stroke-width="3" stroke-dasharray="12 8"/><circle cx="126" cy="112" r="22" fill="none" stroke="#F59E0B" stroke-width="3"/><circle cx="238" cy="112" r="40" fill="none" stroke="#60A5FA" stroke-width="3" stroke-dasharray="8 6"/><circle cx="238" cy="112" r="14" fill="#3B82F6"/><line x1="126" y1="112" x2="238" y2="112" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4"/></svg>
+                <img src="images/field-mechanical.jpg" alt="工廠多軸工業機械手臂搭配精密 CNC 加工機台實景" />
+                <div class="p03-chip-overlay"><span class="p03-chip-label">自動化產線實景｜工業機械手臂與精密加工協作</span></div>
               </div>
             </div>
 
@@ -2950,7 +3226,8 @@
                 <div class="p03-output">生活常見成果：耐震大橋與隧道、手機鋰電池、淨水設施</div>
               </div>
               <div class="p03-visual-box">
-                <svg viewBox="0 0 360 220" width="82%" aria-hidden="true"><path d="M40 176 L110 64 L180 176 L250 64 L320 176" fill="none" stroke="#3B82F6" stroke-width="3.5" stroke-linejoin="round"/><line x1="30" y1="176" x2="330" y2="176" stroke="#94A3B8" stroke-width="4"/><line x1="76" y1="120" x2="284" y2="120" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="110" cy="64" r="7" fill="#F59E0B"/><circle cx="250" cy="64" r="7" fill="#F59E0B"/></svg>
+                <img src="images/field-civil.jpg" alt="現代大型雙塔斜張高鐵大橋橫跨江面實景" />
+                <div class="p03-chip-overlay"><span class="p03-chip-label">重大基礎建設｜耐震橋梁、交通工程與材料安全</span></div>
               </div>
             </div>
           </div>
@@ -2967,28 +3244,36 @@
         </header>
         <h2 class="act-title">拆解一台手機：藏著幾種工程師？</h2>
         <div class="p04-grid">
-          <div class="phone-3d-stage" id="p04-phone-stage">
+          <div class="phone-3d-stage" id="p04-phone-stage" title="點擊展開或選取手機分層">
             <div class="phone-stack">
-              <div class="phone-layer is-selected" data-layer="0" role="button" tabindex="0">
+              <div class="phone-layer is-selected" data-layer="0" role="button" tabindex="0" aria-label="01 螢幕與 App 軟體工程師">
                 <span class="phone-layer-code">01</span>
-                <span class="phone-layer-name">螢幕與 App（軟體）</span>
+                <span class="phone-layer-mark">SCREEN</span>
               </div>
-              <div class="phone-layer" data-layer="1" role="button" tabindex="0">
+              <div class="phone-layer" data-layer="1" role="button" tabindex="0" aria-label="02 核心晶片主板 晶片與電機工程師">
                 <span class="phone-layer-code">02</span>
-                <span class="phone-layer-name">核心晶片主板（晶片／電機）</span>
+                <span class="phone-layer-mark">SoC</span>
               </div>
-              <div class="phone-layer" data-layer="2" role="button" tabindex="0">
+              <div class="phone-layer" data-layer="2" role="button" tabindex="0" aria-label="03 電池材料 化工與材料工程師">
                 <span class="phone-layer-code">03</span>
-                <span class="phone-layer-name">電池材料（化工／材料）</span>
+                <span class="phone-layer-mark">BATTERY</span>
               </div>
-              <div class="phone-layer" data-layer="3" role="button" tabindex="0">
+              <div class="phone-layer" data-layer="3" role="button" tabindex="0" aria-label="04 散熱與金屬機身 機械工程師">
                 <span class="phone-layer-code">04</span>
-                <span class="phone-layer-name">散熱與金屬機身（機械）</span>
+                <span class="phone-layer-mark">THERMAL</span>
               </div>
-              <div class="phone-layer" data-layer="4" role="button" tabindex="0">
+              <div class="phone-layer" data-layer="4" role="button" tabindex="0" aria-label="05 天線與訊號 通訊工程師">
                 <span class="phone-layer-code">05</span>
-                <span class="phone-layer-name">天線與訊號（通訊）</span>
+                <span class="phone-layer-mark">5G RF</span>
               </div>
+            </div>
+            <div class="phone-stage-cue" aria-hidden="true">點擊手機展開 3D 剖面</div>
+            <div class="phone-callouts" role="group" aria-label="手機五大分層圖說">
+              <button type="button" class="phone-callout-btn is-selected" data-layer-callout="0"><span class="phone-callout-code">01</span><span>螢幕與 App（軟體）</span></button>
+              <button type="button" class="phone-callout-btn" data-layer-callout="1"><span class="phone-callout-code">02</span><span>晶片主板（晶片／電機）</span></button>
+              <button type="button" class="phone-callout-btn" data-layer-callout="2"><span class="phone-callout-code">03</span><span>電池材料（化工／材料）</span></button>
+              <button type="button" class="phone-callout-btn" data-layer-callout="3"><span class="phone-callout-code">04</span><span>散熱機身（機械）</span></button>
+              <button type="button" class="phone-callout-btn" data-layer-callout="4"><span class="phone-callout-code">05</span><span>天線訊號（通訊）</span></button>
             </div>
           </div>
 
@@ -3412,42 +3697,62 @@
         <h2 class="act-title">四大常見職業病與預防</h2>
         <div class="p11-layout">
           <div class="console-panel p11-scan-box">
-            <svg class="p11-svg" viewBox="0 0 460 360" aria-label="工程師側面坐姿工作掃描示意圖">
-              <line x1="210" y1="292" x2="430" y2="292" stroke="var(--ink-muted)" stroke-width="4" stroke-linecap="round" />
-              <rect x="348" y="138" width="14" height="118" rx="4" fill="none" stroke="var(--ink-muted)" stroke-width="3" />
-              <line x1="355" y1="256" x2="355" y2="292" stroke="var(--ink-muted)" stroke-width="3" />
-              <line x1="330" y1="292" x2="380" y2="292" stroke="var(--ink-muted)" stroke-width="4" />
-              <rect x="266" y="280" width="54" height="10" rx="3" fill="none" stroke="var(--ink-muted)" stroke-width="2.5" />
+            <svg class="p11-svg" viewBox="0 0 520 360" aria-label="工程師側面坐姿工作掃描示意圖">
+              <!-- 工作桌、螢幕與鍵盤 -->
+              <line x1="270" y1="292" x2="495" y2="292" stroke="var(--ink-muted)" stroke-width="4" stroke-linecap="round" />
+              <rect x="408" y="138" width="16" height="118" rx="4" fill="none" stroke="var(--ink-muted)" stroke-width="3" />
+              <line x1="416" y1="256" x2="416" y2="292" stroke="var(--ink-muted)" stroke-width="3" />
+              <line x1="390" y1="292" x2="442" y2="292" stroke="var(--ink-muted)" stroke-width="4" />
+              <rect x="318" y="278" width="54" height="11" rx="3" fill="none" stroke="var(--ink-muted)" stroke-width="2.5" />
 
-              <!-- 側面半身坐姿工作輪廓（使用動態主題墨色變數） -->
-              <path d="M126 116 C126 76 156 52 190 56 C214 60 226 84 222 108 C220 120 212 132 204 138 L204 156" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
-              <path d="M222 98 L232 110 L220 116 L216 128 L204 134" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M174 102 C168 102 166 116 174 118" fill="none" stroke="var(--ink-muted)" stroke-width="2.5" stroke-linecap="round" />
-              <path d="M168 134 C140 162 126 218 134 294" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
-              <path d="M204 156 C220 176 226 226 220 294" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
-              <path d="M186 168 L204 248 L272 278" fill="none" stroke="var(--cobalt)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- 工學座椅背輪廓 -->
+              <path d="M178 160 C172 204 176 246 184 282 L222 282" fill="none" stroke="var(--ink-muted)" stroke-width="3" stroke-linecap="round" opacity="0.65" />
 
-              <line id="p11-scan-line" class="p11-scan-line" x1="212" y1="96" x2="452" y2="96" />
+              <!-- 側面半身坐姿輪廓（比例勻稱＋留白引線） -->
+              <path d="M214 114 C214 70 242 48 274 52 C296 56 306 78 302 104 C298 118 290 128 282 134 L282 152" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M302 94 L312 106 L300 112 L294 124 L282 130" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M244 100 C238 100 236 114 244 116" fill="none" stroke="var(--ink-muted)" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M238 134 C212 162 198 220 206 292" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              <path d="M282 152 C294 176 298 228 292 292" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+              <path d="M258 164 L274 242 L318 270" fill="none" stroke="var(--cobalt)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+              <!-- 掃描線置於標籤下層，避免貫穿文字 -->
+              <line id="p11-scan-line" class="p11-scan-line" x1="282" y1="92" x2="508" y2="92" />
 
               <g class="p11-target is-active" data-ill="0" tabindex="0" role="button" aria-label="眼睛疲勞與乾澀">
-                <circle class="p11-pulse-ring" cx="212" cy="96" r="14" />
-                <circle class="p11-dot-core" cx="212" cy="96" r="8" />
-                <text x="236" y="76" fill="currentColor" font-size="16" font-weight="700">眼睛</text>
+                <polyline class="p11-leader" points="282,92 316,54 356,54" />
+                <circle class="p11-pulse-ring" cx="282" cy="92" r="13" />
+                <circle class="p11-dot-core" cx="282" cy="92" r="7.5" />
+                <rect class="p11-label-bg" x="358" y="36" width="110" height="34" rx="8" />
+                <text class="p11-label-text" x="413" y="58" text-anchor="middle">眼睛疲勞</text>
+                <rect class="p11-hit" x="262" y="32" width="212" height="80" />
               </g>
+
               <g class="p11-target" data-ill="1" tabindex="0" role="button" aria-label="手腕麻痛與下背勞損">
-                <circle class="p11-pulse-ring" cx="256" cy="274" r="14" />
-                <circle class="p11-dot-core" cx="256" cy="274" r="8" />
-                <text x="218" y="322" fill="currentColor" font-size="16" font-weight="700">手腕・下背</text>
+                <polyline class="p11-leader" points="304,266 336,318 358,318" />
+                <circle class="p11-pulse-ring" cx="304" cy="266" r="13" />
+                <circle class="p11-dot-core" cx="304" cy="266" r="7.5" />
+                <rect class="p11-label-bg" x="358" y="300" width="124" height="34" rx="8" />
+                <text class="p11-label-text" x="420" y="322" text-anchor="middle">手腕・下背</text>
+                <rect class="p11-hit" x="284" y="246" width="204" height="94" />
               </g>
+
               <g class="p11-target" data-ill="2" tabindex="0" role="button" aria-label="聽力受損">
-                <circle class="p11-pulse-ring" cx="170" cy="110" r="14" />
-                <circle class="p11-dot-core" cx="170" cy="110" r="8" />
-                <text x="108" y="106" fill="currentColor" font-size="16" font-weight="700">耳朵</text>
+                <polyline class="p11-leader" points="240,108 180,140 134,140" />
+                <circle class="p11-pulse-ring" cx="240" cy="108" r="13" />
+                <circle class="p11-dot-core" cx="240" cy="108" r="7.5" />
+                <rect class="p11-label-bg" x="18" y="122" width="116" height="34" rx="8" />
+                <text class="p11-label-text" x="76" y="144" text-anchor="middle">聽力受損</text>
+                <rect class="p11-hit" x="12" y="92" width="246" height="72" />
               </g>
+
               <g class="p11-target" data-ill="3" tabindex="0" role="button" aria-label="高壓過勞">
-                <circle class="p11-pulse-ring" cx="174" cy="72" r="14" />
-                <circle class="p11-dot-core" cx="174" cy="72" r="8" />
-                <text x="106" y="66" fill="currentColor" font-size="16" font-weight="700">大腦壓力</text>
+                <polyline class="p11-leader" points="248,66 180,50 134,50" />
+                <circle class="p11-pulse-ring" cx="248" cy="66" r="13" />
+                <circle class="p11-dot-core" cx="248" cy="66" r="7.5" />
+                <rect class="p11-label-bg" x="18" y="32" width="116" height="34" rx="8" />
+                <text class="p11-label-text" x="76" y="54" text-anchor="middle">大腦壓力</text>
+                <rect class="p11-hit" x="12" y="24" width="254" height="58" />
               </g>
             </svg>
           </div>
@@ -3533,7 +3838,7 @@
         <h2 class="act-title">AI 時代，工程師會被取代嗎？</h2>
         <div class="p12-wrap">
           <div class="photo-frame p12-hero">
-            <img src="images/ai-future.jpg" alt="穿橘色工作服的工程師操作筆電並與機械手臂協作" />
+            <img src="images/ai-future.jpg" alt="穿橘色工作服、配戴安全帽與護目鏡的工程師與工業機械手臂近距離協作" />
           </div>
 
           <div class="p12-cards spotlight-group">
@@ -3567,9 +3872,10 @@
         <h2 class="act-title" id="p13-slide-title">實案專訪：受訪工程師檔案</h2>
         <div class="p13-grid">
           <div class="photo-frame p13-photo is-empty" id="p13-photo-frame">
-            <img id="p13-photo-img" src="images/interview.jpg" alt="受訪工程師實景照片" />
+            <img id="p13-photo-img" alt="受訪工程師實景照片" />
             <div class="p13-placeholder">
-              <svg width="132" height="132" viewBox="0 0 160 160" aria-hidden="true">
+              <span class="p13-id-pill" id="p13-badge-status">實案專訪籌備中</span>
+              <svg width="112" height="112" viewBox="0 0 160 160" aria-hidden="true">
                 <polyline points="18,40 18,18 40,18" fill="none" stroke="var(--cobalt)" stroke-width="3" />
                 <polyline points="120,18 142,18 142,40" fill="none" stroke="var(--cobalt)" stroke-width="3" />
                 <polyline points="18,120 18,142 40,142" fill="none" stroke="var(--cobalt)" stroke-width="3" />
@@ -3577,7 +3883,13 @@
                 <circle cx="80" cy="60" r="20" fill="none" stroke="var(--ink-muted)" stroke-width="3" />
                 <path d="M44 126 C44 102 60 90 80 90 C100 90 116 102 116 126" fill="none" stroke="var(--ink-muted)" stroke-width="3" />
               </svg>
-              <div class="p13-placeholder-label">實案專訪照片預留位</div>
+              <div class="p13-placeholder-label" id="p13-badge-role">受訪工程師檔案</div>
+              <p class="p13-id-meta" id="p13-badge-meta">完成訪談後將更新真實經歷・亦支援匿名展示</p>
+              <div class="p13-id-chips" aria-hidden="true">
+                <span class="p13-id-chip">實務工作內容</span>
+                <span class="p13-id-chip">代表作品</span>
+                <span class="p13-id-chip">職涯甘苦談</span>
+              </div>
             </div>
           </div>
 
@@ -3636,18 +3948,24 @@
   <script src="libs/ScrollToPlugin.min.js"></script>
   <script>
     // =========================================================================
-    // ★ 實案專訪快速設定區（訪談完成後，只需要修改下方這一個物件即可上線）
-    //    1. 把專訪照片命名為 interview.jpg 放進 images/ 資料夾（photoPath 預設已指向它）
-    //    2. 將下面雙引號內的待填文字換成受訪工程師的真實回答即可，不需動任何排版程式
+    // ★ 實案專訪快速設定區（朋友訪談完成後，只需要修改下方這一個物件即可上線）
+    //    1. 若有受訪照片：放進 images/interview.jpg 並把 photoPath 改成 "images/interview.jpg"
+    //       若受訪者不方便露臉：photoPath 保持空字串 ""，左側會自動顯示工程師匿名識別卡
+    //    2. 把下面雙引號內的訪談題綱換成受訪工程師的真實回答即可，不需更動任何排版程式
     // =========================================================================
     const INTERVIEW_DATA = {
-      photoPath: "images/interview.jpg", // 專訪照片相對路徑（未放照片時會自動顯示藍圖佔位框）
+      photoPath: "", // 留空 "" 不會發出 404 請求；放入照片後改為 "images/interview.jpg"
+      badge: {
+        status: "實案專訪籌備中",
+        role: "受訪工程師檔案",
+        meta: "待訪談整理後填入真實經歷・亦支援無照匿名展示"
+      },
       profileSlideTitle: "實案專訪：受訪工程師檔案",
       profile: [
-        { label: "領域與職稱", value: "待訪談後填入（例如：半導體製程工程師／軟體工程師）" },
-        { label: "工作年資", value: "待訪談後填入（例如：從事這份工作 ＿＿ 年）" },
-        { label: "平常的工作內容", value: "待訪談後填入（每天上班主要負責的事情與合作對象）" },
-        { label: "印象最深的作品", value: "待訪談後填入（參與過最有代表性的產品、系統或工程）" }
+        { label: "領域與職稱", value: "預計訪談記錄：受訪工程師的專業領域與目前職稱" },
+        { label: "工作年資", value: "預計訪談記錄：從事這份工程工作的累積年資" },
+        { label: "平常的工作內容", value: "預計訪談記錄：每天上班主要負責的任務與跨部門合作對象" },
+        { label: "印象最深的作品", value: "預計訪談記錄：參與過最有代表性的產品、系統或工程專案" }
       ],
       storySlideTitle: "實案專訪：真實案例與工作甘苦",
       cards: [
@@ -3655,25 +3973,25 @@
           tag: "實際案例拆解",
           subtitle: "遇到的難題與怎麼解決",
           accent: "cobalt",
-          content: "待訪談後填入：真實工作裡遇過最卡關的問題，還有團隊最後怎麼一步步找出解法。"
+          content: "訪談題綱預覽：請受訪工程師分享工作中遇過最卡關的技術難題，以及團隊最後怎麼一步步拆解找出解法。"
         },
         {
           tag: "最有成就感的事",
           subtitle: "覺得最值得的瞬間",
           accent: "cobalt",
-          content: "待訪談後填入：作品順利完成、幫上大家忙，或是終於解開難題時的心情。"
+          content: "訪談題綱預覽：產品順利交付、幫團隊或使用者解決關鍵痛點，或是終於修好棘手 Bug 的瞬間。"
         },
         {
           tag: "最辛苦的地方",
           subtitle: "壓力最大或跟想像不同的事",
           accent: "alert",
-          content: "待訪談後填入：趕進度、半夜待命排錯，或是實際上班後跟原本想像差最多的地方。"
+          content: "訪談題綱預覽：趕進度、半夜待命排錯，或是實際入行後跟學生時期想像差最多的現實面。"
         },
         {
           tag: "如果以後想往這方向試試",
           subtitle: "我們整理的小提醒",
           accent: "amber",
-          content: "待訪談後填入：訪談後我們整理出現在就能先試試看的觀察、拆解或動手做小習慣。"
+          content: "訪談題綱預覽：整理受訪前輩給國中生的建議——現在就能先培養的觀察、拆解問題與動手做小習慣。"
         }
       ]
     };
@@ -3796,10 +4114,24 @@
 
         const photoFrame = document.getElementById("p13-photo-frame");
         const photoImg = document.getElementById("p13-photo-img");
+        const badgeStatus = document.getElementById("p13-badge-status");
+        const badgeRole = document.getElementById("p13-badge-role");
+        const badgeMeta = document.getElementById("p13-badge-meta");
+        if (INTERVIEW_DATA.badge) {
+          if (badgeStatus) badgeStatus.textContent = INTERVIEW_DATA.badge.status || "";
+          if (badgeRole) badgeRole.textContent = INTERVIEW_DATA.badge.role || "";
+          if (badgeMeta) badgeMeta.textContent = INTERVIEW_DATA.badge.meta || "";
+        }
         if (photoImg && photoFrame) {
-          photoImg.onload = () => photoFrame.classList.remove("is-empty");
-          photoImg.onerror = () => photoFrame.classList.add("is-empty");
-          photoImg.src = INTERVIEW_DATA.photoPath;
+          const hasPhoto = Boolean(INTERVIEW_DATA.photoPath && INTERVIEW_DATA.photoPath.trim() !== "");
+          if (hasPhoto) {
+            photoImg.onload = () => photoFrame.classList.remove("is-empty");
+            photoImg.onerror = () => photoFrame.classList.add("is-empty");
+            photoImg.src = INTERVIEW_DATA.photoPath.trim();
+          } else {
+            photoImg.removeAttribute("src");
+            photoFrame.classList.add("is-empty");
+          }
         }
 
         const profileBox = document.getElementById("p13-profile-rows");
@@ -4494,10 +4826,11 @@
         });
       });
 
-      // P04：純 CSS 3D 手機爆炸分解圖（Grid 1/1 零跳動）
+      // P04：純 CSS 3D 手機爆炸分解圖（點擊模型直接展開＋水平引線同步）
       const p04Stage = document.getElementById("p04-phone-stage");
       const p04ExplodeBtn = document.getElementById("p04-explode-btn");
       const p04Layers = Array.from(document.querySelectorAll(".phone-layer"));
+      const p04Callouts = Array.from(document.querySelectorAll("[data-layer-callout]"));
       const p04Btns = Array.from(document.querySelectorAll("[data-layer-btn]"));
       const p04DetailBox = document.querySelector(".p04-detail-box");
 
@@ -4514,12 +4847,22 @@
       function selectP04Layer(idx) {
         setP04Exploded(true);
         p04Layers.forEach((l, i) => l.classList.toggle("is-selected", i === idx));
+        p04Callouts.forEach((c, i) => c.classList.toggle("is-selected", i === idx));
         p04Btns.forEach((b, i) => {
           const active = i === idx;
           b.classList.toggle("is-active", active);
           b.setAttribute("aria-pressed", active ? "true" : "false");
         });
         activateInStack(p04DetailBox, `[data-layer-panel="${idx}"]`);
+      }
+
+      if (p04Stage) {
+        p04Stage.addEventListener("click", function (e) {
+          if (!this.classList.contains("is-exploded")) {
+            setP04Exploded(true);
+            releaseFocus(e.target);
+          }
+        });
       }
 
       if (p04ExplodeBtn) {
@@ -4531,8 +4874,23 @@
       }
 
       p04Layers.forEach((layer) => {
-        layer.addEventListener("click", function () {
+        layer.addEventListener("click", function (e) {
+          if (p04Stage && !p04Stage.classList.contains("is-exploded")) {
+            e.stopPropagation();
+            setP04Exploded(true);
+            releaseFocus(this);
+            return;
+          }
+          e.stopPropagation();
           selectP04Layer(parseInt(this.dataset.layer || "0", 10));
+          releaseFocus(this);
+        });
+      });
+
+      p04Callouts.forEach((callout) => {
+        callout.addEventListener("click", function (e) {
+          e.stopPropagation();
+          selectP04Layer(parseInt(this.dataset.layerCallout || "0", 10));
           releaseFocus(this);
         });
       });
@@ -4683,10 +5041,10 @@
 
       // P11：側面半身掃描 + 3D 翻轉處方（Grid 1/1 零跳動）
       const P11_COORDS = [
-        { x: 212, y: 96 },
-        { x: 256, y: 274 },
-        { x: 170, y: 110 },
-        { x: 174, y: 72 }
+        { x: 282, y: 92 },
+        { x: 304, y: 266 },
+        { x: 240, y: 108 },
+        { x: 248, y: 66 }
       ];
       const p11Targets = Array.from(document.querySelectorAll(".p11-target"));
       const p11Pills = Array.from(document.querySelectorAll("[data-ill-btn]"));
@@ -4717,6 +5075,12 @@
         t.addEventListener("click", function () {
           selectP11Ill(parseInt(this.dataset.ill || "0", 10));
           releaseFocus(this);
+        });
+        t.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectP11Ill(parseInt(t.dataset.ill || "0", 10));
+          }
         });
       });
 
