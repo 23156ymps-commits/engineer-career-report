@@ -160,7 +160,6 @@
     .p09-ratio-num,
     .p10-anchor-num,
     .phone-layer-code,
-    .phone-callout-code,
     .p05-mobile-step-num {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
@@ -957,16 +956,6 @@
       letter-spacing: 0.04em;
     }
 
-    .p01-start-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: clamp(14px, 0.98vw, 17px);
-      font-weight: 700;
-      color: var(--cobalt-ink);
-      letter-spacing: 0.06em;
-    }
-
     .p01-visual {
       display: flex;
       align-items: center;
@@ -1256,16 +1245,18 @@
     }
 
     .phone-stack {
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
       position: relative;
-      width: clamp(142px, 11.8vw, 186px);
-      height: clamp(198px, 16.5vw, 260px);
+      width: clamp(164px, 13.8vw, 214px);
+      height: clamp(228px, 19.2vw, 298px);
       transform-style: preserve-3d;
-      transform: rotateX(55deg) rotateZ(-32deg);
+      transform: rotateX(calc(55deg + var(--tilt-x))) rotateZ(calc(-32deg + var(--tilt-y)));
       transition: transform 520ms var(--ease-mech);
     }
 
     .phone-3d-stage.is-exploded .phone-stack {
-      transform: translateX(-82px) rotateX(54deg) rotateZ(-30deg);
+      transform: rotateX(calc(54deg + var(--tilt-x))) rotateZ(calc(-30deg + var(--tilt-y)));
     }
 
     .phone-layer {
@@ -1307,6 +1298,8 @@
     .phone-3d-stage.is-exploded .phone-layer[data-layer="4"].is-selected { transform: translateZ(-70px) translateX(-12px); }
 
     .phone-layer-code {
+      position: relative;
+      z-index: 2;
       font-size: 13px;
       font-weight: 900;
       letter-spacing: 0.1em;
@@ -1314,6 +1307,8 @@
     }
 
     .phone-layer-mark {
+      position: relative;
+      z-index: 2;
       align-self: flex-end;
       font-size: 11px;
       font-weight: 800;
@@ -1326,130 +1321,24 @@
       transition: opacity 220ms ease;
     }
 
-    .phone-3d-stage:not(.is-exploded) .phone-layer:not([data-layer="0"]) .phone-layer-code,
-    .phone-3d-stage:not(.is-exploded) .phone-layer:not([data-layer="0"]) .phone-layer-mark {
-      opacity: 0;
-    }
-
-    .phone-stage-cue {
+    .phone-layer-art {
       position: absolute;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(245, 158, 11, 0.5);
-      background: rgba(15, 23, 42, 0.82);
-      color: var(--amber-bright);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      pointer-events: none;
-      transition: opacity 220ms ease, transform 220ms ease;
-      white-space: nowrap;
-    }
-
-    html[data-theme="daylight"] .phone-stage-cue {
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--amber);
-    }
-
-    .phone-3d-stage.is-exploded .phone-stage-cue {
-      opacity: 0;
-      transform: translateX(-50%) translateY(8px);
-    }
-
-    .phone-callouts {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%) translateX(14px);
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      width: min(50%, 234px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 320ms ease, transform 360ms var(--ease-mech);
-      z-index: 6;
-    }
-
-    .phone-3d-stage.is-exploded .phone-callouts {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(-50%) translateX(0);
-    }
-
-    .phone-callout-btn {
-      appearance: none;
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      inset: 0;
       width: 100%;
-      padding: 7px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: rgba(15, 23, 42, 0.86);
-      color: var(--ink-secondary);
-      font-size: 13px;
-      font-weight: 700;
-      text-align: left;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms var(--ease-mech);
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.72;
+      transition: opacity 260ms ease;
     }
 
-    .phone-callout-btn::before {
-      content: "";
-      position: absolute;
-      left: -14px;
-      top: 50%;
-      width: 12px;
-      height: 1.5px;
-      background: var(--border-strong);
-      transition: background-color 180ms ease;
+    .phone-layer.is-selected .phone-layer-art {
+      opacity: 1;
     }
 
-    .phone-callout-btn:hover {
-      border-color: var(--cobalt);
-      color: var(--ink-primary);
-    }
-
-    .phone-callout-btn.is-selected {
-      border-color: var(--amber-bright);
-      background: rgba(245, 158, 11, 0.18);
-      color: var(--ink-primary);
-      transform: translateX(-4px);
-    }
-
-    .phone-callout-btn.is-selected::before {
-      background: var(--amber-bright);
-    }
-
-    .phone-callout-code {
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--amber-bright);
-      flex-shrink: 0;
-    }
-
-    html[data-theme="daylight"] .phone-callout-btn {
-      background: rgba(255, 255, 255, 0.94);
-      border-color: rgba(15, 23, 42, 0.2);
-      color: var(--ink-secondary);
-    }
-
-    html[data-theme="daylight"] .phone-callout-btn.is-selected {
-      background: #FEF3C7;
-      border-color: var(--amber);
-      color: #78350F;
-    }
-
-    html[data-theme="daylight"] .phone-callout-code {
-      color: var(--amber);
+    .phone-3d-stage:not(.is-exploded) .phone-layer:not([data-layer="0"]) .phone-layer-code,
+    .phone-3d-stage:not(.is-exploded) .phone-layer:not([data-layer="0"]) .phone-layer-mark,
+    .phone-3d-stage:not(.is-exploded) .phone-layer:not([data-layer="0"]) .phone-layer-art {
+      opacity: 0;
     }
 
     .p04-controls {
@@ -1512,15 +1401,9 @@
     .p05-toolbar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: 14px;
       flex-wrap: wrap;
-    }
-
-    .p05-hint {
-      font-size: clamp(15px, 1.08vw, 19px);
-      color: var(--ink-secondary);
-      font-weight: 600;
     }
 
     .p05-pipeline-box {
@@ -1575,8 +1458,10 @@
     }
 
     .p05-pipe.is-lit {
-      stroke: var(--cobalt);
+      stroke: var(--cobalt-ink);
       stroke-width: 5;
+      stroke-dasharray: 12 8;
+      animation: pipeFlowForward 0.85s linear infinite;
     }
 
     .p05-pipe.is-bug {
@@ -1589,6 +1474,13 @@
     .p05-pipe.is-ok {
       stroke: var(--ok);
       stroke-width: 5;
+      stroke-dasharray: 12 8;
+      animation: pipeFlowForward 0.65s linear infinite;
+    }
+
+    @keyframes pipeFlowForward {
+      from { stroke-dashoffset: 40; }
+      to { stroke-dashoffset: 0; }
     }
 
     @keyframes bugFlow {
@@ -2009,10 +1901,24 @@
 
     .p09-bar-fill {
       height: 100%;
-      width: 14%;
+      width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--cobalt), var(--amber));
-      transition: width 760ms var(--ease-mech);
+      transition: width 860ms var(--ease-mech) 120ms;
+    }
+
+    .p09-mode-panel.is-stack-active .p09-bar-fill {
+      width: 14%;
+    }
+
+    .p09-bar-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: -2px;
     }
 
     /* ================= P10 警戒紅危險展板（Grid 1/1 鎖高） ================= */
@@ -2703,22 +2609,12 @@
       }
 
       .phone-stack {
-        width: 130px;
-        height: 182px;
+        width: 144px;
+        height: 200px;
       }
 
       .phone-3d-stage.is-exploded .phone-stack {
-        transform: translateX(-62px) rotateX(54deg) rotateZ(-30deg);
-      }
-
-      .phone-callouts {
-        width: min(52%, 212px);
-        gap: 7px;
-      }
-
-      .phone-callout-btn {
-        padding: 5px 9px;
-        font-size: 12px;
+        transform: rotateX(calc(54deg + var(--tilt-x))) rotateZ(calc(-30deg + var(--tilt-y)));
       }
 
       .p05-pipeline-box {
@@ -3058,10 +2954,6 @@
         transform: rotateX(54deg) rotateZ(-30deg);
       }
 
-      .phone-callouts {
-        display: none;
-      }
-
       .p13-row {
         grid-template-columns: 1fr;
         gap: 6px;
@@ -3070,7 +2962,9 @@
 
     /* 減低動態偏好（保留溫和 150ms 狀態切換，不砍成 0.01ms） */
     @media (prefers-reduced-motion: reduce) {
-      .p05-pipe.is-bug {
+      .p05-pipe.is-bug,
+      .p05-pipe.is-lit,
+      .p05-pipe.is-ok {
         animation: none !important;
       }
 
@@ -3277,7 +3171,6 @@
             <p class="p01-lead">把想像變成現實的問題解決者</p>
             <p class="p01-def">用科學和數學當工具，在時間、預算與安全的限制下，做出真正能解決問題的東西。</p>
             <div class="p01-topics">涵蓋：破除迷思 ・ 五大領域 ・ 升學雙軌 ・ 職安風險 ・ AI 未來 ・ 實案專訪</div>
-            <div class="p01-start-hint">滑動滾輪或按 → / ↓ 開始簡報</div>
           </div>
           <div class="p01-visual">
             <svg class="p01-blueprint-svg" viewBox="0 0 460 460" aria-hidden="true">
@@ -3461,33 +3354,59 @@
           <div class="phone-3d-stage" id="p04-phone-stage" title="點擊展開或選取手機分層">
             <div class="phone-stack">
               <div class="phone-layer is-selected" data-layer="0" role="button" tabindex="0" aria-label="01 螢幕與 App 軟體工程師">
+                <svg class="phone-layer-art" viewBox="0 0 160 224" aria-hidden="true">
+                  <rect x="52" y="13" width="56" height="10" rx="5" fill="rgba(15,23,42,0.88)" stroke="rgba(147,197,253,0.45)" stroke-width="1"/>
+                  <path d="M18 42 L118 14 L142 14 L18 86 Z" fill="rgba(255,255,255,0.08)"/>
+                  <rect x="20" y="54" width="120" height="54" rx="10" fill="rgba(59,130,246,0.16)" stroke="rgba(147,197,253,0.42)" stroke-width="1.2"/>
+                  <rect x="20" y="118" width="56" height="44" rx="8" fill="rgba(59,130,246,0.12)" stroke="rgba(147,197,253,0.34)" stroke-width="1"/>
+                  <rect x="84" y="118" width="56" height="44" rx="8" fill="rgba(245,158,11,0.14)" stroke="rgba(251,191,36,0.36)" stroke-width="1"/>
+                  <rect x="54" y="206" width="52" height="4" rx="2" fill="rgba(248,250,252,0.48)"/>
+                </svg>
                 <span class="phone-layer-code">01</span>
                 <span class="phone-layer-mark">SCREEN</span>
               </div>
               <div class="phone-layer" data-layer="1" role="button" tabindex="0" aria-label="02 核心晶片主板 晶片與電機工程師">
+                <svg class="phone-layer-art" viewBox="0 0 160 224" aria-hidden="true">
+                  <rect x="52" y="84" width="56" height="56" rx="7" fill="rgba(16,185,129,0.22)" stroke="rgba(110,231,183,0.75)" stroke-width="1.6"/>
+                  <rect x="66" y="98" width="28" height="28" rx="3" fill="rgba(16,185,129,0.35)" stroke="rgba(251,191,36,0.72)" stroke-width="1.2"/>
+                  <path d="M80 84 V44 M68 84 V56 H42 M92 84 V56 H118 M80 140 V182 M68 140 V168 H40 M92 140 V168 H120 M52 104 H22 M52 120 H28 M108 104 H138 M108 120 H132" fill="none" stroke="rgba(110,231,183,0.58)" stroke-width="1.4" stroke-linecap="round"/>
+                  <circle cx="42" cy="56" r="2.5" fill="#FBBF24"/><circle cx="118" cy="56" r="2.5" fill="#FBBF24"/><circle cx="40" cy="168" r="2.5" fill="#6EE7B7"/><circle cx="120" cy="168" r="2.5" fill="#6EE7B7"/>
+                </svg>
                 <span class="phone-layer-code">02</span>
                 <span class="phone-layer-mark">SoC</span>
               </div>
               <div class="phone-layer" data-layer="2" role="button" tabindex="0" aria-label="03 電池材料 化工與材料工程師">
+                <svg class="phone-layer-art" viewBox="0 0 160 224" aria-hidden="true">
+                  <rect x="26" y="42" width="108" height="140" rx="11" fill="rgba(245,158,11,0.12)" stroke="rgba(251,191,36,0.7)" stroke-width="1.6"/>
+                  <line x1="80" y1="44" x2="80" y2="180" stroke="rgba(251,191,36,0.45)" stroke-width="1.2" stroke-dasharray="4 3"/>
+                  <rect x="64" y="30" width="32" height="12" rx="3" fill="rgba(251,191,36,0.32)" stroke="rgba(251,191,36,0.72)" stroke-width="1.2"/>
+                  <path d="M46 72 H62 M54 64 V80 M100 72 H116" stroke="rgba(254,243,199,0.85)" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="38" y="132" width="32" height="34" rx="4" fill="rgba(245,158,11,0.28)"/><rect x="90" y="132" width="32" height="34" rx="4" fill="rgba(245,158,11,0.28)"/>
+                </svg>
                 <span class="phone-layer-code">03</span>
                 <span class="phone-layer-mark">BATTERY</span>
               </div>
               <div class="phone-layer" data-layer="3" role="button" tabindex="0" aria-label="04 散熱與金屬機身 機械工程師">
+                <svg class="phone-layer-art" viewBox="0 0 160 224" aria-hidden="true">
+                  <rect x="18" y="20" width="124" height="184" rx="14" fill="none" stroke="rgba(203,213,225,0.48)" stroke-width="1.4"/>
+                  <path d="M48 164 V64 C48 48 64 42 80 42 C96 42 112 48 112 64 V142 C112 158 96 168 80 168" fill="none" stroke="rgba(251,146,60,0.78)" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M58 96 H102 M58 114 H102 M58 132 H102" stroke="rgba(226,232,240,0.52)" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="28" cy="30" r="3" fill="rgba(226,232,240,0.65)"/><circle cx="132" cy="30" r="3" fill="rgba(226,232,240,0.65)"/><circle cx="28" cy="194" r="3" fill="rgba(226,232,240,0.65)"/><circle cx="132" cy="194" r="3" fill="rgba(226,232,240,0.65)"/>
+                </svg>
                 <span class="phone-layer-code">04</span>
                 <span class="phone-layer-mark">THERMAL</span>
               </div>
               <div class="phone-layer" data-layer="4" role="button" tabindex="0" aria-label="05 天線與訊號 通訊工程師">
+                <svg class="phone-layer-art" viewBox="0 0 160 224" aria-hidden="true">
+                  <path d="M22 68 V34 H56 M104 34 H138 V68 M22 156 V190 H56 M104 190 H138 V156" fill="none" stroke="rgba(196,181,253,0.78)" stroke-width="2.4" stroke-linecap="round"/>
+                  <circle cx="80" cy="112" r="8" fill="rgba(167,139,250,0.55)" stroke="rgba(221,214,254,0.85)" stroke-width="1.4"/>
+                  <circle cx="80" cy="112" r="22" fill="none" stroke="rgba(196,181,253,0.55)" stroke-width="1.4" stroke-dasharray="5 4"/>
+                  <circle cx="80" cy="112" r="38" fill="none" stroke="rgba(196,181,253,0.36)" stroke-width="1.2" stroke-dasharray="6 5"/>
+                  <line x1="80" y1="120" x2="80" y2="188" stroke="rgba(196,181,253,0.5)" stroke-width="1.4"/>
+                </svg>
                 <span class="phone-layer-code">05</span>
                 <span class="phone-layer-mark">5G RF</span>
               </div>
-            </div>
-            <div class="phone-stage-cue" aria-hidden="true">點擊手機展開 3D 剖面</div>
-            <div class="phone-callouts" role="group" aria-label="手機五大分層圖說">
-              <button type="button" class="phone-callout-btn is-selected" data-layer-callout="0"><span class="phone-callout-code">01</span><span>螢幕與 App（軟體）</span></button>
-              <button type="button" class="phone-callout-btn" data-layer-callout="1"><span class="phone-callout-code">02</span><span>晶片主板（晶片／電機）</span></button>
-              <button type="button" class="phone-callout-btn" data-layer-callout="2"><span class="phone-callout-code">03</span><span>電池材料（化工／材料）</span></button>
-              <button type="button" class="phone-callout-btn" data-layer-callout="3"><span class="phone-callout-code">04</span><span>散熱機身（機械）</span></button>
-              <button type="button" class="phone-callout-btn" data-layer-callout="4"><span class="phone-callout-code">05</span><span>天線訊號（通訊）</span></button>
             </div>
           </div>
 
@@ -3543,7 +3462,6 @@
             <button type="button" class="keycap is-alert" id="p05-bug-btn" aria-pressed="false">
               <span class="key-led"></span><span>模擬發現 Bug</span>
             </button>
-            <span class="p05-hint">點上方步驟可看說明，按「模擬發現 Bug」看測試出錯怎麼退回修改</span>
           </div>
 
           <div class="console-panel p05-pipeline-box">
@@ -3833,6 +3751,7 @@
                   <span class="p09-ratio-desc">台灣科技業女性工程師目前約占比例（1111 人力銀行 2025 調查）</span>
                 </div>
                 <div class="p09-bar-track"><div class="p09-bar-fill"></div></div>
+                <div class="p09-bar-ticks" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>100%</span></div>
               </div>
             </div>
           </div>
@@ -4409,6 +4328,7 @@
         rotY: 0.2,
         rotX: 0.24,
         corridorSpread: 0,
+        spinBoost: 0,
         stageOpacity: 1.0,
         r: 0.23,
         g: 0.51,
@@ -4417,6 +4337,20 @@
         accentG: 0.62,
         accentB: 0.04
       };
+
+      function createGlowTexture() {
+        const c = document.createElement("canvas");
+        c.width = 64;
+        c.height = 64;
+        const gctx = c.getContext("2d");
+        const grad = gctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grad.addColorStop(0, "rgba(255, 255, 255, 1)");
+        grad.addColorStop(0.38, "rgba(255, 255, 255, 0.42)");
+        grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+        gctx.fillStyle = grad;
+        gctx.fillRect(0, 0, 64, 64);
+        return new THREE.CanvasTexture(c);
+      }
 
       function init3DEngine() {
         const webglCanvas = document.getElementById("webgl-stage");
@@ -4432,6 +4366,15 @@
             const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 120);
             camera.position.set(0, 0, scrollState.camZ);
 
+            scene.add(new THREE.AmbientLight(0x93c5fd, 0.72));
+            const keyLight = new THREE.PointLight(0x60a5fa, 1.35, 36);
+            keyLight.position.set(6, 4, 8);
+            scene.add(keyLight);
+            const rimLight = new THREE.PointLight(0xf59e0b, 1.1, 32);
+            rimLight.position.set(-6, -3, 6);
+            scene.add(rimLight);
+
+            const glowTex = createGlowTexture();
             const coreGroup = new THREE.Group();
             scene.add(coreGroup);
 
@@ -4439,12 +4382,43 @@
             const outerMat = new THREE.LineBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.44 });
             coreGroup.add(new THREE.LineSegments(outerGeo, outerMat));
 
+            const outerCrystalMat = new THREE.MeshPhongMaterial({
+              color: 0x1d4ed8,
+              emissive: 0x0b1a3d,
+              shininess: 95,
+              transparent: true,
+              opacity: 0.16,
+              flatShading: true,
+              side: THREE.DoubleSide,
+              depthWrite: false
+            });
+            coreGroup.add(new THREE.Mesh(new THREE.IcosahedronGeometry(1.62, 0), outerCrystalMat));
+
             const innerGeo = new THREE.EdgesGeometry(new THREE.OctahedronGeometry(1.18, 0));
             const innerMat = new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.52 });
             coreGroup.add(new THREE.LineSegments(innerGeo, innerMat));
 
+            const innerCrystalMat = new THREE.MeshPhongMaterial({
+              color: 0xf59e0b,
+              emissive: 0x451a03,
+              shininess: 110,
+              transparent: true,
+              opacity: 0.26,
+              flatShading: true,
+              depthWrite: false
+            });
+            coreGroup.add(new THREE.Mesh(new THREE.OctahedronGeometry(0.86, 0), innerCrystalMat));
+
             const icoVerts = new THREE.IcosahedronGeometry(2.18, 1);
-            const pointsMat = new THREE.PointsMaterial({ color: 0xfbbf24, size: 0.08, transparent: true, opacity: 0.65 });
+            const pointsMat = new THREE.PointsMaterial({
+              color: 0xfbbf24,
+              size: 0.22,
+              map: glowTex,
+              transparent: true,
+              opacity: 0.72,
+              alphaTest: 0.01,
+              depthWrite: false
+            });
             coreGroup.add(new THREE.Points(icoVerts, pointsMat));
 
             // 放射標線預設直接呈穩重建築幾何比例
@@ -4460,20 +4434,27 @@
             const rayMat = new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.34 });
             coreGroup.add(new THREE.LineSegments(rayGeo, rayMat));
 
-            // 三重座標環
+            // 三重座標環與軌道衛星節點
             const ringsGroup = new THREE.Group();
             coreGroup.add(ringsGroup);
             const ringSpecs = [
-              { r: 2.95, tube: 0.015, rx: 1.1, ry: 0.2, col: 0x3b82f6 },
-              { r: 3.45, tube: 0.013, rx: -0.65, ry: 0.8, col: 0x60a5fa },
-              { r: 4.0, tube: 0.011, rx: 0.35, ry: -0.9, col: 0xf59e0b }
+              { r: 2.95, tube: 0.015, rx: 1.1, ry: 0.2, col: 0x3b82f6, satCol: 0x60a5fa },
+              { r: 3.45, tube: 0.013, rx: -0.65, ry: 0.8, col: 0x60a5fa, satCol: 0x93c5fd },
+              { r: 4.0, tube: 0.011, rx: 0.35, ry: -0.9, col: 0xf59e0b, satCol: 0xfbbf24 }
             ];
+            const satMats = [];
+            const satGeo = new THREE.SphereGeometry(0.08, 12, 12);
             const ringMeshes = ringSpecs.map((spec) => {
               const g = new THREE.TorusGeometry(spec.r, spec.tube, 8, 96);
               const m = new THREE.MeshBasicMaterial({ color: spec.col, transparent: true, opacity: 0.34 });
               const mesh = new THREE.Mesh(g, m);
               mesh.rotation.x = spec.rx;
               mesh.rotation.y = spec.ry;
+              const satMat = new THREE.MeshBasicMaterial({ color: spec.satCol, transparent: true, opacity: 0.85 });
+              const sat = new THREE.Mesh(satGeo, satMat);
+              sat.position.set(spec.r, 0, 0);
+              mesh.add(sat);
+              satMats.push(satMat);
               ringsGroup.add(mesh);
               return mesh;
             });
@@ -4489,7 +4470,7 @@
               corridorGroup.add(frame);
             }
 
-            // 細微座標微粒
+            // 細微柔光座標微粒
             const dustCount = 200;
             const dustArr = new Float32Array(dustCount * 3);
             for (let i = 0; i < dustCount; i++) {
@@ -4499,7 +4480,15 @@
             }
             const dustGeo = new THREE.BufferGeometry();
             dustGeo.setAttribute("position", new THREE.BufferAttribute(dustArr, 3));
-            const dustMat = new THREE.PointsMaterial({ color: 0x93c5fd, size: 0.05, transparent: true, opacity: 0.4 });
+            const dustMat = new THREE.PointsMaterial({
+              color: 0x93c5fd,
+              size: 0.16,
+              map: glowTex,
+              transparent: true,
+              opacity: 0.48,
+              alphaTest: 0.01,
+              depthWrite: false
+            });
             const dustPoints = new THREE.Points(dustGeo, dustMat);
             scene.add(dustPoints);
 
@@ -4515,7 +4504,8 @@
               if (!is3dEnabled) return;
 
               const delta = prefersReducedMotion ? 0 : 0.0055;
-              t += delta;
+              const spinDelta = delta * (1 + scrollState.spinBoost * 4.5);
+              t += spinDelta;
               smoothMouseX += (mouseNormX - smoothMouseX) * 0.06;
               smoothMouseY += (mouseNormY - smoothMouseY) * 0.06;
 
@@ -4529,16 +4519,23 @@
               coreGroup.rotation.y = scrollState.rotY + t * 0.42;
               coreGroup.rotation.x = scrollState.rotX + t * 0.2;
 
-              ringMeshes[0].rotation.z += delta * 0.5;
-              ringMeshes[1].rotation.z -= delta * 0.38;
-              ringMeshes[2].rotation.x += delta * 0.32;
+              ringMeshes[0].rotation.z += spinDelta * 0.5;
+              ringMeshes[1].rotation.z -= spinDelta * 0.38;
+              ringMeshes[2].rotation.z += spinDelta * 0.32;
 
               const vis = Math.max(0.15, Math.min(1.0, scrollState.stageOpacity));
+              const isDaylight = document.documentElement.getAttribute("data-theme") === "daylight";
+              const crystalScale = isDaylight ? 0.62 : 1.0;
+
               outerMat.color.setRGB(scrollState.r, scrollState.g, scrollState.b);
               outerMat.opacity = 0.44 * vis;
+              outerCrystalMat.color.setRGB(scrollState.r, scrollState.g, scrollState.b);
+              outerCrystalMat.opacity = 0.16 * vis * crystalScale;
               innerMat.color.setRGB(scrollState.accentR, scrollState.accentG, scrollState.accentB);
               innerMat.opacity = 0.52 * vis;
-              pointsMat.opacity = 0.68 * vis;
+              innerCrystalMat.color.setRGB(scrollState.accentR, scrollState.accentG, scrollState.accentB);
+              innerCrystalMat.opacity = 0.26 * vis * crystalScale;
+              pointsMat.opacity = 0.72 * vis;
               rayMat.color.setRGB(scrollState.accentR, scrollState.accentG, scrollState.accentB);
               rayMat.opacity = 0.34 * vis;
 
@@ -4546,11 +4543,15 @@
               ringMeshes.forEach((m) => {
                 m.material.opacity = 0.34 * vis;
               });
+              satMats.forEach((m) => {
+                m.opacity = 0.85 * vis;
+              });
 
               corrMat.color.setRGB(scrollState.r, scrollState.g, scrollState.b);
               corrMat.opacity = (0.06 + scrollState.corridorSpread * 0.22) * Math.max(0.45, vis);
               corridorGroup.scale.setScalar(1 + scrollState.corridorSpread * 0.24);
-              dustMat.opacity = 0.40 * Math.max(0.45, vis);
+              dustMat.color.setHex(isDaylight ? 0x2563eb : 0x93c5fd);
+              dustMat.opacity = 0.48 * Math.max(0.45, vis);
               dustPoints.rotation.y = t * 0.08;
 
               renderer.render(scene, camera);
@@ -4646,6 +4647,11 @@
           ease: "power3.out",
           overwrite: "auto"
         });
+        gsap.fromTo(
+          scrollState,
+          { spinBoost: 0.9 },
+          { spinBoost: 0, duration: 1.0, ease: "power3.out", overwrite: false }
+        );
       }
 
       function clearSpotlightGroup(group) {
@@ -5034,11 +5040,10 @@
         });
       });
 
-      // P04：純 CSS 3D 手機爆炸分解圖（點擊模型直接展開＋水平引線同步）
+      // P04：純 CSS 3D 手機爆炸分解圖（置中放大模型＋右側 01-05 控制同步）
       const p04Stage = document.getElementById("p04-phone-stage");
       const p04ExplodeBtn = document.getElementById("p04-explode-btn");
       const p04Layers = Array.from(document.querySelectorAll(".phone-layer"));
-      const p04Callouts = Array.from(document.querySelectorAll("[data-layer-callout]"));
       const p04Btns = Array.from(document.querySelectorAll("[data-layer-btn]"));
       const p04DetailBox = document.querySelector(".p04-detail-box");
 
@@ -5055,7 +5060,6 @@
       function selectP04Layer(idx) {
         setP04Exploded(true);
         p04Layers.forEach((l, i) => l.classList.toggle("is-selected", i === idx));
-        p04Callouts.forEach((c, i) => c.classList.toggle("is-selected", i === idx));
         p04Btns.forEach((b, i) => {
           const active = i === idx;
           b.classList.toggle("is-active", active);
@@ -5095,20 +5099,27 @@
         });
       });
 
-      p04Callouts.forEach((callout) => {
-        callout.addEventListener("click", function (e) {
-          e.stopPropagation();
-          selectP04Layer(parseInt(this.dataset.layerCallout || "0", 10));
-          releaseFocus(this);
-        });
-      });
-
       p04Btns.forEach((btn) => {
         btn.addEventListener("click", function () {
           selectP04Layer(parseInt(this.dataset.layerBtn || "0", 10));
           releaseFocus(this);
         });
       });
+
+      const p04PhoneStack = p04Stage ? p04Stage.querySelector(".phone-stack") : null;
+      if (p04Stage && p04PhoneStack && !prefersReducedMotion && window.matchMedia("(hover: hover)").matches) {
+        p04Stage.addEventListener("mousemove", (e) => {
+          const rect = p04Stage.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+          const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+          p04PhoneStack.style.setProperty("--tilt-x", `${(-ny * 13).toFixed(2)}deg`);
+          p04PhoneStack.style.setProperty("--tilt-y", `${(nx * 16).toFixed(2)}deg`);
+        });
+        p04Stage.addEventListener("mouseleave", () => {
+          p04PhoneStack.style.setProperty("--tilt-x", "0deg");
+          p04PhoneStack.style.setProperty("--tilt-y", "0deg");
+        });
+      }
 
       // P05：設計循環單鍵 Bug 模擬 + 節點點擊（桌面 SVG 與手機直式步驟同步）
       const p05Nodes = Array.from(document.querySelectorAll(".p05-node"));
@@ -5144,6 +5155,9 @@
           s.classList.toggle("is-active", active);
           s.setAttribute("aria-pressed", active ? "true" : "false");
         });
+        for (let i = 0; i < idx; i++) {
+          if (p05Pipes[i]) p05Pipes[i].classList.add("is-lit");
+        }
         activateInStack(p05Readout, `[data-p05-item="${idx}"]`);
       }
 
